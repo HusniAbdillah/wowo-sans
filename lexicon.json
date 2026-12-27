@@ -1,0 +1,508 @@
+{
+  "_catatan": "Daftar kata pemicu Wowo Sans. Edit di sini, lalu jalankan `python3 src/build.py`. Setiap tema jadi satu fitur font (ss01-ss08) dan bisa dimatikan sendiri. Output ditulis huruf kecil kecuali nama diri; kalau pemicunya diketik Kapital atau HURUF BESAR, output ikut.",
+  "themes": [
+    {
+      "id": "sapaan",
+      "tag": "ss01",
+      "nama": "Sapaan hadirin",
+      "rules": [
+        {
+          "dari": [
+            "halo",
+            "hai",
+            "hallo",
+            "helo",
+            "hello",
+            "hi"
+          ],
+          "jadi": "Saudara-saudara sekalian"
+        },
+        {
+          "dari": [
+            "guys",
+            "gaes",
+            "gais",
+            "gengs",
+            "teman-teman",
+            "temen-temen",
+            "kawan-kawan"
+          ],
+          "jadi": "saudara-saudara sekalian"
+        },
+        {
+          "dari": [
+            "kalian",
+            "kamu",
+            "lu",
+            "lo",
+            "elu",
+            "loe",
+            "anda"
+          ],
+          "jadi": "saudara-saudara"
+        },
+        {
+          "dari": [
+            "bro",
+            "bos",
+            "boss",
+            "sis",
+            "bestie"
+          ],
+          "jadi": "saudara"
+        },
+        {
+          "dari": [
+            "gue",
+            "gw",
+            "gua",
+            "aku"
+          ],
+          "jadi": "saya"
+        }
+      ]
+    },
+    {
+      "id": "penegasan",
+      "tag": "ss02",
+      "nama": "Penegasan dan pengulangan",
+      "rules": [
+        {
+          "dari": [
+            "pokoknya"
+          ],
+          "jadi": "saya katakan di sini"
+        },
+        {
+          "dari": [
+            "intinya"
+          ],
+          "jadi": "saya ulangi, saya ulangi"
+        },
+        {
+          "dari": [
+            "jujur aja",
+            "jujur saja",
+            "jujur"
+          ],
+          "jadi": "saya terus terang saja"
+        },
+        {
+          "dari": [
+            "serius"
+          ],
+          "jadi": "saya serius, saya serius"
+        },
+        {
+          "dari": [
+            "percaya"
+          ],
+          "jadi": "percaya sama saya"
+        },
+        {
+          "dari": [
+            "yakin"
+          ],
+          "jadi": "saya yakin, saya yakin"
+        },
+        {
+          "dari": [
+            "penting"
+          ],
+          "jadi": "sangat penting, ini sangat penting"
+        },
+        {
+          "dari": [
+            "sangat"
+          ],
+          "jadi": "sangat-sangat"
+        },
+        {
+          "dari": [
+            "banget",
+            "bgt"
+          ],
+          "jadi": "sekali, sekali"
+        },
+        {
+          "dari": [
+            "banyak"
+          ],
+          "jadi": "banyak sekali"
+        },
+        {
+          "dari": [
+            "hitung"
+          ],
+          "jadi": "hitung, hitung, hitung"
+        },
+        {
+          "dari": [
+            "kayaknya",
+            "kayanya",
+            "keknya",
+            "sepertinya",
+            "mungkin"
+          ],
+          "jadi": "kalau tidak salah"
+        },
+        {
+          "dari": [
+            "gitu"
+          ],
+          "jadi": "gitu loh"
+        },
+        {
+          "dari": [
+            "harus"
+          ],
+          "jadi": "harus, kita harus"
+        },
+        {
+          "dari": [
+            "bukan"
+          ],
+          "jadi": "bukan! bukan!"
+        },
+        {
+          "dari": [
+            "paham",
+            "ngerti",
+            "mengerti"
+          ],
+          "jadi": "saya mengerti, saya mengerti"
+        }
+      ]
+    },
+    {
+      "id": "interaksi",
+      "tag": "ss03",
+      "nama": "Tanya-jawab dengan hadirin",
+      "rules": [
+        {
+          "dari": [
+            "bener",
+            "benar"
+          ],
+          "jadi": "betul enggak? betul!"
+        },
+        {
+          "dari": [
+            "betul"
+          ],
+          "jadi": "betul, betul!"
+        },
+        {
+          "dari": [
+            "kan"
+          ],
+          "jadi": "iya kan?"
+        },
+        {
+          "dari": [
+            "setuju",
+            "oke",
+            "ok",
+            "okay",
+            "okey",
+            "sip"
+          ],
+          "jadi": "setuju? setuju!"
+        },
+        {
+          "dari": [
+            "ayo",
+            "yuk",
+            "yok",
+            "gas"
+          ],
+          "jadi": "ayo! silakan! saya siap!"
+        },
+        {
+          "dari": [
+            "siap"
+          ],
+          "jadi": "siap! saya siap!"
+        }
+      ],
+      "tanda_baca": [
+        {
+          "dari": "!",
+          "jadi": "! Setuju? Setuju!"
+        },
+        {
+          "dari": "?",
+          "jadi": "? Betul enggak?"
+        }
+      ]
+    },
+    {
+      "id": "pujian",
+      "tag": "ss04",
+      "nama": "Luar biasa",
+      "rules": [
+        {
+          "dari": [
+            "keren banget",
+            "bagus banget",
+            "mantap banget",
+            "keren bgt",
+            "bagus bgt"
+          ],
+          "jadi": "luar biasa, sangat-sangat luar biasa"
+        },
+        {
+          "dari": [
+            "bagus",
+            "keren",
+            "mantap",
+            "mantul",
+            "hebat",
+            "top",
+            "kece",
+            "wow"
+          ],
+          "jadi": "luar biasa"
+        },
+        {
+          "dari": [
+            "berhasil",
+            "sukses"
+          ],
+          "jadi": "sangat-sangat berhasil"
+        },
+        {
+          "dari": [
+            "inovasi",
+            "inovatif",
+            "terobosan"
+          ],
+          "jadi": "groundbreaking"
+        },
+        {
+          "dari": [
+            "maju"
+          ],
+          "jadi": "first world"
+        },
+        {
+          "dari": [
+            "gila",
+            "anjir",
+            "anjay",
+            "njir",
+            "buset",
+            "astaga",
+            "wadaw"
+          ],
+          "jadi": "waduh!"
+        }
+      ]
+    },
+    {
+      "id": "bangsa",
+      "tag": "ss05",
+      "nama": "Bangsa yang kaya raya",
+      "rules": [
+        {
+          "dari": [
+            "indonesia"
+          ],
+          "jadi": "Indonesia yang kaya raya"
+        },
+        {
+          "dari": [
+            "kaya"
+          ],
+          "jadi": "kaya raya"
+        },
+        {
+          "dari": [
+            "negara"
+          ],
+          "jadi": "negara yang begini kaya"
+        },
+        {
+          "dari": [
+            "bangsa"
+          ],
+          "jadi": "bangsa yang besar"
+        },
+        {
+          "dari": [
+            "rakyat kecil"
+          ],
+          "jadi": "rakyat kecil, wong cilik"
+        },
+        {
+          "dari": [
+            "rakyat"
+          ],
+          "jadi": "rakyat, wong cilik"
+        },
+        {
+          "dari": [
+            "duit",
+            "cuan",
+            "uang"
+          ],
+          "jadi": "uang rakyat"
+        },
+        {
+          "dari": [
+            "korupsi"
+          ],
+          "jadi": "kebocoran, kebocoran"
+        },
+        {
+          "dari": [
+            "bocor"
+          ],
+          "jadi": "bocor, bocor!"
+        },
+        {
+          "dari": [
+            "hemat"
+          ],
+          "jadi": "hemat, kita hemat"
+        },
+        {
+          "dari": [
+            "masalah"
+          ],
+          "jadi": "tantangan"
+        }
+      ]
+    },
+    {
+      "id": "omon",
+      "tag": "ss06",
+      "nama": "Omon-omon",
+      "rules": [
+        {
+          "dari": [
+            "omong kosong",
+            "bohong",
+            "hoax",
+            "hoaks",
+            "bacot",
+            "bacod",
+            "ngibul",
+            "teori"
+          ],
+          "jadi": "omon-omon"
+        },
+        {
+          "dari": [
+            "ngomong",
+            "ngomongin",
+            "ngobrol"
+          ],
+          "jadi": "omon-omon"
+        },
+        {
+          "dari": [
+            "janji"
+          ],
+          "jadi": "janji, bukan omon-omon"
+        },
+        {
+          "dari": [
+            "fakta",
+            "data"
+          ],
+          "jadi": "data, bukan omon-omon"
+        }
+      ]
+    },
+    {
+      "id": "sorry",
+      "tag": "ss07",
+      "nama": "Eh, sorry, sorry",
+      "rules": [
+        {
+          "dari": [
+            "maaf",
+            "sori",
+            "sorry",
+            "sory",
+            "mangap"
+          ],
+          "jadi": "eh, sorry, sorry"
+        },
+        {
+          "dari": [
+            "anjing",
+            "bangsat",
+            "goblok",
+            "tolol",
+            "bego",
+            "kampret",
+            "sialan",
+            "ndasmu",
+            "brengsek"
+          ],
+          "jadi": "eh, sorry, sorry"
+        }
+      ]
+    },
+    {
+      "id": "penutup",
+      "tag": "ss08",
+      "nama": "Penutup pidato",
+      "rules": [
+        {
+          "dari": [
+            "terima kasih",
+            "terimakasih",
+            "makasih",
+            "makasi",
+            "thanks",
+            "thank you",
+            "thx",
+            "tengkyu",
+            "trims"
+          ],
+          "jadi": "terima kasih, saudara-saudara. sekali lagi, terima kasih"
+        },
+        {
+          "dari": [
+            "dah",
+            "bye",
+            "dadah",
+            "daah",
+            "see you"
+          ],
+          "jadi": "saya kira itu dari saya"
+        },
+        {
+          "dari": [
+            "semangat"
+          ],
+          "jadi": "semangat! pantang menyerah!"
+        },
+        {
+          "dari": [
+            "capek",
+            "cape",
+            "lelah"
+          ],
+          "jadi": "lelah, tapi pantang menyerah"
+        },
+        {
+          "dari": [
+            "susah",
+            "sulit"
+          ],
+          "jadi": "sulit, tapi kita hadapi kesulitan"
+        },
+        {
+          "dari": [
+            "merdeka"
+          ],
+          "jadi": "merdeka! merdeka!"
+        }
+      ]
+    }
+  ]
+}
