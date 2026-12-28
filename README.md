@@ -22,7 +22,8 @@ Like fonts that turn `->` into an arrow, Wowo Sans keeps its substitution rules 
 
 1. The first and last letter of every word are swapped for marked copies that look identical. Each trigger word in `lexicon.json` then becomes one plain ligature from its marked first letter to its marked last letter, so it only matches a whole word: "kaya" is swapped, "kayangan" and "bener-bener" are not. The marks are removed again before kerning. Chat spellings and abbreviations (bgt, mksh, gatau) are listed as their own triggers, and stretched letters (bangettt, makasiiih) are generated automatically, so the 948 triggers cover about 4,800 spellings.
 2. The ligature is expanded into "Wowo" versions of the letters, which carry a red squiggle drawn with a COLR colour layer.
-3. The last `!` or `?` of a sentence gets "Setuju? Setuju!" or "Betul enggak?" added.
+3. Neighbouring results from the same theme that repeat each other are merged ("boong, ngomong doang" gives "omon-omon, omon-omon, omon-omon" once, not four times), and a `,` `.` `!` or `?` typed right after a result that already ends in `!` `?` or `.` is dropped.
+4. The last `!` or `?` of a sentence gets "Setuju? Setuju!" or "Betul enggak?" added.
 
 Every theme is its own font feature. The eight base themes are on by default through `calt`. The three occasions and Naik Panggung are opt-in.
 
@@ -101,7 +102,7 @@ npm run preview   # serve the build
 
 ## Performance
 
-The site is static and ships very little: about 130 KB of fonts (Wowo Sans with all its spellings at 84 KB, plus the Archivo subset, both self-hosted and preloaded), inlined CSS and one small script per page. Lists are rendered at build time, so pages don't shift while loading. On the podium, the converter caches its word lookup, only the parts of the page that changed are updated on each key, and the endless animations pause while they are off screen. Lighthouse (mobile) scores 100 for performance, accessibility, best practices and SEO on every page.
+The site is static and ships very little: about 150 KB of fonts (Wowo Sans with all its spellings at 102 KB, plus the Archivo subset), both self-hosted; Wowo Sans is preloaded only on the home page, where the podium needs it first, inlined CSS and one small script per page. Lists are rendered at build time, so pages don't shift while loading. On the podium, the converter caches its word lookup, only the parts of the page that changed are updated on each key, and the endless animations pause while they are off screen. Lighthouse (mobile) scores 99 to 100 for performance and 100 for accessibility, best practices and SEO on every page.
 
 ## Known limits
 
