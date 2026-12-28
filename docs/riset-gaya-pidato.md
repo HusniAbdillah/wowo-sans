@@ -24,7 +24,7 @@ Catatan ini dipakai untuk menyusun daftar frasa Wowo Sans dari pidato Presiden P
 
 ## Temuan tambahan (Desember 2026)
 
-Dibaca ulang dari transkrip Rakornas 2026, Indonesia Economic Outlook 2026, acara Satgas PKH, dan liputan Jawa Pos serta Mojok. Ciri di bawah ini menambah kamus dari 197 menjadi 880 kata pemicu.
+Dibaca ulang dari transkrip Rakornas 2026, Indonesia Economic Outlook 2026, acara Satgas PKH, dan liputan Jawa Pos serta Mojok. Ciri di bawah ini menambah kamus dari 197 menjadi 880 kata pemicu (kini 948 setelah ucapan viral di bawah).
 
 | Ciri | Contoh dari sumber | Dipakai di font sebagai |
 |---|---|---|
@@ -56,6 +56,25 @@ Orang jarang mengetik rapi, jadi kamus kini juga mengenali:
 - Seruan "antek asing", sindiran untuk pakar, dan komentar soal kebijakan tertentu dari liputan Mojok: itu isi dan sindiran, bukan gaya.
 - Aturan lama "capek deh → empat kali kalah, yang kelima kita menang!" diganti "capek? tidak ada kata capek, saudara-saudara!", karena yang lama menyinggung riwayat pribadi, bukan gaya bicara.
 
+## Ucapan viral (dicek ke berita, Desember 2026)
+
+Banyak meme salah kutip, jadi yang dipakai hanya ucapan yang dikutip langsung oleh media dengan tanggal dan acaranya. Semua hasil di font ditulis ulang sebagai parodi gaya.
+
+| Ucapan | Sumber | Dipakai di font sebagai |
+|---|---|---|
+| "Pidato saya masih ada lima halaman. Mau dengar pidato atau joget?" | Kampanye di GBK, 10 Feb 2024 (JPNN) | pidato / presentasi → "pidato saya masih panjang. mau dengar pidato atau joget?" |
+| "Saya sudah dipesan saya tidak boleh joget." "Rakyat kita suka joget kok" | HUT ke-28 PAN, 18 Sep 2026 (Antara, Okezone) | joget / gemoy → "saya sudah dipesan, saya tidak boleh joget. tapi rakyat kita suka joget kok!" |
+| "Tenang, tenang" | HUT ke-28 PAN (Antara) | tenang / santai / santuy → "tenang, tenang" |
+| "terima kasih atas kokopan... eh kekompakan teamwork" (salah ucap lalu dikoreksi) | Sidang Kabinet Paripurna (Pojoksatu, Okt 2026) | kompak / teamwork / kerja sama → "kokopan, eh, kekompakan teamwork" |
+| "mungkin satu tahun perlu juga retreat lagi. Rupanya saudara-saudara nostalgia ingin tinggal di tenda" | Sidang Kabinet Paripurna, 20 Okt 2025 (Jawa Pos) | retreat / healing / outing → kalimat yang sama (acara Rapat Kabinet) |
+| "Saya dulu tentara, tapi saya takut sama dokter sebetulnya", "kalau lihat suntikan saya nervous, saya takut" | Peresmian gedung RS Harapan Kita, 28 Nov 2026 (Metro TV) | dokter → "saya dulu tentara, tapi saya takut sama dokter", suntik / vaksin dan grogi / nervous → "nervous, saya takut" |
+| "Saya mau memberi pengakuan." | Acara yang sama (Metro TV) | ngaku / pengakuan → "saya mau memberi pengakuan" |
+| "Maaf saya mohon izin," sambil mengangkat cangkir kopi; "Memang kopi di Indonesia yang terbaik." | Sidang Tahunan MPR, 14 Agt 2026 (RCTI+) | izin → "maaf, saya mohon izin", kopi / ngopi → "memang kopi di Indonesia yang terbaik" |
+| "Sekarang sudah banyak becandanya, tidak galak seperti dulu." | Acara PSI, 24 Okt 2023 (Bisnis.com) | galak / marah / emosi → "galak? tidak, sekarang sudah banyak becandanya" |
+| "Terus terang saya juga ingin istirahat." | Rapat kader, 8 Jan 2017 (JPNN) | istirahat / libur / rebahan → "terus terang, saya juga ingin istirahat" |
+
+Sengaja tidak dipakai: "emang gue pikirin" (diucapkan sambil bercanda, tapi banyak yang membacanya sebagai menyepelekan kritik), bagian "sudah dua kali kalah" dari kelakar soal galak (riwayat pribadi), bagian soal daerah penghasil kopi dan pemilu (dukungan politik), dan "ndasmu" yang tetap hanya diganti "eh, sorry, sorry".
+
 ## Yang sengaja tidak dipakai
 
 - Hinaan, julukan untuk lawan politik, dan kata kasar asli (misalnya "ndasmu" tidak pernah ditampilkan, hanya diganti "eh, sorry, sorry").
@@ -73,3 +92,11 @@ Orang jarang mengetik rapi, jadi kamus kini juga mengenali:
 - Analisis retorika pidato Presiden Prabowo, Jurnal PIKMA Amikom: https://jurnal.amikom.ac.id/index.php/pikma/article/download/2333/890/13533
 - Pidato lengkap Presiden Prabowo di Rakornas 2026, Bisnis.com: https://kabar24.bisnis.com/read/20260202/15/1949305/ini-pidato-lengkap-prabowo-di-rakornas-2026
 - Pidato Presiden pada Indonesia Economic Outlook 2026, setneg.go.id: https://www.setneg.go.id/baca/index/pidato_presiden_pada_indonesia_economic_outlook_2026
+- Kampanye di GBK, 10 Feb 2024, JPNN: https://m.jpnn.com/news/2-kali-prabowo-bertanya-mau-dengar-pidato-atau-berjoget
+- HUT ke-28 PAN, Antara: https://bali.antaranews.com/berita/413759/prabowo-sebut-dipesan-tak-boleh-joget-karena-dinilai-tak-pantas
+- Salah ucap "kokopan", Pojoksatu: https://pojoksatu.id/nasional/salah-ucap-kokopan-saat-pidato-apresiasi-kabinet-momen-slip-lidah-presiden-prabowo-viral-di-media-sosial
+- Sidang Kabinet satu tahun, Jawa Pos: https://www.jawapos.com/politik/2510200291/sidang-kabinet-paripurna-satu-tahun-pemerintahan-prabowo-penuh-canda-kelakar-ajak-menteri-kabinet-merah-putih-retreat-lagi
+- Takut sama dokter, Metro TV: https://www.metrotvnews.com/play/Ky6CqlR5-prabowo-saya-dulu-tentara-tapi-takut-sama-dokter
+- Kopi di Sidang Tahunan MPR, RCTI+: https://www.rctiplus.com/news/detail/nasional/5451493/prabowo-kelakar-daerah-penghasil-kopi-dukung-dirinya--tenang--pemilu-masih-lama
+- Kelakar tidak galak lagi, Bisnis.com: https://kabar24.bisnis.com/read/20231024/15/1707568/kelakar-prabowo-sudah-tidak-galak-seperti-dulu-sudah-dua-kali-kalah
+- Ingin istirahat, JPNN: https://www.jpnn.com/news/pak-prabowo-sudah-letih-pengin-pensiun-tapi
