@@ -7,6 +7,7 @@ export default defineConfig({
   site: "https://wowo-sans.vercel.app",
   output: "static",
   trailingSlash: "never",
-  build: { format: "file" },
+  // CSS ditanam langsung di halaman: tidak ada stylesheet yang menahan tampilan pertama
+  build: { format: "file", inlineStylesheets: "always" },
   devToolbar: { enabled: false },
 });
