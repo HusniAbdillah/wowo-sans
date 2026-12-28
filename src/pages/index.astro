@@ -347,7 +347,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
   $("salin").addEventListener("click", () => {
     const t = W.convert(teks.value, opts());
     if (!t.trim()) { $("status").textContent = "Ketik sesuatu dulu."; return; }
-    copy(t + "\n\n" + W.label, "Tersalin, lengkap dengan label parodi.");
+    copy(t + "\n\n" + W.label, "Tersalin.");
   });
 
   function save(filename, blob, statusEl) {

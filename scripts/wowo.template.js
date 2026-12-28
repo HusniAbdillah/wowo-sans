@@ -7,7 +7,7 @@
 */
 (function (root) {
   var DATA = __DATA__;
-  var LABEL = "(Teks parodi gaya pidato, dibuat dengan Wowo Sans. Bukan ucapan asli.)";
+  var LABEL = "(parodi · Wowo Sans)";
   var EDGE_L = "(?<![\\p{L}\\p{N}-])", EDGE_R = "(?![\\p{L}\\p{N}-])";
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function active(opts) {
