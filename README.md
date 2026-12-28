@@ -4,7 +4,7 @@
 
 A parody font that turns what you type into a fiery Indonesian podium speech. Type "halo guys, jujur aja gue capek banget" and the font draws "Saudara-saudara sekalian saudara-saudara sekalian, saya terus terang saja saya lelah, tapi pantang menyerah sekali, sekali", with a red squiggle under every word it swapped.
 
-> **Parody of a speaking style, not real quotes.** Wowo Sans imitates how President Prabowo Subianto speaks in public (greetings to the crowd, call-and-response, repetition, exclamations). It contains no insults, no profanity, and no invented policy statements or numbers.
+> **Parody of a speaking style, not real quotes.** Wowo Sans imitates a signature Indonesian podium speech style, the fiery kind you hear at rallies and state events (greetings to the crowd, call-and-response, repetition, exclamations). It contains no insults, no profanity, and no invented policy statements or numbers.
 
 | You type | The font shows |
 |---|---|
