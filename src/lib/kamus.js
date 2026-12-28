@@ -6,8 +6,9 @@ export function kamusHtml(q, st) {
   let n = 0;
   const html = W.themes.map((t) => {
     const seen = new Map();
-    W.words.forEach(([from, to, theme]) => {
-      if (theme !== t.id || from !== from.toLowerCase()) return;
+    W.words.forEach(([from, to, theme, , auto]) => {
+      // variasi huruf dipanjangkan (bangettt) dibuat otomatis, tidak perlu didaftar
+      if (theme !== t.id || auto) return;
       if (!seen.has(to)) seen.set(to, []);
       seen.get(to).push(from);
     });
