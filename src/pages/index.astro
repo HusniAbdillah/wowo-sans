@@ -2,6 +2,12 @@
 import Base from "../layouts/Base.astro";
 import Bunting from "../components/Bunting.astro";
 import Nav from "../components/Nav.astro";
+import { W } from "../lib/site.js";
+import { PAIRS } from "../lib/cara-kerja.js";
+
+// Pilihan acara dan running text dirender saat build supaya podium tidak bergeser saat dimuat
+const ACARA = [{ id: "umum", nama: "Umum" }].concat(W.themes.filter((t: any) => t.acara));
+const TICK = PAIRS.concat(PAIRS);
 ---
 <Base
   title="Wowo Sans"
@@ -19,8 +25,10 @@ import Nav from "../components/Nav.astro";
   <Nav page="index" />
 
   <div class="stage">
-    <div class="acara" role="radiogroup" aria-label="Acara" id="acara"></div>
-    <p id="pidato" aria-live="off"></p>
+    <div class="acara" role="radiogroup" aria-label="Acara" id="acara">
+      {ACARA.map((a: any) => <label><input type="radio" name="acara" id={`acara-${a.id}`} value={a.id} checked={a.id === "umum"} /><span>{a.nama}</span></label>)}
+    </div>
+    <p id="pidato" aria-live="off"><span class="hint">Saudara-saudara sekalian, silakan ketik di bawah.</span></p>
     <div class="ketik">
       <label for="teks">Ketik kalimatmu</label>
       <textarea id="teks" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="misalnya: halo guys, jujur aja gue capek"></textarea>
@@ -69,7 +77,7 @@ import Nav from "../components/Nav.astro";
 
 <div class="ticker" aria-hidden="true">
   <div class="live"><i></i>Siaran langsung</div>
-  <div class="track"><div class="row" id="ticker"></div></div>
+  <div class="track"><div class="row" id="ticker">{TICK.map((p) => <span>{p}<b>{p}</b></span>)}</div></div>
 </div>
 
 
@@ -221,7 +229,6 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
     kabinet: ["rapat besok, kerjakan laporan ya", "target minggu depan harus beres", "deadline jumat, anggaran hemat!"],
     kenegaraan: ["selamat pagi, hari ini kita bersama", "masa depan dunia ada di sini", "kerja keras demi mimpi bersama"]
   };
-  const PAIRS = ["halo guys", "jujur aja gue capek", "pokoknya ini penting!", "itu bohong", "keren banget", "maaf telat", "lu mau makan apa?", "kayaknya kita harus hemat", "makasih ya, dah"];
   const CHEERS = ["Betul!", "Setuju!", "Luar biasa!", "Hidup!", "Siap!", "Lanjutkan!", "Merdeka!", "Mantap, Pak!"];
   const LEVELS = ["Pemanasan", "Mulai panas", "Berapi-api", "Puncak pidato"];
   const st = state();
@@ -362,8 +369,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
   });
 
   /* ---------- acara ---------- */
-  const ACARA = [{ id: "umum", nama: "Umum" }].concat(OCC);
-  $("acara").innerHTML = ACARA.map(a => `<label><input type="radio" name="acara" id="acara-${a.id}" value="${a.id}" ${a.id === acara ? "checked" : ""}><span>${esc(a.nama)}</span></label>`).join("");
+  $("acara-" + acara).checked = true;
   $("acara").addEventListener("change", e => {
     acara = e.target.value; store.set("wowo-acara", acara);
     if (auto) { clearTimeout(timer); demoI = 0; teks.value = ""; later(play, 200); }
@@ -481,8 +487,6 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
   });
 
   /* ---------- bagian bawah ---------- */
-  const tick = PAIRS.map(p => `<span>${esc(p)}<b>${esc(p)}</b></span>`).join("");
-  $("ticker").innerHTML = tick + tick;
   function renderTicker() { const f = features(); document.querySelectorAll(".ticker b").forEach(b => b.style.fontFeatureSettings = f); }
 
   if (!autoSize) { const fitObs = new ResizeObserver(fit); fitObs.observe(teks); }
