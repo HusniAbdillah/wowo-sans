@@ -1,0 +1,21 @@
+{
+  "name": "wowo-sans",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A parody font that turns your typing into a fiery Indonesian podium speech.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "font": "python3 scripts/build_font.py",
+    "test": "python3 test/test.py"
+  },
+  "engines": {
+    "node": ">=22.23"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  }
+}
