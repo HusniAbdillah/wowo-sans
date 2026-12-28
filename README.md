@@ -112,7 +112,8 @@ Rules for the lexicon:
 
 ## Credits and licence
 
-- Letters from [Inter](https://github.com/rsms/inter) by The Inter Project Authors, SIL Open Font License 1.1. Wowo Sans is a derivative of Inter and is also licensed under the [OFL 1.1](LICENSE-OFL.txt).
+- **Font:** letters from [Inter](https://github.com/rsms/inter) by The Inter Project Authors, SIL Open Font License 1.1. Wowo Sans is a derivative of Inter, so `WowoSans.ttf`, `WowoSans.woff2` and `source/` are also under the [OFL 1.1](LICENSE-OFL.txt).
+- **Code:** the website, `wowo.js`, the build and test scripts and `lexicon.json` are under the [MIT License](LICENSE), © 2026 Husni Abdillah.
 - No photos, state emblems, party logos or likenesses are used.
 
 ---
@@ -127,3 +128,5 @@ Wowo Sans adalah font parodi yang mengubah tampilan ketikanmu jadi gaya pidato b
 - **Aturan main:** bercanda soal gaya, bukan menyerang orangnya. Tanpa hinaan, kata kasar, fitnah, atau angka dan kebijakan karangan.
 
 Riset gaya bicaranya ada di [docs/riset-gaya-pidato.md](docs/riset-gaya-pidato.md).
+
+Lisensi: fontnya SIL OFL 1.1 (turunan Inter), kodenya MIT. Lihat [LICENSE](LICENSE).
