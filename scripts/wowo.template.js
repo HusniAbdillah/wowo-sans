@@ -126,6 +126,23 @@
     }
     return out;
   }
+  // Seperti di font: kata penyerta ("dong", "sih", "ya", juga "yaa") tepat setelah hasil
+  // berakhiran ! ? . ditelan, sebelum penggabungan, dalam bentuk kecil, Kapital atau BESAR.
+  var PART = {};
+  (function () {
+    var forms = [];
+    DATA.partikel.forEach(function (w) { for (var k = 0; k <= 2; k++) forms.push(w + w.charAt(w.length - 1).repeat(k)); });
+    var all = forms.concat(forms.map(cap), forms.map(function (w) { return w.toUpperCase(); }));
+    PART.re = new RegExp("^ (?:" + all.join("|") + ")" + EDGE_R, "u");
+  })();
+  function particles(parts) {
+    return parts.map(function (p, i) {
+      var prev = parts[i - 1];
+      if (p.c || !prev || prev.c !== "kata" || !/[!?.]$/.test(prev.t)) return p;
+      var m = PART.re.exec(p.t);
+      return m ? { t: p.t.slice(m[0].length), c: false } : p;
+    }).filter(function (p) { return p.t.length; });
+  }
   function absorb(parts) {
     return parts.map(function (p, i) {
       var prev = parts[i - 1];
@@ -140,7 +157,7 @@
     var parts = [{ t: text, c: false }];
     // seperti di font: frasa dua kata dulu, baru kata tunggal
     c.steps.forEach(function (st) { parts = applyWords(parts, st); });
-    parts = absorb(merge(merge(parts.filter(function (p) { return p.t.length; }))));
+    parts = absorb(merge(merge(particles(parts.filter(function (p) { return p.t.length; })))));
     if (opts.panggung && DATA.panggung) {
       if (!PANG_MAP) { PANG_MAP = {}; DATA.panggung.dari_ke.forEach(function (x) { PANG_MAP[x[0]] = x[1]; }); }
       parts = parts.map(function (p) {
