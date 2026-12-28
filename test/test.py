@@ -1,6 +1,6 @@
 """Uji Wowo Sans: bentuk teks dengan HarfBuzz, lalu bandingkan dengan public/wowo.js.
 
-Jalankan:  python3 test/test.py   (butuh: pip install uharfbuzz fonttools, dan node)
+Jalankan:  npm test   (atau python3 test/test.py; butuh: pip install uharfbuzz fonttools, dan node)
 """
 import json
 import subprocess
@@ -63,8 +63,11 @@ def shape_text(font_bytes, names, cmap_rev, text, features=None):
 
 def js_convert(opts):
     """Panggil WowoSans.convert(teks, opts) di node untuk semua contoh."""
-    code = ("const W=require(process.argv[1]);const o=JSON.parse(process.argv[2]);"
-            "const s=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+    # wowo.js dijalankan sebagai skrip biasa, sama seperti di browser
+    code = ("const fs=require('fs'),vm=require('vm');const ctx={};"
+            "vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),ctx);const W=ctx.WowoSans;"
+            "const o=JSON.parse(process.argv[2]);"
+            "const s=JSON.parse(fs.readFileSync(0,'utf8'));"
             "process.stdout.write(JSON.stringify(s.map(t=>W.convert(t,o))))")
     r = subprocess.run(["node", "-e", code, str(ROOT / "public" / "wowo.js"), json.dumps(opts)],
                        input=json.dumps(SAMPLES), capture_output=True, text=True, check=True)
