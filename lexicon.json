@@ -44,7 +44,21 @@
         },
         {
           "dari": [
-            "selamat pagi"
+            "selamat pagi",
+            "gm",
+            "morning",
+            "pagi semua",
+            "pagi semuanya",
+            "selamat pagi semua",
+            "selamat pagi semuanya",
+            "pagi guys",
+            "pagi gaes",
+            "met pagi",
+            "good morning",
+            "good morning guys",
+            "good morning semua",
+            "good morning everyone",
+            "good morning all"
           ],
           "jadi": "selamat pagi, salam sejahtera bagi kita sekalian"
         },
@@ -62,7 +76,13 @@
         },
         {
           "dari": [
-            "selamat malam"
+            "selamat malam",
+            "good night",
+            "good nite",
+            "malam semua",
+            "malam semuanya",
+            "selamat malam semua",
+            "met malam"
           ],
           "jadi": "selamat malam, salam sejahtera bagi kita sekalian"
         },
@@ -209,7 +229,9 @@
             "jujur deh",
             "jujur sih",
             "terus terang",
-            "jjur"
+            "jjur",
+            "sejujurnya",
+            "jujurnya"
           ],
           "jadi": "saya terus terang saja"
         },
@@ -487,6 +509,96 @@
             "woles"
           ],
           "jadi": "tenang, tenang"
+        },
+        {
+          "dari": [
+            "coba lagi",
+            "coba lg",
+            "cobain lagi"
+          ],
+          "jadi": "coba lagi! jangan menyerah!"
+        },
+        {
+          "dari": [
+            "pasti bisa",
+            "harus bisa",
+            "bisa kok",
+            "pasti bisa kok"
+          ],
+          "jadi": "bisa! pasti bisa! harus bisa!"
+        },
+        {
+          "dari": [
+            "gapapa",
+            "ga papa",
+            "gak papa",
+            "nggak papa",
+            "ngga papa",
+            "gpp",
+            "gapapa kok",
+            "tidak apa-apa",
+            "nggak apa-apa",
+            "gak apa-apa",
+            "its okay",
+            "it's okay",
+            "no problem",
+            "no prob"
+          ],
+          "jadi": "tidak apa-apa, tidak apa-apa"
+        },
+        {
+          "dari": [
+            "yaudah",
+            "ywdh",
+            "yodah",
+            "yaudah lah",
+            "yasudah"
+          ],
+          "jadi": "ya sudah, kita lanjut!"
+        },
+        {
+          "dari": [
+            "hati-hati",
+            "hati2",
+            "ati-ati",
+            "hati-hati di jalan",
+            "hati2 di jalan",
+            "hati-hati ya",
+            "take care",
+            "tiati"
+          ],
+          "jadi": "hati-hati, saudara-saudara, hati-hati!"
+        },
+        {
+          "dari": [
+            "bentar",
+            "sebentar",
+            "tunggu bentar",
+            "bntr",
+            "btr",
+            "tunggu sebentar",
+            "wait",
+            "sabar"
+          ],
+          "jadi": "sabar, sabar, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "otw",
+            "on the way",
+            "otewe",
+            "lagi otw"
+          ],
+          "jadi": "saya dalam perjalanan, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "bentar lagi",
+            "sebentar lagi",
+            "bntr lagi",
+            "otw bentar lagi"
+          ],
+          "jadi": "sebentar lagi, saudara-saudara, sebentar lagi!"
         }
       ],
       "bawaan": true
@@ -689,12 +801,74 @@
         {
           "dari": [
             "pidato",
-            "presentasi",
             "ceramah",
-            "sambutan",
-            "presentasiin"
+            "sambutan"
           ],
           "jadi": "pidato saya masih panjang. mau dengar pidato atau joget?"
+        },
+        {
+          "dari": [
+            "apa kabar",
+            "apa kabarnya",
+            "pa kabar",
+            "apa kabs",
+            "gimana kabarnya",
+            "gimana kabar",
+            "gmn kabarnya",
+            "kabarnya gimana",
+            "apa kabar guys",
+            "apa kabar semua",
+            "apa kabar semuanya",
+            "gimana kabarnya guys",
+            "gimana kabarnya semua",
+            "apa kabar gaes",
+            "how are you"
+          ],
+          "jadi": "apa kabar semua? sehat? sehat!"
+        },
+        {
+          "dari": [
+            "presentasi",
+            "presentasiin"
+          ],
+          "jadi": "presentasi? pidato saya masih panjang. mau dengar pidato atau joget?"
+        },
+        {
+          "dari": [
+            "tolong",
+            "tolongin",
+            "bantuin",
+            "bantu dong",
+            "minta tolong",
+            "tolong dong",
+            "tolong dong bantuin",
+            "tolong bantuin",
+            "bantuin dong",
+            "bantuin aku",
+            "bantuin gue",
+            "help",
+            "help me",
+            "please",
+            "plis",
+            "pliss",
+            "pls",
+            "plz",
+            "mohon bantuannya"
+          ],
+          "jadi": "saya mohon bantuan saudara-saudara sekalian"
+        },
+        {
+          "dari": [
+            "gak bisa",
+            "ga bisa",
+            "nggak bisa",
+            "ngga bisa",
+            "gabisa",
+            "gk bisa",
+            "tidak bisa",
+            "g bisa"
+          ],
+          "jadi": "tidak bisa? harus bisa!"
         }
       ],
       "tanda_baca": [
@@ -886,9 +1060,7 @@
         },
         {
           "dari": [
-            "dokter",
-            "dokternya",
-            "ke dokter"
+            "dokternya"
           ],
           "jadi": "saya dulu tentara, tapi saya takut sama dokter"
         },
@@ -901,6 +1073,60 @@
             "jarum suntik"
           ],
           "jadi": "kalau lihat suntikan, saya nervous, saya takut"
+        },
+        {
+          "dari": [
+            "dokter"
+          ],
+          "jadi": "dokter? saya dulu tentara, tapi saya takut sama dokter"
+        },
+        {
+          "dari": [
+            "ke dokter"
+          ],
+          "jadi": "ke dokter? saya dulu tentara, tapi saya takut sama dokter"
+        },
+        {
+          "dari": [
+            "selamat ya",
+            "congrats",
+            "congratulations",
+            "congratz",
+            "selamat bro",
+            "proud of you"
+          ],
+          "jadi": "selamat! luar biasa, sangat-sangat luar biasa!"
+        },
+        {
+          "dari": [
+            "happy birthday",
+            "hbd",
+            "selamat ulang tahun",
+            "met ultah",
+            "selamat ultah",
+            "happy bday",
+            "met ulang tahun"
+          ],
+          "jadi": "selamat ulang tahun! sehat selalu, luar biasa!"
+        },
+        {
+          "dari": [
+            "wkwk",
+            "wkwkwk",
+            "wkwkwkwk",
+            "haha",
+            "hahaha",
+            "hahahaha",
+            "ngakak",
+            "lol",
+            "awokwok",
+            "awkwk",
+            "xixi",
+            "hihi",
+            "kwkw",
+            "lmao"
+          ],
+          "jadi": "ha ha ha!"
         }
       ],
       "bawaan": true
@@ -961,18 +1187,6 @@
         },
         {
           "dari": [
-            "duit",
-            "cuan",
-            "uang",
-            "doku",
-            "fulus",
-            "money",
-            "duid"
-          ],
-          "jadi": "uang rakyat"
-        },
-        {
-          "dari": [
             "korupsi",
             "korup",
             "koruptor"
@@ -991,7 +1205,11 @@
           "dari": [
             "hemat",
             "irit",
-            "ngirit"
+            "ngirit",
+            "bokek",
+            "tanggal tua",
+            "lagi bokek",
+            "boke"
           ],
           "jadi": "hemat, kita hemat"
         },
@@ -1015,13 +1233,28 @@
         },
         {
           "dari": [
+            "negara kaya",
+            "negara kita kaya",
+            "negara kita",
+            "negeri kita",
+            "negara kita kaya raya"
+          ],
+          "jadi": "negara kita yang begini kaya"
+        },
+        {
+          "dari": [
             "kopi",
-            "ngopi",
             "coffee",
-            "kopinya",
+            "kopinya"
+          ],
+          "jadi": "kopi? memang kopi di Indonesia yang terbaik"
+        },
+        {
+          "dari": [
+            "ngopi",
             "ngopi dulu"
           ],
-          "jadi": "memang kopi di Indonesia yang terbaik"
+          "jadi": "ngopi? memang kopi di Indonesia yang terbaik"
         }
       ],
       "bawaan": true
@@ -1054,7 +1287,9 @@
             "prank",
             "dusta",
             "boongan",
-            "bohongan"
+            "bohongan",
+            "fake news",
+            "berita bohong"
           ],
           "jadi": "omon-omon"
         },
@@ -1105,10 +1340,18 @@
             "katanya",
             "ktnya",
             "kata orang",
-            "konon",
-            "kabarnya"
+            "konon"
           ],
           "jadi": "katanya? omon-omon"
+        },
+        {
+          "dari": [
+            "jangan percaya",
+            "jgn percaya",
+            "jangan mudah percaya",
+            "jangan langsung percaya"
+          ],
+          "jadi": "jangan percaya omon-omon!"
         }
       ],
       "bawaan": true
@@ -1356,15 +1599,88 @@
         },
         {
           "dari": [
-            "istirahat",
-            "libur",
-            "liburan",
-            "cuti",
-            "rebahan",
-            "tidur",
-            "bobo"
+            "istirahat"
           ],
           "jadi": "terus terang, saya juga ingin istirahat"
+        },
+        {
+          "dari": [
+            "libur"
+          ],
+          "jadi": "libur? terus terang, saya juga ingin istirahat"
+        },
+        {
+          "dari": [
+            "liburan"
+          ],
+          "jadi": "liburan? terus terang, saya juga ingin istirahat"
+        },
+        {
+          "dari": [
+            "cuti"
+          ],
+          "jadi": "cuti? terus terang, saya juga ingin istirahat"
+        },
+        {
+          "dari": [
+            "rebahan",
+            "mager"
+          ],
+          "jadi": "rebahan? terus terang, saya juga ingin istirahat"
+        },
+        {
+          "dari": [
+            "tidur"
+          ],
+          "jadi": "tidur? terus terang, saya juga ingin istirahat"
+        },
+        {
+          "dari": [
+            "bobo"
+          ],
+          "jadi": "bobo? terus terang, saya juga ingin istirahat"
+        },
+        {
+          "dari": [
+            "numpuk",
+            "menumpuk",
+            "numpuk banget"
+          ],
+          "jadi": "numpuk? kita hadapi, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "deadline",
+            "dedlain",
+            "dedlen",
+            "deadline besok",
+            "deadline hari ini"
+          ],
+          "jadi": "deadline? kita kejar, pantang mundur!"
+        },
+        {
+          "dari": [
+            "lembur",
+            "lemburan",
+            "overtime"
+          ],
+          "jadi": "lembur? tidak apa-apa, saya siap!"
+        },
+        {
+          "dari": [
+            "resign",
+            "mau resign",
+            "pengen resign",
+            "resign aja"
+          ],
+          "jadi": "resign? tidak ada kata menyerah!"
+        },
+        {
+          "dari": [
+            "kalah",
+            "kalah lagi"
+          ],
+          "jadi": "kalah? kita bangkit lagi!"
         }
       ],
       "bawaan": true
@@ -1534,8 +1850,6 @@
         },
         {
           "dari": [
-            "deadline",
-            "dedlain",
             "tenggat"
           ],
           "jadi": "tenggat waktu. ini perintah!"
@@ -1606,7 +1920,6 @@
         },
         {
           "dari": [
-            "resign",
             "reshuffle",
             "diganti",
             "dipecat",
