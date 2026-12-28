@@ -1,5 +1,5 @@
 // Contoh sebelum-sesudah dan ciri gaya bicara untuk halaman Cara kerja.
-export const PAIRS = ["halo guys", "jujur aja gue capek bangettt", "pokoknya ini penting!", "itu boong, ngomong doang", "keren bgt", "maaf telat, macet parah dll", "lu mau makan apa?", "gatau ah, terserah", "kayaknya kita harus hemat", "makasiiih ya, dah"];
+export const PAIRS = ["halo guys", "jujur aja gue capek bangettt", "pokoknya ini penting!", "itu boong, ngomong doang", "keren bgt", "maaf telat, macet parah dll", "lu mau makan apa?", "gatau ah, terserah", "kayaknya kita harus hemat", "makasiiih ya, dah", "kerjaan numpuk, deadline besok"];
 
 export const TRAITS = [
   ["Sapaan ke hadirin", "\"Saudara-saudara sekalian\" di pembuka dan di tengah pidato."],
