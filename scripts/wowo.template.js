@@ -42,7 +42,7 @@
   }
   var RULES = [], WORDS = [], seen = {};
   DATA.rules.forEach(function (r) {
-    r[2].forEach(function (d) { RULES.push({ theme: DATA.themes[r[0]].id, jadi: r[1], dari: d, all: [d] }); seen[d] = 1; });
+    r[2].forEach(function (d) { RULES.push({ theme: DATA.themes[r[0]].id, o: r[1], jadi: DATA.outs[r[1]], dari: d, all: [d] }); seen[d] = 1; });
   });
   RULES.forEach(function (r) {
     stretched(r.dari).forEach(function (v) { if (!seen[v]) { seen[v] = 1; r.all.push(v); } });
@@ -54,10 +54,10 @@
     var key = r.theme + (r.dari.indexOf(" ") >= 0 ? "|m" : "|s");
     var m = MAPS[key] || (MAPS[key] = { map: {}, words: 1 });
     r.all.forEach(function (v, i) {
-      // variasi huruf dipanjangkan: hanya kecil dan BESAR semua, sama seperti di font
+      // variasi huruf dipanjangkan: kecil, Kapital di depan, BESAR (sama seperti di font)
       var forms = i ? {} : surfaces(v);
-      if (i) { forms[v] = "lc"; forms[v.toUpperCase()] = "uc"; }
-      Object.keys(forms).forEach(function (f) { m.map[f] = { kind: forms[f], jadi: r.jadi }; });
+      if (i) { forms[v] = "lc"; forms[cap(v)] = "tc"; forms[v.toUpperCase()] = "uc"; }
+      Object.keys(forms).forEach(function (f) { m.map[f] = { kind: forms[f], jadi: r.jadi, o: r.o }; });
       m.words = Math.max(m.words, v.split(/[^\p{L}\p{N}-]+/u).length);
     });
   });
@@ -100,13 +100,38 @@
         }
         if (!hit) { i++; continue; }
         if (toks[i][0] > last) out.push({ t: p.t.slice(last, toks[i][0]), c: false });
-        out.push({ t: styled(hit.e.jadi, hit.e.kind), c: "kata", dari: hit.s });
+        out.push({ t: styled(hit.e.jadi, hit.e.kind), c: "kata", dari: hit.s, o: hit.e.o, k: hit.e.kind });
         last = toks[i + hit.n - 1][1];
         i += hit.n;
       }
       if (last < p.t.length) out.push({ t: p.t.slice(last), c: false });
     });
     return out;
+  }
+  // Seperti di font: hasil berdampingan dari tema yang sama dan saling memuat digabung
+  // (dua putaran, bentuk huruf ikut hasil pertama), lalu
+  // tanda baca yang diketik tepat setelah hasil berakhiran ! ? . ditelan.
+  var GABUNG = {};
+  DATA.gabung.forEach(function (g) { GABUNG[g[0] + "," + g[1]] = g[2]; });
+  function merge(parts) {
+    var out = [], i = 0;
+    while (i < parts.length) {
+      var a = parts[i], sep = parts[i + 1], b = parts[i + 2];
+      var ok = a && b && a.c === "kata" && b.c === "kata" && sep && !sep.c && (sep.t === " " || sep.t === ", ") &&
+        DATA.gabung_bentuk.indexOf(a.k + b.k) >= 0;
+      var w = ok ? GABUNG[a.o + "," + b.o] : undefined;
+      if (w === undefined) { out.push(a); i++; continue; }
+      out.push({ t: styled(DATA.outs[w], a.k), c: "kata", dari: a.dari + sep.t + b.dari, o: w, k: a.k });
+      i += 3;
+    }
+    return out;
+  }
+  function absorb(parts) {
+    return parts.map(function (p, i) {
+      var prev = parts[i - 1];
+      if (p.c || !prev || prev.c !== "kata" || !/[!?.]$/.test(prev.t) || !/^[,.!?]/.test(p.t)) return p;
+      return { t: p.t.slice(1), c: false };
+    });
   }
   var PANG_RE = new RegExp("\\." + EDGE_R + "|[!?]", "gu"), PANG_MAP = null;
   function segments(text, opts) {
@@ -115,6 +140,7 @@
     var parts = [{ t: text, c: false }];
     // seperti di font: frasa dua kata dulu, baru kata tunggal
     c.steps.forEach(function (st) { parts = applyWords(parts, st); });
+    parts = absorb(merge(merge(parts.filter(function (p) { return p.t.length; }))));
     if (opts.panggung && DATA.panggung) {
       if (!PANG_MAP) { PANG_MAP = {}; DATA.panggung.dari_ke.forEach(function (x) { PANG_MAP[x[0]] = x[1]; }); }
       parts = parts.map(function (p) {
