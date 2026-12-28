@@ -1,0 +1,54 @@
+name: Ide frasa
+description: Usulkan kata yang diganti dan hasilnya, tanpa perlu ngoding
+title: "Ide frasa: "
+labels: ["ide frasa"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih! Ingat aturannya: bercanda soal gaya bicara, bukan orangnya. Tanpa hinaan, julukan, kata kasar, fitnah, nama orang sungguhan, atau angka dan kebijakan karangan.
+  - type: input
+    id: dari
+    attributes:
+      label: Kata yang diketik
+      description: Satu atau beberapa kata pemicu, pisahkan dengan koma.
+      placeholder: "misalnya: gimana, gmn"
+    validations:
+      required: true
+  - type: input
+    id: jadi
+    attributes:
+      label: Mau jadi apa
+      description: Hasilnya, sebaiknya pendek.
+      placeholder: "misalnya: bagaimana, saudara-saudara?"
+    validations:
+      required: true
+  - type: dropdown
+    id: tema
+    attributes:
+      label: Tema
+      options:
+        - Sapaan hadirin
+        - Penegasan dan pengulangan
+        - Tanya-jawab dengan hadirin
+        - Luar biasa
+        - Bangsa yang kaya raya
+        - Omon-omon
+        - Eh, sorry, sorry
+        - Penutup pidato
+        - Kampanye
+        - Rapat Kabinet
+        - Pidato Kenegaraan
+        - Belum tahu
+  - type: textarea
+    id: sumber
+    attributes:
+      label: Dari mana gayanya (opsional)
+      description: Potongan berita, transkrip, atau video yang menunjukkan gaya bicara ini.
+  - type: checkboxes
+    id: aturan
+    attributes:
+      label: Aturan isi
+      options:
+        - label: Usulan ini meniru gaya bicara, bukan menghina orang, dan tidak memuat angka atau kebijakan karangan.
+          required: true
