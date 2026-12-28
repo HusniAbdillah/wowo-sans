@@ -24,7 +24,7 @@ Catatan ini dipakai untuk menyusun daftar frasa Wowo Sans dari pidato Presiden P
 
 ## Temuan tambahan (Desember 2026)
 
-Dibaca ulang dari transkrip Rakornas 2026, Indonesia Economic Outlook 2026, acara Satgas PKH, dan liputan Jawa Pos serta Mojok. Ciri di bawah ini menambah kamus dari 197 menjadi 880 kata pemicu (kini 948 setelah ucapan viral di bawah).
+Dibaca ulang dari transkrip Rakornas 2026, Indonesia Economic Outlook 2026, acara Satgas PKH, dan liputan Jawa Pos serta Mojok. Ciri di bawah ini menambah kamus dari 197 menjadi 880 kata pemicu (948 setelah ucapan viral di bawah, lalu 1.111 setelah diuji dengan ratusan kalimat chat sehari-hari di `test/kalimat-chat.txt`).
 
 | Ciri | Contoh dari sumber | Dipakai di font sebagai |
 |---|---|---|

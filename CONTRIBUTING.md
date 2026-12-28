@@ -56,7 +56,7 @@ Yang perlu diingat:
 - **Jangan tulis huruf yang dipanjangkan.** "bangettt" dan "bangeeet" dibuat otomatis dari "banget", dalam huruf kecil, Kapital di depan, dan HURUF BESAR. Singkatan dan ejaan santai (bgt, mksh, boong) tetap perlu ditulis sendiri.
 - **Tulis hasil dengan huruf kecil,** kecuali nama diri seperti "Indonesia". Kalau pemicunya diketik Kapital atau HURUF BESAR, hasilnya ikut.
 - **Jaga hasil tetap pendek.** Satu sampai dua frasa sudah cukup. Hasil yang panjang mudah terpotong di layar HP.
-- **Tambahkan contoh ke tes.** Masukkan satu kalimat yang memakai kata barumu ke daftar `SAMPLES` di `test/test.py`.
+- **Tambahkan contoh ke tes.** Masukkan satu kalimat yang memakai kata barumu ke daftar `SAMPLES` di `test/test.py`. Kalimat chat biasa yang ingin ikut dicek bisa ditambahkan ke `test/kalimat-chat.txt`, satu per baris.
 
 ### 3. Bangun ulang dan tes
 
@@ -100,6 +100,6 @@ Template PR akan muncul otomatis dengan daftar periksa singkat.
 Wowo Sans is driven by one file, `lexicon.json`. Each rule lists trigger words (`dari`) and what they become (`jadi`).
 
 - **Idea without code:** open a [new issue](https://github.com/HusniAbdillah/wowo-sans/issues/new/choose) and pick "Ide frasa" (phrase idea).
-- **Add it yourself:** add a rule to a theme in `lexicon.json`, add one sample sentence to `SAMPLES` in `test/test.py`, then run `npm run font` and `npm test` (needs `pip install fonttools brotli uharfbuzz` and Node 22+). Commit the lexicon, the rebuilt fonts, `public/wowo.js` and `src/lib/wowo.mjs`.
+- **Add it yourself:** add a rule to a theme in `lexicon.json`, add one sample sentence to `SAMPLES` in `test/test.py` (everyday chat lines go in `test/kalimat-chat.txt`), then run `npm run font` and `npm test` (needs `pip install fonttools brotli uharfbuzz` and Node 22+). Commit the lexicon, the rebuilt fonts, `public/wowo.js` and `src/lib/wowo.mjs`.
 
 Rules: a trigger may appear only once across all themes, triggers match whole words only, stretched letters (bangettt) are generated for you, write triggers and outputs in lowercase (proper nouns excepted), keep outputs short. Joke about the speaking style, not the person: no insults, nicknames, slurs, defamation, real names, or made-up numbers, promises and policies.
