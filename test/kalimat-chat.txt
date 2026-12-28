@@ -1,0 +1,352 @@
+# Kalimat chat sehari-hari untuk menguji hasil Wowo Sans. Satu kalimat per baris.
+# Dipakai oleh test/test.py: hasil font dan wowo.js harus sama untuk setiap baris.
+good morning semua
+pagi guys
+selamat pagi semuanya
+halo apa kabar?
+gimana kabarnya guys?
+apa kabar bro
+hai, lagi ngapain?
+lagi apa?
+udah makan belum?
+makan yuk
+gue laper banget
+mau makan apa?
+nasi goreng aja deh
+mie ayam yuk
+bakso enak nih
+ngopi dulu gak sih
+kopi susu satu ya
+pesen gofood aja
+jajan yuk
+diet mulai besok
+kenyang banget
+haus banget
+macet parah
+jalanan macet banget
+gue otw
+otw ya
+on the way bentar lagi
+sorry telat
+maaf telat ya, macet
+bentar ya
+tunggu bentar
+nanti aja
+ntar gue kabarin
+gue udah sampe
+udah sampe mana?
+hati-hati di jalan
+ojol lama banget
+hujan deres banget
+kerjaan numpuk
+kerjaan numpuk, deadline besok
+deadline hari ini
+lembur lagi
+capek kerja
+meeting lagi meeting lagi
+rapat jam berapa?
+boss marah
+gajian kapan sih
+tanggal tua
+gaji udah masuk
+cuti dong
+mau resign aja
+kantor sepi
+wfh enak
+tolong dong bantuin
+bisa bantu gak?
+minta tolong ya
+tolong cek email
+bantuin dong
+nitip ya
+pinjem dulu seratus
+makasih ya udah bantu
+makasih banyak bro
+thanks ya
+sama-sama
+gapapa kok
+santai aja
+oke siap
+siap bos
+noted
+oke noted
+iya iya
+iya bener
+bener banget
+setuju
+gak setuju
+ga mau
+gak bisa
+nggak tau
+gatau deh
+terserah kamu
+bebas
+ya udah
+yaudah lah
+ywdh
+gapapa
+beneran?
+serius?
+masa sih
+yang bener aja
+wkwkwk
+wkwk lucu banget
+haha
+anjir lucu
+ngakak
+kocak banget
+gila sih
+parah sih
+mantap jiwa
+keren banget
+bagus banget
+cakep
+lucu banget
+gemes banget
+kangen
+miss you
+sayang banget
+love you
+semangat ya
+good luck
+semoga lancar
+amin
+selamat ya
+congrats
+happy birthday
+selamat ulang tahun
+hbd ya
+selamat tahun baru
+mudik kapan?
+liburan kemana?
+pengen liburan
+healing yuk
+staycation weekend ini
+weekend ngapain?
+nonton yuk
+filmnya bagus
+seru banget
+bosen
+gabut
+ngantuk banget
+gue mau tidur
+begadang lagi
+insomnia
+pusing banget
+sakit kepala
+lagi sakit
+flu nih
+ke dokter dulu
+besok gue ke dokter
+minum obat dulu
+olahraga yuk
+gym dulu
+lari pagi
+males banget
+mager
+rebahan aja
+tugas kuliah numpuk
+besok ujian
+belajar dulu
+skripsi gak kelar-kelar
+dosennya galak
+kuliah online
+pr matematika susah
+nilai jelek
+lulus juga akhirnya
+wisuda
+kerja kelompok
+presentasi besok
+gue grogi
+deg-degan
+semoga berhasil
+gagal lagi
+coba lagi
+jangan menyerah
+pasti bisa
+yakin bisa
+ayo semangat
+ayo berangkat
+gas ke sana
+gaskeun
+kuy
+cus
+mau ikut gak?
+ikut dong
+gue ikut
+gak ikut
+sibuk
+lagi sibuk
+nanti gue telpon
+angkat telponnya dong
+chat gue gak dibales
+read doang
+balas dong
+sorry baru bales
+maaf baru lihat
+hp gue lowbat
+batre abis
+sinyal jelek
+wifi lemot
+internet mati
+laptop error
+aplikasinya error
+bug lagi
+udah dicoba restart?
+update dulu
+password lupa
+lupa password
+akun gue kena hack
+jangan percaya hoax
+itu hoax
+itu bohong
+fake news
+katanya sih gitu
+kata orang
+gosip mulu
+jangan ghibah
+ngomongin orang mulu
+jujur aja
+jujur gue capek
+sejujurnya
+terus terang
+pokoknya gitu
+intinya gitu
+gitu aja
+ya gitu deh
+gimana dong?
+terus gimana?
+kenapa sih?
+kenapa gitu?
+kok bisa?
+di mana?
+dimana alamatnya?
+kapan?
+jam berapa?
+berapa harganya?
+mahal banget
+murah kok
+diskon gede
+lagi promo
+gratis ongkir
+belanja online
+checkout dulu
+paket udah sampe
+uang gue abis
+gak punya duit
+bokek
+hemat dulu
+nabung yuk
+investasi
+cuan
+rugi
+untung banget
+sukses terus
+mantap bos
+keren bro
+top markotop
+juara
+hebat
+luar biasa
+gokil
+epic
+wow
+astaga
+ya ampun
+waduh
+duh
+aduh
+yah
+oh gitu
+oh oke
+hmm
+oke deh
+siap laksanakan
+laporan udah aku kirim
+cek laporan ya
+target bulan ini
+kpi gue
+review kerjaan
+feedback dong
+revisi lagi
+klien minta revisi
+project baru
+kerja sama yuk
+tim kita kompak
+teamwork
+solid banget
+bangga sama kalian
+kalian hebat
+kamu keren
+lu gila
+lu keren
+gue bangga
+negara kita kaya
+indonesia keren
+cinta indonesia
+merdeka
+hari kemerdekaan
+upacara bendera
+pulang kampung
+kampung halaman
+rindu rumah
+mama masak apa?
+ibu bilang pulang
+ayah lagi kerja
+adik lagi sekolah
+kakak lagi kuliah
+temen gue sakit
+temenin dong
+jalan yuk
+main yuk
+main game
+mabar yuk
+push rank
+kalah lagi
+menang
+gg
+noob
+ngopi santai
+nongkrong yuk
+dah ya
+bye
+see you
+sampai jumpa
+dadah
+sekian
+udah dulu ya
+itu aja
+selesai
+beres
+done
+# kalimat yang lebih panjang
+pagi guys, hari ini meeting jam 10 ya
+bro sorry banget gue telat, jalanan macet parah
+makasih ya udah bantu kemarin, lu keren banget
+gimana dong, kerjaan numpuk tapi gue capek banget
+jujur gue males banget ngerjain tugas ini
+kalian udah makan belum? yuk makan bareng
+tolong dong cek file yang gue kirim tadi
+deadline besok tapi belum mulai sama sekali wkwk
+gapapa kok, santai aja, besok kita coba lagi
+selamat ya atas promosinya, keren banget sih
+happy birthday bro, semoga sukses terus
+aku gak bisa dateng besok, sorry ya
+otw ya, bentar lagi sampe
+itu hoax ya guys, jangan percaya
+kenapa sih kok gak dibales chat aku?
+oke siap, nanti aku kabarin lagi
+gue capek, mau rebahan aja
+halo semua, apa kabar?
+ya udah deh terserah kamu
+beneran? gila sih keren banget
+hari ini panas banget ya
+besok libur gak sih?
+kopi dulu biar semangat
+semoga lancar ya presentasinya
+gue grogi banget besok presentasi
+sumpah lucu banget wkwkwk
+ayo semangat guys, pasti bisa!
+yaudah gapapa, nanti aja
+lagi di jalan, macet banget
+udah dulu ya, bye

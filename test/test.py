@@ -70,7 +70,16 @@ SAMPLES = [
     "pagi ini kita bersama, hari ini masa depan dunia.",
     "ayo joget, kita pasti menang! warga dukung kan?",
     "versi 1.5 sudah jadi... keren?!",
+    "gimana dong? kenapa sih? gila sih, siap yaa",
+    "Gimana Dong? KENAPA SIH? Waduh, siap! dongeng",
+    "good morning semua, gimana kabarnya guys?",
+    "kerjaan numpuk, deadline besok, tolong dong bantuin",
+    "makasih ya udah bantu, yaudah gapapa",
+    "besok gue ke dokter, mau rebahan aja",
 ]
+
+# kalimat chat sehari-hari, diuji dengan fitur bawaan saja
+CHAT = [l for l in (ROOT / "test" / "kalimat-chat.txt").read_text().splitlines() if l and not l.startswith("#")]
 
 
 def shape_text(font_bytes, names, cmap_rev, text, features=None):
@@ -83,6 +92,8 @@ def shape_text(font_bytes, names, cmap_rev, text, features=None):
     out = []
     for info in buf.glyph_infos:
         n = names[info.codepoint]
+        if n == "wowo.partikel":      # kata penyerta yang ditelan, tidak tampil
+            continue
         base = n[:-2] if n.endswith(".w") else n
         if base not in cmap_rev:
             raise SystemExit(f"glyph tak terduga di hasil: {n!r} untuk {text!r}")
@@ -90,7 +101,7 @@ def shape_text(font_bytes, names, cmap_rev, text, features=None):
     return "".join(out)
 
 
-def js_convert(opts):
+def js_convert(opts, samples=None):
     """Panggil WowoSans.convert(teks, opts) di node untuk semua contoh."""
     # wowo.js dijalankan sebagai skrip biasa, sama seperti di browser
     code = ("const fs=require('fs'),vm=require('vm');const ctx={};"
@@ -99,7 +110,7 @@ def js_convert(opts):
             "const s=JSON.parse(fs.readFileSync(0,'utf8'));"
             "process.stdout.write(JSON.stringify(s.map(t=>W.convert(t,o))))")
     r = subprocess.run(["node", "-e", code, str(ROOT / "public" / "wowo.js"), json.dumps(opts)],
-                       input=json.dumps(SAMPLES), capture_output=True, text=True, check=True)
+                       input=json.dumps(samples or SAMPLES), capture_output=True, text=True, check=True)
     return json.loads(r.stdout)
 
 
@@ -134,10 +145,19 @@ def main():
         print(f"{'OK  ' if not diff else 'BEDA'} {label}: {len(SAMPLES) - len(diff)}/{len(SAMPLES)}")
         for t, g, e in diff:
             print(f"     {t!r}\n       font: {g!r}\n       js:   {e!r}")
+    diff = []
+    for text, e in zip(CHAT, js_convert({}, CHAT)):
+        g = shape_text(data, names, cmap_rev, text)
+        if g != e:
+            diff.append((text, g, e))
+    bad += len(diff)
+    print(f"{'OK  ' if not diff else 'BEDA'} kalimat chat sehari-hari (bawaan): {len(CHAT) - len(diff)}/{len(CHAT)}")
+    for t, g, e in diff:
+        print(f"     {t!r}\n       font: {g!r}\n       js:   {e!r}")
     print("\nContoh (bawaan):")
     for t, e in list(zip(SAMPLES, js_convert({})))[:6]:
         print(f"  {t!r}\n   -> {e!r}")
-    print(f"\n{'Semua cocok' if not bad else str(bad) + ' beda'} antara font dan wowo.js ({len(cases)} kombinasi x {len(SAMPLES)} kalimat)")
+    print(f"\n{'Semua cocok' if not bad else str(bad) + ' beda'} antara font dan wowo.js ({len(cases)} kombinasi x {len(SAMPLES)} kalimat, plus {len(CHAT)} kalimat chat)")
     sys.exit(1 if bad else 0)
 
 
