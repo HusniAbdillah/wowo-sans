@@ -160,10 +160,10 @@ import Nav from "../components/Nav.astro";
 .status{margin:0;min-height:22px;font-size:14px;color:var(--gold-soft)}
 
 .cheers{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.cheer{position:absolute;bottom:22%;font:800 clamp(16px,1.7vw,22px) Archivo,sans-serif;font-variation-settings:"wdth" 75;font-stretch:75%;background:#fff;color:var(--velvet);padding:7px 15px;border-radius:14px;box-shadow:0 10px 24px #3a000655;white-space:nowrap;animation:rise 2.3s cubic-bezier(.2,.8,.3,1) forwards}
+.cheer{position:absolute;bottom:22%;rotate:var(--r,0deg);will-change:transform,opacity;font:800 clamp(16px,1.7vw,22px) Archivo,sans-serif;font-variation-settings:"wdth" 75;font-stretch:75%;background:#fff;color:var(--velvet);padding:7px 15px;border-radius:14px;box-shadow:0 10px 24px #3a000655;white-space:nowrap;animation:rise 2.3s cubic-bezier(.2,.8,.3,1) forwards}
 .cheer::after{content:"";position:absolute;left:20px;bottom:-7px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
 .cheer.g{background:var(--gold);color:#3a1a00}.cheer.g::after{border-top-color:var(--gold)}
-@keyframes rise{0%{opacity:0;transform:translateY(24px) scale(.7) rotate(var(--r,0deg))}14%{opacity:1;transform:translateY(0) scale(1) rotate(var(--r,0deg))}78%{opacity:1}100%{opacity:0;transform:translateY(-170px) rotate(var(--r,0deg))}}
+@keyframes rise{0%{opacity:0;transform:translateY(24px) scale(.7)}14%{opacity:1;transform:translateY(0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-170px)}}
 
 .podium{position:relative;z-index:1;width:min(640px,94vw);margin:22px auto 0;display:block}
 .podium svg{display:block;width:100%;height:auto}
