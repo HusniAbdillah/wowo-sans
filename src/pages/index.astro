@@ -15,6 +15,7 @@ const JUMLAH = W.words.filter((w: any) => !w[4]).length;
   description="Ketik apa saja, fontnya yang berpidato. Font parodi gaya bicara."
   search="Wowo Sans adalah font parodi yang mengubah tampilan ketikan jadi gaya pidato berapi-api: sapaan ke hadirin, tanya-jawab sendiri, pengulangan dan seruan. Di halaman utama kamu mengetik di podium merah dengan lampu sorot, memilih acara, menyalakan mode Naik Panggung, memancing tepuk tangan, melihat meter omon-omon, lalu menyalin teks atau membuat kartu share. Mirip Sopan Sans atau Slop Sans, bergaya baliho dan siaran langsung."
   footer="dah ya, bye"
+  preloadWowo
 >
 
 
@@ -38,6 +39,7 @@ const JUMLAH = W.words.filter((w: any) => !w[4]).length;
       <button type="button" class="betul" id="betul">Betul? Betul!</button>
       <button type="button" id="panggung" aria-pressed="false">Naik Panggung</button>
       <button type="button" id="lihat" aria-pressed="false">Lihat aslinya</button>
+      <button type="button" id="acak">Contoh acak</button>
     </div>
     <div class="meter" aria-live="polite">
       <span>Meter omon-omon</span>
@@ -225,7 +227,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
 
   const BASE = W.themes.filter(t => t.bawaan), OCC = W.themes.filter(t => t.acara);
   const DEMO = {
-    umum: ["halo guys, jujur aja gue capek banget", "pokoknya ini penting banget!", "itu bohong, bukan fakta", "anjir keren banget, makasih ya bos", "Indonesia kaya, bener kan?"],
+    umum: ["halo guys, jujur aja gue capek banget", "pokoknya ini penting banget!", "itu boong, ngomong doang", "anjir keren bgt, makasiiih ya bos", "Indonesia kaya, bener kan?"],
     kampanye: ["halo warga, ayo joget dulu!", "kita pasti menang, dukung terus ya", "teman-teman, jalan terus!"],
     kabinet: ["rapat besok, kerjakan laporan ya", "target minggu depan harus beres", "deadline jumat, anggaran hemat!"],
     kenegaraan: ["selamat pagi, hari ini kita bersama", "masa depan dunia ada di sini", "kerja keras demi mimpi bersama"]
@@ -358,6 +360,38 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
   const tickerEl = document.querySelector(".ticker");
   const tickerObs = new IntersectionObserver(([e]) => tickerEl.classList.toggle("paused", !e.isIntersecting));
   tickerObs.observe(tickerEl);
+  // Tombol contoh acak: untuk yang malas mengetik, langsung dapat kalimat yang lucu
+  const ACAK = {
+    umum: [
+      "halo guys, jujur aja gue capek bangettt, tapi makasih ya",
+      "maaf telat, macet parah dll, gatau ah",
+      "itu boong, ngomong doang. mana datanya?",
+      "bro, besok gue ke dokter, grogi bgt",
+      "ngopi dulu santai aja, kerjaan banyak bgt",
+      "presentasi tadi keren bgt, bener gak?",
+      "kayaknya gue harus hemat duit deh",
+      "siap grak! besok aman ya, mksh bos",
+      "izin ya, aku mau rebahan dulu, dah",
+      "jangan marah dong, kita kompak kok",
+      "sumpah ini penting banget, percaya deh",
+      "ayo joget! yuk gas!",
+      "masa sih? beneran? anjir",
+      "selamat pagi semua, makasiiih",
+      "kenapa? gimana? di mana?",
+      "pokoknya Indonesia kaya, terserah lu",
+    ],
+    kampanye: ["halo warga, ayo joget dulu!", "kita pasti menang, haters minggir", "capek deh, tapi lanjut terus", "teriak yang kenceng, berani gak?"],
+    kabinet: ["rapat besok, error lagi, kerjain ya", "deadline minggu depan, laporan mana?", "habis meeting kita healing yuk", "staff resign, target belum tercapai"],
+    kenegaraan: ["selamat pagi, hari ini kita bangkit bersama", "anak muda, masa depan ada di tangan kalian", "damai itu indah, dunia lihat kita"],
+  };
+  let lastAcak = "";
+  $("acak").addEventListener("click", () => {
+    const list = ACAK.umum.concat(acara !== "umum" ? ACAK[acara] || [] : []);
+    let s = lastAcak;
+    while (s === lastAcak) s = list[Math.floor(Math.random() * list.length)];
+    lastAcak = s;
+    stopAuto(); teks.value = s; render();
+  });
   document.addEventListener("visibilitychange", resume);
   teks.addEventListener("input", () => { stopAuto(); render(); });
   ["pointerdown", "keydown", "focus"].forEach(ev => teks.addEventListener(ev, stopAuto));
