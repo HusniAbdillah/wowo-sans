@@ -1,0 +1,15 @@
+---
+import Bunting from "./Bunting.astro";
+import Nav from "./Nav.astro";
+
+interface Props { page: string; title: string; lead: string }
+const { page, title, lead } = Astro.props;
+---
+<header class="pagehead">
+  <Bunting />
+  <Nav page={page} />
+  <div class="inner">
+    <h1 class="display">{title}</h1>
+    <p class="lead">{lead}</p>
+  </div>
+</header>

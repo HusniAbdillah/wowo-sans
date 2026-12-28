@@ -1,5 +1,5 @@
 /* Wowo Sans: gaya bersama untuk semua halaman. */
-@font-face{font-family:"Wowo Sans";src:url("fonts/WowoSans.woff2") format("woff2"),url("fonts/WowoSans.ttf") format("truetype");font-display:block}
+@font-face{font-family:"Wowo Sans";src:url("/fonts/WowoSans.woff2") format("woff2"),url("/fonts/WowoSans.ttf") format("truetype");font-display:block}
 :root{color-scheme:light dark;
   --velvet:#a3101b;--velvet-deep:#560910;--gold:#f3c244;--gold-soft:#f8dc8f;
   --bg:light-dark(#ffffff,#160b0c);--ink:light-dark(#1e1517,#f4eaea);--soft:light-dark(#6e5a5c,#bba6a7);

@@ -1,0 +1,36 @@
+---
+import GitHubIcon from "./GitHubIcon.astro";
+import { PAGES, REPO } from "../lib/site.js";
+
+interface Props { page: string }
+const { page } = Astro.props;
+---
+<nav class="top" aria-label="Utama">
+  <a class="brand cond" href="/"><img src="/icons/favicon.svg" alt="" width="34" height="34" />Wowo Sans</a>
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    {PAGES.filter((p) => p.id !== "index").map((p) => (
+      <a href={p.href} aria-current={p.id === page ? "page" : undefined}>{p.label}</a>
+    ))}
+    <a class="gh" href={REPO}><GitHubIcon />GitHub</a>
+  </div>
+</nav>
+
+<script>
+  // Menu lipat di layar kecil
+  const nav = document.querySelector("nav.top");
+  const btn = nav?.querySelector<HTMLButtonElement>(".menu-btn");
+  const links = nav?.querySelector<HTMLElement>(".links");
+  if (nav && btn && links) {
+    const close = () => { links.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.textContent = "Menu"; };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = !links.classList.contains("open");
+      links.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Tutup" : "Menu";
+    });
+    document.addEventListener("click", (e) => { if (!nav.contains(e.target as Node)) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  }
+</script>

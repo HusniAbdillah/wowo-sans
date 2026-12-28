@@ -1,0 +1,30 @@
+---
+import { PAGES, REPO, wavy } from "../lib/site.js";
+
+interface Props {
+  /** Kalimat biasa yang diubah jadi versi pidato, misalnya "terima kasih". */
+  line: string;
+}
+const { line } = Astro.props;
+// Diubah saat build lewat wowo.mjs, bukan lewat font: browser memotong baris berdasarkan
+// teks yang diketik, jadi frasa pengganti yang panjang bisa patah di tengah kata.
+const big = wavy(line);
+---
+<footer class="band">
+  <div class="wrap">
+    <p class="big" set:html={big} />
+    <div class="fgrid">
+      <div>
+        <p>Wowo Sans adalah karya parodi. Semua teks yang dihasilkan adalah parodi gaya bicara, bukan ucapan asli siapa pun.</p>
+      </div>
+      <div>
+        <p>Huruf dari <a href="https://github.com/rsms/inter">Inter</a>, lisensi <a href="/fonts/OFL.txt">SIL OFL 1.1</a></p>
+        <p>Terinspirasi <a href="https://github.com/context-dot-dev/slopsans">Slop Sans</a> dan <a href="https://sopansans.clarissabuilds.com">Sopan Sans</a></p>
+      </div>
+      <div>
+        {PAGES.map((p) => <p><a href={p.href}>{p.label}</a></p>)}
+        <p><a href={REPO}>Kode di GitHub</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
