@@ -14,9 +14,10 @@ GSUB biasa.
    yang nyala otomatis. Tema acara (ss10-ss12) dan Naik Panggung (ss09) hanya
    nyala kalau fiturnya dipilih.
 
-Ikut dibuat: public/wowo.js (pengubah teks untuk tombol salin, aturannya sama).
+Ikut dibuat: public/wowo.js (pengubah teks untuk browser) dan src/lib/wowo.mjs
+(versi modul yang sama untuk halaman Astro). Aturannya sama dengan font.
 
-Jalankan dari folder proyek:  python3 src/build.py
+Jalankan dari folder proyek:  python3 scripts/build_font.py
 Butuh: pip install fonttools brotli
 """
 import json
@@ -301,8 +302,14 @@ def write_js(lex, rules):
         "punct": [[p["dari"], p["jadi"], t["id"]] for t in lex["themes"] for p in t.get("tanda_baca", [])],
         "panggung": lex.get("panggung"),
     }
-    js = (ROOT / "src" / "wowo.template.js").read_text().replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    js = (ROOT / "scripts" / "wowo.template.js").read_text().replace("__DATA__", json.dumps(data, ensure_ascii=False))
     (ROOT / "public" / "wowo.js").write_text(js)
+    # versi modul ES untuk halaman Astro: bungkus yang sama, diekspor sebagai default
+    esm = ("// Dibuat otomatis oleh scripts/build_font.py, jangan diedit langsung.\n"
+           "const module = { exports: {} };\n" + js.replace("})(this);", "})(globalThis);") +
+           "\nexport default module.exports;\n")
+    (ROOT / "src" / "lib").mkdir(parents=True, exist_ok=True)
+    (ROOT / "src" / "lib" / "wowo.mjs").write_text(esm)
 
 
 if __name__ == "__main__":

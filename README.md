@@ -95,7 +95,7 @@ Edit `lexicon.json`, then rebuild and test:
 
 ```sh
 pip install fonttools brotli uharfbuzz
-python3 src/build.py     # lexicon.json -> public/fonts/WowoSans.ttf, .woff2 and public/wowo.js
+python3 scripts/build_font.py     # lexicon.json -> public/fonts/WowoSans.ttf, .woff2 and public/wowo.js
 python3 test/test.py     # the font and wowo.js must agree on every sample (needs node)
 ```
 
@@ -124,7 +124,7 @@ Wowo Sans adalah font parodi yang mengubah tampilan ketikanmu jadi gaya pidato b
 
 - **Pasang di komputer:** unduh `public/fonts/WowoSans.ttf`, klik dua kali, lalu Install.
 - **Coba di browser:** buka halaman demonya, ketik apa saja di podium, pilih acara (Kampanye, Rapat Kabinet, Pidato Kenegaraan), nyalakan Naik Panggung, lalu salin teksnya atau bikin kartu share.
-- **Tambah kata sendiri:** edit `lexicon.json`, jalankan `python3 src/build.py` dan `python3 test/test.py`.
+- **Tambah kata sendiri:** edit `lexicon.json`, jalankan `python3 scripts/build_font.py` dan `python3 test/test.py`.
 - **Aturan main:** bercanda soal gaya, bukan menyerang orangnya. Tanpa hinaan, kata kasar, fitnah, atau angka dan kebijakan karangan.
 
 Riset gaya bicaranya ada di [docs/riset-gaya-pidato.md](docs/riset-gaya-pidato.md).

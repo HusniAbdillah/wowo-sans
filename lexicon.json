@@ -1,5 +1,5 @@
 {
-  "_catatan": "Daftar kata pemicu Wowo Sans. Edit di sini, lalu jalankan `python3 src/build.py`. Tiap tema jadi satu fitur font (ssXX) dan bisa dimatikan sendiri. Tema dengan \"bawaan\": true nyala otomatis lewat calt; tema acara (\"bawaan\": false) hanya nyala kalau fiturnya dipilih. Output ditulis huruf kecil kecuali nama diri; kalau pemicunya diketik Kapital atau HURUF BESAR, output ikut.",
+  "_catatan": "Daftar kata pemicu Wowo Sans. Edit di sini, lalu jalankan `python3 scripts/build_font.py`. Tiap tema jadi satu fitur font (ssXX) dan bisa dimatikan sendiri. Tema dengan \"bawaan\": true nyala otomatis lewat calt; tema acara (\"bawaan\": false) hanya nyala kalau fiturnya dipilih. Output ditulis huruf kecil kecuali nama diri; kalau pemicunya diketik Kapital atau HURUF BESAR, output ikut.",
   "themes": [
     {
       "id": "sapaan",

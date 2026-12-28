@@ -1,5 +1,5 @@
-/* Wowo Sans: pengubah teks. Dibuat otomatis oleh src/build.py dari lexicon.json dan
-   src/wowo.template.js, jadi edit kedua file itu, bukan file ini.
+/* Wowo Sans: pengubah teks. Dibuat otomatis oleh scripts/build_font.py dari lexicon.json dan
+   scripts/wowo.template.js, jadi edit kedua file itu, bukan file ini.
    Aturannya sama dengan yang ada di dalam font, jadi teks yang disalin sama dengan yang terlihat.
 
    WowoSans.convert(teks, { themes, panggung, label })  -> string
