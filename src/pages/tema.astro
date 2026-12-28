@@ -1,6 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import { W, wavy } from "../lib/site.js";
+import { EX, NOTE } from "../lib/tema.js";
+
+// Dirender saat build dengan pilihan bawaan (semua tema nyala, acara Umum), supaya
+// halaman tidak bergeser saat dimuat. Skrip di bawah lalu menyesuaikan pilihan tersimpan.
+const BASE = W.themes.filter((t: any) => t.bawaan);
+const OCC = [{ id: "umum", nama: "Umum", tag: "" }].concat(W.themes.filter((t: any) => t.acara));
 ---
 <Base
   title="Tema dan acara Wowo Sans"
@@ -15,10 +22,25 @@ import PageHead from "../components/PageHead.astro";
       <div><h2 class="display">Delapan gaya bicara</h2></div>
       <div>
         <p class="lead">Semua nyala sejak awal. Matikan yang kurang cocok, contoh di bawah tiap tema ikut berubah.</p>
-        <div class="tlist" id="themes"></div>
+        <div class="tlist" id="themes">
+          {BASE.map((t: any) => (
+            <label class="trow">
+              <span class="sw"><input type="checkbox" id={`t-${t.id}`} data-id={t.id} checked /><i></i></span>
+              <h3>{t.nama} <small>{t.tag}</small></h3>
+              <p class="ex">{EX[t.id]}<b class="wowo" set:html={wavy(EX[t.id], { themes: [t.id] })} /></p>
+            </label>
+          ))}
+        </div>
         <h3 class="subhead">Pilih acaranya</h3>
         <p style="color:var(--soft);font-size:15px">Tiap acara punya kosakata sendiri yang menyala di samping tema bawaan.</p>
-        <div class="occ" id="occ" role="radiogroup" aria-label="Acara"></div>
+        <div class="occ" id="occ" role="radiogroup" aria-label="Acara">
+          {OCC.map((t: any) => (
+            <label>
+              <input type="radio" name="acara" id={`o-${t.id}`} value={t.id} checked={t.id === "umum"} />
+              <span><b>{t.nama}</b>{NOTE[t.id]}{t.id !== "umum" && <em class="wowo" set:html={wavy(EX[t.id], { themes: [t.id] })} />}</span>
+            </label>
+          ))}
+        </div>
         <div class="backbar"><a class="btn red" href="/">Coba di podium</a><span id="saved" style="color:var(--soft);font-size:14px" role="status"></span></div>
       </div>
     </div>
@@ -26,28 +48,25 @@ import PageHead from "../components/PageHead.astro";
 </Base>
 
 <script>
-  import { W, esc, store, state, wavy } from "../lib/site.js";
+  import { store, state, wavy } from "../lib/site.js";
+  import { EX } from "../lib/tema.js";
 
   const $ = (id: string) => document.getElementById(id)!;
-  const EX: Record<string, string> = {
-    sapaan: "halo guys", penegasan: "jujur aja ini penting", interaksi: "bener kan? ayo!", pujian: "keren banget",
-    bangsa: "Indonesia kaya", omon: "itu bohong", sorry: "maaf telat", penutup: "makasih, dah ya",
-    kampanye: "ayo joget, pasti menang", kabinet: "rapat besok, kerjakan laporan", kenegaraan: "hari ini kita bersama",
-  };
-  const NOTE: Record<string, string> = {
-    umum: "Hanya tema bawaan.",
-    kampanye: "Sorakan relawan dan semangat pantang mundur.",
-    kabinet: "Laporan, target, dan perintah yang harus dilaksanakan.",
-    kenegaraan: "Sejarah, cita-cita bangsa, dan panggung dunia.",
-  };
-  const BASE = W.themes.filter((t: any) => t.bawaan), OCC = W.themes.filter((t: any) => t.acara);
   const st = state();
   const on = new Set<string>(st.on);
-  let acara = st.acara;
   const show = (id: string, active: boolean) => wavy(EX[id], { themes: active ? [id] : [] });
 
-  $("themes").innerHTML = BASE.map((t: any) => `<label class="trow${on.has(t.id) ? "" : " off"}"><span class="sw"><input type="checkbox" id="t-${t.id}" data-id="${t.id}" ${on.has(t.id) ? "checked" : ""}><i></i></span><h3>${esc(t.nama)} <small>${t.tag}</small></h3><p class="ex">${esc(EX[t.id])}<b class="wowo">${show(t.id, on.has(t.id))}</b></p></label>`).join("");
-  $("occ").innerHTML = [{ id: "umum", nama: "Umum" }].concat(OCC).map((t: any) => `<label><input type="radio" name="acara" id="o-${t.id}" value="${t.id}" ${t.id === acara ? "checked" : ""}><span><b>${esc(t.nama)}</b>${esc(NOTE[t.id])}${t.id === "umum" ? "" : `<em class="wowo">${show(t.id, true)}</em>`}</span></label>`).join("");
+  // samakan tampilan dengan pilihan yang tersimpan
+  document.querySelectorAll<HTMLInputElement>("#themes input").forEach((input) => {
+    const id = input.dataset.id!, active = on.has(id);
+    if (input.checked !== active) {
+      input.checked = active;
+      const row = input.closest(".trow")!;
+      row.classList.toggle("off", !active);
+      row.querySelector(".ex b")!.innerHTML = show(id, active);
+    }
+  });
+  ($(`o-${st.acara}`) as HTMLInputElement).checked = true;
 
   $("themes").addEventListener("change", (e) => {
     const input = e.target as HTMLInputElement, id = input.dataset.id;
@@ -60,8 +79,7 @@ import PageHead from "../components/PageHead.astro";
     $("saved").textContent = "Tersimpan.";
   });
   $("occ").addEventListener("change", (e) => {
-    acara = (e.target as HTMLInputElement).value;
-    store.set("wowo-acara", acara);
+    store.set("wowo-acara", (e.target as HTMLInputElement).value);
     $("saved").textContent = "Tersimpan.";
   });
 </script>
