@@ -151,7 +151,7 @@ import Nav from "../components/Nav.astro";
 
 .meter{display:grid;grid-template-columns:auto minmax(120px,260px) auto;align-items:center;gap:12px;font-size:14px;color:#ffe0e0}
 .meter .track{height:8px;border-radius:99px;background:#ffffff24;overflow:hidden}
-.meter .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),#fff);transition:width .5s cubic-bezier(.2,1.3,.4,1)}
+.meter .fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),#fff);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
 .meter b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
 #level{min-height:20px;margin:-6px 0 0;font-size:14px;color:var(--gold-soft)}
 @media(max-width:520px){.meter{grid-template-columns:minmax(0,1fr)}.meter .track{width:min(260px,80vw);margin-inline:auto}}
@@ -241,6 +241,9 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
   function fit() { teks.style.height = "auto"; teks.style.height = teks.scrollHeight + "px"; }
 
   /* ---------- podium ---------- */
+  // Nilai terakhir yang ditulis ke DOM, supaya tiap ketukan hanya mengubah yang berubah
+  const shown = { hitung: "", fill: -1, level: "", lvl: "", glow: "" };
+  const hero = document.getElementById("atas");
   function render() {
     const v = teks.value;
     const segs = W.segments(v, opts());
@@ -250,13 +253,17 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
     else pidato.innerHTML = segs.map(s => s.c ? `<span class="w">${esc(s.t)}</span>` : esc(s.t)).join("");
     const total = (v.match(/[\p{L}\p{N}]+/gu) || []).length;
     const pct = total ? Math.round(kata / total * 100) : 0;
-    $("hitung").innerHTML = `<b>${kata}</b> kata pemicu` + (total ? `, ${pct}% omon-omon` : "");
-    $("fill").style.width = Math.min(100, pct) + "%";
+    const hitung = `<b>${kata}</b> kata pemicu` + (total ? `, ${pct}% omon-omon` : "");
+    if (hitung !== shown.hitung) $("hitung").innerHTML = shown.hitung = hitung;
+    const fill = Math.min(100, pct) / 100;
+    if (fill !== shown.fill) $("fill").style.transform = `scaleX(${shown.fill = fill})`;
     const lvl = kata >= 6 ? 3 : kata >= 4 ? 2 : kata >= 2 ? 1 : 0;
-    pidato.classList.remove("lvl1", "lvl2", "lvl3");
-    if (panggung && !showRaw && lvl) pidato.classList.add("lvl" + lvl);
-    $("level").textContent = panggung ? "Naik Panggung: " + LEVELS[lvl] : "";
-    document.documentElement.style.setProperty("--glow", panggung ? .55 + lvl * .12 : .55);
+    const cls = panggung && !showRaw && lvl ? "lvl" + lvl : "";
+    if (cls !== shown.lvl) { if (shown.lvl) pidato.classList.remove(shown.lvl); if (cls) pidato.classList.add(cls); shown.lvl = cls; }
+    const level = panggung ? "Naik Panggung: " + LEVELS[lvl] : "";
+    if (level !== shown.level) $("level").textContent = shown.level = level;
+    const glow = String(panggung ? .55 + lvl * .12 : .55);
+    if (glow !== shown.glow) hero.style.setProperty("--glow", shown.glow = glow);
     if (kata > lastWords && !showRaw) cheer(1);
     lastWords = kata;
     fit();
