@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import { wavy } from "../lib/site.js";
+import { PAIRS, TRAITS } from "../lib/cara-kerja.js";
 ---
 <Base
   title="Cara kerja Wowo Sans"
@@ -31,7 +33,9 @@ import PageHead from "../components/PageHead.astro";
     <div><h2 class="display">Sebelum dan sesudah</h2></div>
     <div>
       <p class="lead">Kiri yang kamu ketik, kanan yang digambar fontnya dengan tema pilihanmu.</p>
-      <div class="pairs" id="pairs"></div>
+      <div class="pairs" id="pairs">
+        {PAIRS.map((p) => <div class="pair"><span class="a">{p}</span><span class="b wowo" set:html={wavy(p)} /></div>)}
+      </div>
     </div>
   </div>
 </section>
@@ -41,7 +45,9 @@ import PageHead from "../components/PageHead.astro";
     <div><h2 class="display">Dari mana gayanya</h2></div>
     <div>
       <p class="lead">Kamusnya disusun dari transkrip pidato dan liputan media tentang gaya pidato khas di podium Indonesia. Yang ditiru cuma cara bicaranya. Kalimatnya ditulis ulang, bukan kutipan.</p>
-      <div class="traits" id="traits"></div>
+      <div class="traits">
+        {TRAITS.map(([b, t]) => <div class="trait"><b>{b}</b><span>{t}</span></div>)}
+      </div>
       <div class="rules">
         <div><b>Parodi gaya, bukan orangnya</b>Tidak ada hinaan, julukan untuk lawan, atau kata kasar. Kata kasar yang kamu ketik malah diganti "eh, sorry, sorry".</div>
         <div><b>Tidak mengarang kebijakan</b>Font ini tidak menambahkan angka, program, atau janji kebijakan ke kalimatmu.</div>
@@ -55,23 +61,15 @@ import PageHead from "../components/PageHead.astro";
 </Base>
 
 <script>
-  import { esc, state, wavy } from "../lib/site.js";
+  import { state, wavy } from "../lib/site.js";
+  import { defaultState } from "../lib/kamus.js";
 
-  const $ = (id: string) => document.getElementById(id)!;
-  const st = state();
-  const active = st.on.concat(st.acara === "umum" ? [] : [st.acara]);
-  const PAIRS = ["halo guys", "jujur aja gue capek", "pokoknya ini penting!", "itu bohong", "keren banget", "maaf telat", "lu mau makan apa?", "kayaknya kita harus hemat", "makasih ya, dah"];
-  $("pairs").innerHTML = PAIRS.map((p) => `<div class="pair"><span class="a">${esc(p)}</span><span class="b wowo">${wavy(p, { themes: active })}</span></div>`).join("");
-  const TRAITS = [
-    ["Sapaan ke hadirin", "\"Saudara-saudara sekalian\" di pembuka dan di tengah pidato."],
-    ["Tanya-jawab sendiri", "\"Betul enggak?\", \"iya kan?\", lalu dijawab sendiri."],
-    ["Pengulangan", "\"Saya mengerti, saya mengerti\", \"hitung, hitung, hitung\"."],
-    ["Terus terang", "\"Saya terus terang saja\", \"percaya sama saya\"."],
-    ["Penguat", "\"Luar biasa\" dan \"sangat-sangat berhasil\"."],
-    ["Omon-omon", "Istilah viral dari debat capres Januari 2024."],
-    ["Spontan", "Seruan \"waduh!\" dan minta maaf cepat, \"eh, sorry, sorry\"."],
-    ["Campur Inggris", "\"Groundbreaking\", \"first world\"."],
-    ["Penutup", "\"Saya kira itu dari saya\", \"sekali lagi, terima kasih\"."],
-  ];
-  $("traits").innerHTML = TRAITS.map(([b, s]) => `<div class="trait"><b>${b}</b><span>${s}</span></div>`).join("");
+  // Contoh sudah dirender dengan tema bawaan; gambar ulang hanya kalau pilihan tersimpan berbeda
+  const st = state(), bawaan = defaultState();
+  if (st.acara !== bawaan.acara || st.on.length !== bawaan.on.length) {
+    const active = st.on.concat(st.acara === "umum" ? [] : [st.acara]);
+    document.querySelectorAll(".pair").forEach((row) => {
+      row.querySelector(".b")!.innerHTML = wavy(row.querySelector(".a")!.textContent!, { themes: active });
+    });
+  }
 </script>
