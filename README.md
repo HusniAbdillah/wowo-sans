@@ -20,7 +20,7 @@ A parody font that turns what you type into a fiery Indonesian podium speech. Ty
 
 Like fonts that turn `->` into an arrow, Wowo Sans keeps its substitution rules (OpenType GSUB) inside the font. Your text never changes, only how it is drawn. No app, no extension, no server.
 
-1. Each trigger word in `lexicon.json` becomes one invisible ligature, but only when it stands alone as a whole word. "kaya" is swapped, "kayangan" and "bener-bener" are not. Chat spellings and abbreviations (bgt, mksh, gatau) are listed as their own triggers, and stretched letters (bangettt, makasiiih) are generated automatically, so the 880 triggers cover about 4,500 spellings.
+1. The first and last letter of every word are swapped for marked copies that look identical. Each trigger word in `lexicon.json` then becomes one plain ligature from its marked first letter to its marked last letter, so it only matches a whole word: "kaya" is swapped, "kayangan" and "bener-bener" are not. The marks are removed again before kerning. Chat spellings and abbreviations (bgt, mksh, gatau) are listed as their own triggers, and stretched letters (bangettt, makasiiih) are generated automatically, so the 948 triggers cover about 4,800 spellings.
 2. The ligature is expanded into "Wowo" versions of the letters, which carry a red squiggle drawn with a COLR colour layer.
 3. The last `!` or `?` of a sentence gets "Setuju? Setuju!" or "Betul enggak?" added.
 
@@ -101,7 +101,7 @@ npm run preview   # serve the build
 
 ## Performance
 
-The site is static and ships very little: about 210 KB of fonts (Wowo Sans with all its spellings, plus the Archivo subset, both self-hosted and preloaded), inlined CSS and one small script per page. Lists are rendered at build time, so pages don't shift while loading. On the podium, the converter caches its word lookup, only the parts of the page that changed are updated on each key, and the endless animations pause while they are off screen. Lighthouse (mobile) scores 99 for performance and 100 for accessibility, best practices and SEO on every page.
+The site is static and ships very little: about 130 KB of fonts (Wowo Sans with all its spellings at 84 KB, plus the Archivo subset, both self-hosted and preloaded), inlined CSS and one small script per page. Lists are rendered at build time, so pages don't shift while loading. On the podium, the converter caches its word lookup, only the parts of the page that changed are updated on each key, and the endless animations pause while they are off screen. Lighthouse (mobile) scores 100 for performance, accessibility, best practices and SEO on every page.
 
 ## Known limits
 
