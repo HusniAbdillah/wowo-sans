@@ -175,7 +175,7 @@ import Nav from "../components/Nav.astro";
 @keyframes blink{50%{opacity:.2}}
 .ticker .track{overflow:hidden;flex:1}
 .ticker .row{display:inline-flex;gap:44px;padding:15px 22px;animation:marquee 70s linear infinite}
-.ticker:hover .row{animation-play-state:paused}
+.ticker:hover .row,.ticker.paused .row,.ticker.paused .live i{animation-play-state:paused}
 .ticker .row span{font-size:15px}
 .ticker .row b{font:700 16px "Wowo Sans",sans-serif;margin-left:8px}
 @keyframes marquee{to{transform:translateX(-50%)}}
@@ -319,23 +319,38 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
 
   /* ---------- demo mengetik otomatis ---------- */
   let auto = true, timer = 0, demoI = 0;
-  function stopAuto() { auto = false; clearTimeout(timer); }
+  // Demo mengetik berhenti sejenak saat podium tidak terlihat atau tab disembunyikan,
+  // lalu lanjut dari huruf yang sama.
+  let offstage = false, pending = null;
+  function later(fn, ms) {
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (offstage || document.hidden) pending = fn; else fn(); }, ms);
+  }
+  function resume() { if (pending && !offstage && !document.hidden) { const fn = pending; pending = null; fn(); } }
+  function stopAuto() { auto = false; pending = null; clearTimeout(timer); }
   function play() {
     if (!auto) return;
     const list = DEMO[acara] || DEMO.umum, s = list[demoI++ % list.length];
-    if (still) { teks.value = s; render(); timer = setTimeout(play, 4000); return; }
+    if (still) { teks.value = s; render(); later(play, 4000); return; }
     let n = 0;
     (function type() {
       if (!auto) return;
       teks.value = s.slice(0, ++n); render();
-      timer = n < s.length ? setTimeout(type, 50 + Math.random() * 70) : setTimeout(erase, 2600);
+      n < s.length ? later(type, 50 + Math.random() * 70) : later(erase, 2600);
     })();
     function erase() {
       if (!auto) return;
       teks.value = teks.value.slice(0, -3); render();
-      timer = teks.value ? setTimeout(erase, 16) : setTimeout(play, 380);
+      teks.value ? later(erase, 16) : later(play, 380);
     }
   }
+  // Animasi yang berulang terus (running text, titik siaran) ikut berhenti saat tidak terlihat
+  const stageObs = new IntersectionObserver(([e]) => { offstage = !e.isIntersecting; resume(); });
+  stageObs.observe(hero);
+  const tickerEl = document.querySelector(".ticker");
+  const tickerObs = new IntersectionObserver(([e]) => tickerEl.classList.toggle("paused", !e.isIntersecting));
+  tickerObs.observe(tickerEl);
+  document.addEventListener("visibilitychange", resume);
   teks.addEventListener("input", () => { stopAuto(); render(); });
   ["pointerdown", "keydown", "focus"].forEach(ev => teks.addEventListener(ev, stopAuto));
   $("sendiri").addEventListener("click", () => { stopAuto(); teks.value = ""; render(); teks.focus(); });
@@ -351,7 +366,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
   $("acara").innerHTML = ACARA.map(a => `<label><input type="radio" name="acara" id="acara-${a.id}" value="${a.id}" ${a.id === acara ? "checked" : ""}><span>${esc(a.nama)}</span></label>`).join("");
   $("acara").addEventListener("change", e => {
     acara = e.target.value; store.set("wowo-acara", acara);
-    if (auto) { clearTimeout(timer); demoI = 0; teks.value = ""; timer = setTimeout(play, 200); }
+    if (auto) { clearTimeout(timer); demoI = 0; teks.value = ""; later(play, 200); }
     lastWords = 1e9; render(); lastWords = 0; renderTicker();
   });
 
@@ -473,7 +488,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
   if (!autoSize) { const fitObs = new ResizeObserver(fit); fitObs.observe(teks); }
   function start() {
     renderTicker(); render();
-    if (teks.value) stopAuto(); else timer = setTimeout(play, still ? 0 : 900);
+    if (teks.value) stopAuto(); else later(play, still ? 0 : 900);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   document.fonts && document.fonts.ready.then(fit);
