@@ -1,0 +1,58 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import W from "../lib/wowo.mjs";
+---
+<Base
+  title="Kamus Wowo Sans"
+  description="Semua kata yang diganti Wowo Sans, bisa dicari."
+  search="Kamus Wowo Sans berisi semua kata pemicu yang diganti font parodi gaya pidato ini, dikelompokkan per tema dan acara. Kamu bisa mencari kata, misalnya capek atau bohong, dan melihat jadi apa kata itu. Daftar dua kolom: yang diketik dan hasilnya."
+  footer="bohong"
+>
+  <PageHead page="kamus" title="Kamus Wowo" lead={'Setiap kata yang diganti font ini, per tema. Kata hanya diganti kalau berdiri sendiri, jadi "kayangan" tetap "kayangan".'} />
+
+  <main class="band">
+    <div class="wrap">
+      <div class="kamus-tools">
+        <input id="cari" type="search" placeholder="Cari kata, misalnya capek" aria-label="Cari kata di kamus" />
+        <span id="jumlah" role="status"></span>
+      </div>
+      <nav class="chips" id="chips" aria-label="Lompat ke tema">
+        {W.themes.map((t: any) => <a href={`#k-${t.id}`}>{t.nama}</a>)}
+      </nav>
+      <div class="cols" id="kamusList"></div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { W, esc, state } from "../lib/site.js";
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const st = state();
+  const cari = $("cari") as HTMLInputElement;
+
+  function draw() {
+    const q = cari.value.trim().toLowerCase();
+    let n = 0;
+    const html = W.themes.map((t: any) => {
+      const seen = new Map<string, string[]>();
+      W.words.forEach(([from, to, theme]: [string, string, string]) => {
+        if (theme !== t.id || from !== from.toLowerCase()) return;
+        if (!seen.has(to)) seen.set(to, []);
+        seen.get(to)!.push(from);
+      });
+      const rows = [...seen].filter(([to, froms]) => !q || to.includes(q) || froms.some((f) => f.includes(q)));
+      n += rows.reduce((a, [, f]) => a + f.length, 0);
+      if (!rows.length) return "";
+      const label = t.acara ? (t.id === st.acara ? "acara, dipilih" : "acara") : (st.on.includes(t.id) ? t.tag : t.tag + ", mati");
+      return `<section class="tema" id="k-${t.id}"><h3>${esc(t.nama)} <small>${label}</small></h3><div class="kh"><span>Kamu ketik</span><span>Jadi</span></div>` +
+        rows.map(([to, froms]) => `<div class="row"><span class="from">${esc(froms.join(", "))}</span><span>${esc(to)}</span></div>`).join("") + `</section>`;
+    }).join("");
+    $("kamusList").innerHTML = html || `<p class="empty">Kata itu belum ada di kamus. Tambahkan sendiri di lexicon.json.</p>`;
+    $("jumlah").textContent = q ? `${n} kata cocok` : `${n} kata pemicu`;
+    $("chips").hidden = !!q;
+  }
+  cari.addEventListener("input", draw);
+  draw();
+</script>
