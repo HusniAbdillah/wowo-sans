@@ -53,9 +53,11 @@
   RULES.forEach(function (r) {
     var key = r.theme + (r.dari.indexOf(" ") >= 0 ? "|m" : "|s");
     var m = MAPS[key] || (MAPS[key] = { map: {}, words: 1 });
-    r.all.forEach(function (v) {
-      var forms = surfaces(v);
-      m.map[v] = { forms: forms, jadi: r.jadi };
+    r.all.forEach(function (v, i) {
+      // variasi huruf dipanjangkan: hanya kecil dan BESAR semua, sama seperti di font
+      var forms = i ? {} : surfaces(v);
+      if (i) { forms[v] = "lc"; forms[v.toUpperCase()] = "uc"; }
+      Object.keys(forms).forEach(function (f) { m.map[f] = { kind: forms[f], jadi: r.jadi }; });
       m.words = Math.max(m.words, v.split(/[^\p{L}\p{N}-]+/u).length);
     });
   });
@@ -89,19 +91,17 @@
       while ((m = WORD.exec(p.t))) toks.push([m.index, m.index + m[0].length]);
       var last = 0, i = 0;
       while (i < toks.length) {
+        // bentuk ketikan harus persis (kecil, Kapital, Kapital Tiap Kata, BESAR), seperti
+        // ligature di font; yang terpanjang menang
         var hit = null;
         for (var n = Math.min(step.words, toks.length - i); n >= 1 && !hit; n--) {
-          var s = p.t.slice(toks[i][0], toks[i + n - 1][1]), e = step.map[s.toLowerCase()];
+          var s = p.t.slice(toks[i][0], toks[i + n - 1][1]), e = step.map[s];
           if (e) hit = { n: n, s: s, e: e };
         }
         if (!hit) { i++; continue; }
-        var kind = hit.e.forms[hit.s];
-        if (kind) {
-          if (toks[i][0] > last) out.push({ t: p.t.slice(last, toks[i][0]), c: false });
-          out.push({ t: styled(hit.e.jadi, kind), c: "kata", dari: hit.s });
-          last = toks[i + hit.n - 1][1];
-        }
-        // huruf besar-kecil campur aduk: font juga melewatinya tanpa mengganti
+        if (toks[i][0] > last) out.push({ t: p.t.slice(last, toks[i][0]), c: false });
+        out.push({ t: styled(hit.e.jadi, hit.e.kind), c: "kata", dari: hit.s });
+        last = toks[i + hit.n - 1][1];
         i += hit.n;
       }
       if (last < p.t.length) out.push({ t: p.t.slice(last), c: false });
