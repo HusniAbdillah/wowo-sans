@@ -1,23 +1,106 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wowo Sans</title>
-<meta name="claude:search" content="Wowo Sans adalah font parodi yang mengubah tampilan ketikan jadi gaya pidato berapi-api: sapaan ke hadirin, tanya-jawab sendiri, pengulangan dan seruan. Di halaman utama kamu mengetik di podium merah dengan lampu sorot, memilih acara, menyalakan mode Naik Panggung, memancing tepuk tangan, melihat meter omon-omon, lalu menyalin teks atau membuat kartu share. Mirip Sopan Sans atau Slop Sans, bergaya baliho dan siaran langsung.">
-<meta name="description" content="Ketik apa saja, fontnya yang berpidato. Font parodi gaya bicara, bukan ucapan asli.">
-<meta property="og:title" content="Wowo Sans">
-<meta property="og:description" content="Ketik apa saja, fontnya yang berpidato. Font parodi gaya bicara, bukan ucapan asli.">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#a3101b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<style>
+---
+import Base from "../layouts/Base.astro";
+import Bunting from "../components/Bunting.astro";
+import Nav from "../components/Nav.astro";
+---
+<Base
+  title="Wowo Sans"
+  description="Ketik apa saja, fontnya yang berpidato. Font parodi gaya bicara, bukan ucapan asli."
+  search="Wowo Sans adalah font parodi yang mengubah tampilan ketikan jadi gaya pidato berapi-api: sapaan ke hadirin, tanya-jawab sendiri, pengulangan dan seruan. Di halaman utama kamu mengetik di podium merah dengan lampu sorot, memilih acara, menyalakan mode Naik Panggung, memancing tepuk tangan, melihat meter omon-omon, lalu menyalin teks atau membuat kartu share. Mirip Sopan Sans atau Slop Sans, bergaya baliho dan siaran langsung."
+  footer="dah ya, bye"
+>
+
+
+<header class="hero" id="atas">
+  <div class="beam l" aria-hidden="true"></div>
+  <div class="beam r" aria-hidden="true"></div>
+  <Bunting />
+
+  <Nav page="index" />
+
+  <div class="stage">
+    <div class="acara" role="radiogroup" aria-label="Acara" id="acara"></div>
+    <p id="pidato" aria-live="off"></p>
+    <div class="ketik">
+      <label for="teks">Ketik kalimatmu</label>
+      <textarea id="teks" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="misalnya: halo guys, jujur aja gue capek"></textarea>
+    </div>
+    <div class="perform">
+      <button type="button" class="betul" id="betul">Betul? Betul!</button>
+      <button type="button" id="panggung" aria-pressed="false">Naik Panggung</button>
+      <button type="button" id="lihat" aria-pressed="false">Lihat aslinya</button>
+    </div>
+    <div class="meter" aria-live="polite">
+      <span>Meter omon-omon</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <span id="hitung"><b>0</b> kata pemicu</span>
+    </div>
+    <p id="level" aria-live="polite"></p>
+    <div class="out">
+      <button type="button" id="salin">Salin teks</button>
+      <button type="button" id="kartu">Bikin kartu share</button>
+      <a class="btn" id="unduh" href="/fonts/WowoSans.ttf" download>Unduh font</a>
+      <button type="button" id="sendiri">Kosongkan</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </div>
+
+  <div class="cheers" id="cheers" aria-hidden="true"></div>
+
+  <div class="podium" aria-hidden="true">
+    <svg viewBox="0 0 640 190">
+      <defs>
+        <linearGradient id="kayu" x1="0" x2="1"><stop offset="0" stop-color="#9c6a40"/><stop offset=".55" stop-color="#7d4e2b"/><stop offset="1" stop-color="#5c3719"/></linearGradient>
+        <linearGradient id="besi" x1="0" x2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".5" stop-color="#777"/><stop offset="1" stop-color="#2c2c2c"/></linearGradient>
+      </defs>
+      <path d="M296 70 C296 40 306 22 312 8" stroke="#1d1d1d" stroke-width="4" fill="none"/>
+      <path d="M344 70 C344 40 334 22 328 8" stroke="#1d1d1d" stroke-width="4" fill="none"/>
+      <rect x="302" y="-8" width="18" height="28" rx="9" fill="url(#besi)"/>
+      <rect x="320" y="-8" width="18" height="28" rx="9" fill="url(#besi)"/>
+      <path d="M30 66 H610 L592 98 H48 Z" fill="#4d2c13"/>
+      <rect x="30" y="62" width="580" height="7" rx="3.5" fill="#c99a62"/>
+      <path d="M50 98 H590 L570 190 H70 Z" fill="url(#kayu)"/>
+      <rect x="182" y="118" width="276" height="26" fill="#fff"/>
+      <rect x="182" y="144" width="276" height="26" fill="#d61f2c"/>
+      <path d="M50 98 H590 L588 106 H52 Z" fill="#0003"/>
+    </svg>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="live"><i></i>Siaran langsung</div>
+  <div class="track"><div class="row" id="ticker"></div></div>
+</div>
+
+
+
+<section class="band explore" aria-labelledby="jelajah">
+  <div class="wrap">
+    <h2 class="display" id="jelajah">Masih ada lagi di balik podium</h2>
+    <div class="go">
+      <a href="/tema"><b>Tema dan acara</b><span>Nyalakan atau matikan delapan gaya pidato, pilih kampanye, rapat kabinet atau pidato kenegaraan.</span></a>
+      <a href="/kamus"><b>Kamus</b><span>Semua 197 kata yang diganti, bisa dicari.</span></a>
+      <a href="/cara-kerja"><b>Cara kerja</b><span>Bagaimana font bisa mengganti kata, contoh, dan riset gaya bicaranya.</span></a>
+      <a href="/pasang"><b>Pasang</b><span>Pakai di komputer atau website, dan kode lengkapnya di GitHub.</span></a>
+    </div>
+  </div>
+</section>
+
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <div class="dlg">
+      <header><h3 id="dlgTitle">Kartu share</h3><button type="button" class="x" id="tutup" aria-label="Tutup">✕</button></header>
+      <img id="kartuImg" alt="Pratinjau kartu share berisi teks versi pidato">
+      <div class="acts">
+        <button type="button" class="primary" id="simpanKartu">Simpan gambar</button>
+        <button type="button" id="bagikan" hidden>Bagikan</button>
+      </div>
+      <small>Ukuran 1080 × 1350, pas untuk Instagram dan status. Label parodi sudah tercetak di kartunya.</small>
+      <p class="status" id="dlgStatus" role="status" style="color:var(--soft)"></p>
+    </div>
+  </dialog>
+</Base>
+
+<style is:global>
 /* ================= panggung ================= */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;overflow:hidden;isolation:isolate;
   background:radial-gradient(90% 60% at 50% 18%,#c2202b 0%,var(--velvet) 42%,var(--velvet-deep) 100%)}
@@ -124,109 +207,14 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
 @media(prefers-reduced-motion:reduce){.beam,.bunting,.cheer,#pidato{animation:none!important}}
 @media(max-width:480px){.acara{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;width:100%}.acara span{text-align:center;padding:9px 8px}}
 </style>
-</head>
-<body>
 
-<header class="hero" id="atas">
-  <div class="beam l" aria-hidden="true"></div>
-  <div class="beam r" aria-hidden="true"></div>
-  <div class="bunting" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none" id="bunting"></svg></div>
-
-  <nav class="top" aria-label="Utama" data-page="index"></nav>
-  <script src="site.js"></script>
-
-  <div class="stage">
-    <div class="acara" role="radiogroup" aria-label="Acara" id="acara"></div>
-    <p id="pidato" aria-live="off"></p>
-    <div class="ketik">
-      <label for="teks">Ketik kalimatmu</label>
-      <textarea id="teks" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="misalnya: halo guys, jujur aja gue capek"></textarea>
-    </div>
-    <div class="perform">
-      <button type="button" class="betul" id="betul">Betul? Betul!</button>
-      <button type="button" id="panggung" aria-pressed="false">Naik Panggung</button>
-      <button type="button" id="lihat" aria-pressed="false">Lihat aslinya</button>
-    </div>
-    <div class="meter" aria-live="polite">
-      <span>Meter omon-omon</span>
-      <div class="track"><div class="fill" id="fill"></div></div>
-      <span id="hitung"><b>0</b> kata pemicu</span>
-    </div>
-    <p id="level" aria-live="polite"></p>
-    <div class="out">
-      <button type="button" id="salin">Salin teks</button>
-      <button type="button" id="kartu">Bikin kartu share</button>
-      <a class="btn" id="unduh" href="fonts/WowoSans.ttf" download>Unduh font</a>
-      <button type="button" id="sendiri">Kosongkan</button>
-    </div>
-    <p class="status" id="status" role="status"></p>
-  </div>
-
-  <div class="cheers" id="cheers" aria-hidden="true"></div>
-
-  <div class="podium" aria-hidden="true">
-    <svg viewBox="0 0 640 190">
-      <defs>
-        <linearGradient id="kayu" x1="0" x2="1"><stop offset="0" stop-color="#9c6a40"/><stop offset=".55" stop-color="#7d4e2b"/><stop offset="1" stop-color="#5c3719"/></linearGradient>
-        <linearGradient id="besi" x1="0" x2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".5" stop-color="#777"/><stop offset="1" stop-color="#2c2c2c"/></linearGradient>
-      </defs>
-      <path d="M296 70 C296 40 306 22 312 8" stroke="#1d1d1d" stroke-width="4" fill="none"/>
-      <path d="M344 70 C344 40 334 22 328 8" stroke="#1d1d1d" stroke-width="4" fill="none"/>
-      <rect x="302" y="-8" width="18" height="28" rx="9" fill="url(#besi)"/>
-      <rect x="320" y="-8" width="18" height="28" rx="9" fill="url(#besi)"/>
-      <path d="M30 66 H610 L592 98 H48 Z" fill="#4d2c13"/>
-      <rect x="30" y="62" width="580" height="7" rx="3.5" fill="#c99a62"/>
-      <path d="M50 98 H590 L570 190 H70 Z" fill="url(#kayu)"/>
-      <rect x="182" y="118" width="276" height="26" fill="#fff"/>
-      <rect x="182" y="144" width="276" height="26" fill="#d61f2c"/>
-      <path d="M50 98 H590 L588 106 H52 Z" fill="#0003"/>
-    </svg>
-  </div>
-</header>
-
-<div class="ticker" aria-hidden="true">
-  <div class="live"><i></i>Siaran langsung</div>
-  <div class="track"><div class="row" id="ticker"></div></div>
-</div>
-
-
-
-<section class="band explore" aria-labelledby="jelajah">
-  <div class="wrap">
-    <h2 class="display" id="jelajah">Masih ada lagi di balik podium</h2>
-    <div class="go">
-      <a href="tema.html"><b>Tema dan acara</b><span>Nyalakan atau matikan delapan gaya pidato, pilih kampanye, rapat kabinet atau pidato kenegaraan.</span></a>
-      <a href="kamus.html"><b>Kamus</b><span>Semua 197 kata yang diganti, bisa dicari.</span></a>
-      <a href="cara-kerja.html"><b>Cara kerja</b><span>Bagaimana font bisa mengganti kata, contoh, dan riset gaya bicaranya.</span></a>
-      <a href="pasang.html"><b>Pasang</b><span>Pakai di komputer atau website, dan kode lengkapnya di GitHub.</span></a>
-    </div>
-  </div>
-</section>
-
-<footer class="band" data-big="dah ya, bye"></footer>
-
-<dialog id="dlg" aria-labelledby="dlgTitle">
-  <div class="dlg">
-    <header><h3 id="dlgTitle">Kartu share</h3><button type="button" class="x" id="tutup" aria-label="Tutup">✕</button></header>
-    <img id="kartuImg" alt="Pratinjau kartu share berisi teks versi pidato">
-    <div class="acts">
-      <button type="button" class="primary" id="simpanKartu">Simpan gambar</button>
-      <button type="button" id="bagikan" hidden>Bagikan</button>
-    </div>
-    <small>Ukuran 1080 × 1350, pas untuk Instagram dan status. Label parodi sudah tercetak di kartunya.</small>
-    <p class="status" id="dlgStatus" role="status" style="color:var(--soft)"></p>
-  </div>
-</dialog>
-
-<script src="wowo.js"></script>
 <script>
+  import { W, esc, store, state } from "../lib/site.js";
 
-{
-  const W = window.WowoSans;
   const $ = id => document.getElementById(id);
   const teks = $("teks"), pidato = $("pidato");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const { esc, store } = window.WowoSite;
+
 
   const BASE = W.themes.filter(t => t.bawaan), OCC = W.themes.filter(t => t.acara);
   const DEMO = {
@@ -238,7 +226,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
   const PAIRS = ["halo guys", "jujur aja gue capek", "pokoknya ini penting!", "itu bohong", "keren banget", "maaf telat", "lu mau makan apa?", "kayaknya kita harus hemat", "makasih ya, dah"];
   const CHEERS = ["Betul!", "Setuju!", "Luar biasa!", "Hidup!", "Siap!", "Lanjutkan!", "Merdeka!", "Mantap, Pak!"];
   const LEVELS = ["Pemanasan", "Mulai panas", "Berapi-api", "Puncak pidato"];
-  const st = window.WowoSite.state();
+  const st = state();
   let on = new Set(st.on), acara = st.acara;
   let showRaw = false, panggung = false, lastWords = 0;
 
@@ -362,27 +350,12 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
     copy(t + "\n\n" + W.label, "Tersalin, lengkap dengan label parodi.");
   });
 
-  let dl = null;
-  if (window.claude?.use) window.claude.use("downloads").then(d => { dl = d; }).catch(() => {});
-  async function save(filename, blob, statusEl) {
-    if (window.claude?.use) {
-      const d = dl || await window.claude.use("downloads").catch(() => null);
-      if (!d) { statusEl.textContent = "Unduhan tidak tersedia di tampilan ini. Buka halaman ini di browser untuk mengunduh."; return; }
-      try { await d.save({ filename, data: blob }); statusEl.textContent = "Tersimpan."; }
-      catch (err) { statusEl.textContent = err && err.code === "declined" ? "Penyimpanan dibatalkan." : "File belum bisa disimpan di sini."; }
-      return;
-    }
+  function save(filename, blob, statusEl) {
     const url = URL.createObjectURL(blob), a = document.createElement("a");
     a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     statusEl.textContent = "Tersimpan.";
   }
-  $("unduh").addEventListener("click", async e => {
-    if (!window.claude?.use) return;
-    e.preventDefault();
-    const blob = await (await fetch("fonts/WowoSans.ttf")).blob();
-    save("WowoSans.ttf", blob, $("status"));
-  });
 
   /* kartu share 1080 x 1350, digambar dengan canvas */
   let cardBlob = null;
@@ -465,7 +438,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
     const { blob, url } = await drawCard();
     cardBlob = blob; $("kartuImg").src = url;
     const file = new File([blob], "wowo-sans.png", { type: "image/png" });
-    $("bagikan").hidden = !(navigator.canShare && navigator.canShare({ files: [file] }) && !window.claude?.use);
+    $("bagikan").hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
     $("dlg").showModal();
   });
   $("tutup").addEventListener("click", () => $("dlg").close());
@@ -488,8 +461,5 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   document.fonts && document.fonts.ready.then(fit);
-}
+
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-</body>
-</html>
