@@ -1,12 +1,4 @@
-Wowo Sans uses two licences.
-
-1. The font: public/fonts/WowoSans.ttf, public/fonts/WowoSans.woff2 and the
-   font source in source/ are licensed under the SIL Open Font License 1.1,
-   see LICENSE-OFL.txt. Wowo Sans is a derivative of Inter,
-   Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter).
-
-2. Everything else (the website, wowo.js, the build and test scripts, and
-   lexicon.json) is licensed under the MIT License below.
+MIT License below.
 
 -------------------------------------------------------------------------------
 
