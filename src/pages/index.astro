@@ -106,7 +106,7 @@ import Nav from "../components/Nav.astro";
   background:radial-gradient(90% 60% at 50% 18%,#c2202b 0%,var(--velvet) 42%,var(--velvet-deep) 100%)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;opacity:.22;
   background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 46px),linear-gradient(180deg,transparent 60%,#0006)}
-.beam{position:absolute;top:-6%;width:52vw;height:115%;z-index:-1;pointer-events:none;transform-origin:50% 0;opacity:var(--glow,.55);
+.beam{position:absolute;top:-6%;width:52vw;height:115%;z-index:-1;pointer-events:none;transform-origin:50% 0;opacity:var(--glow,.55);will-change:opacity,transform;
   background:linear-gradient(180deg,#fff6d6aa 0%,#fff6d633 40%,transparent 78%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);
   transition:opacity .6s;animation:beamIn 1.6s cubic-bezier(.2,.7,.2,1) both}
 .beam.l{left:-10vw;rotate:-16deg}.beam.r{right:-10vw;rotate:16deg;animation-delay:.15s}
@@ -174,7 +174,7 @@ import Nav from "../components/Nav.astro";
 .ticker .live i{width:8px;height:8px;border-radius:50%;background:#ff4b57;animation:blink 1.4s steps(2) infinite}
 @keyframes blink{50%{opacity:.2}}
 .ticker .track{overflow:hidden;flex:1}
-.ticker .row{display:inline-flex;gap:44px;padding:15px 22px;animation:marquee 70s linear infinite}
+.ticker .row{display:inline-flex;gap:44px;padding:15px 22px;animation:marquee 70s linear infinite;will-change:transform}
 .ticker:hover .row,.ticker.paused .row,.ticker.paused .live i{animation-play-state:paused}
 .ticker .row span{font-size:15px}
 .ticker .row b{font:700 16px "Wowo Sans",sans-serif;margin-left:8px}
