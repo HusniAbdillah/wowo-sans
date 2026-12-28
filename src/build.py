@@ -10,8 +10,9 @@ GSUB biasa.
 3. Glyph tak terlihat itu lalu dipecah jadi huruf-huruf versi "Wowo" (`a.w`,
    `B.w`, ...). Huruf versi Wowo digambar dengan garis gelombang merah di bawahnya
    lewat tabel COLR, jadi kelihatan mana yang diganti.
-4. Tiap tema jadi fitur ss01-ss08 sendiri, plus semuanya masuk `calt` yang nyala
-   otomatis. Di CSS kamu bisa matikan `calt` lalu nyalakan tema satu per satu.
+4. Tiap tema jadi fitur ssXX sendiri. Tema bawaan (ss01-ss08) juga masuk `calt`
+   yang nyala otomatis. Tema acara (ss10-ss12) dan Naik Panggung (ss09) hanya
+   nyala kalau fiturnya dipilih.
 
 Ikut dibuat: public/wowo.js (pengubah teks untuk tombol salin, aturannya sama).
 
@@ -204,8 +205,20 @@ def build():
             fea.append(f"lookup {name} {{\n" + "\n".join(lines) + f"\n}} {name};")
             ctx_lookups[theme["tag"]].append(name)
 
+    # Naik Panggung (ss09, tidak masuk calt): titik jadi "!!", "!" jadi "!!!", "?" jadi "?!".
+    # Dipasang sebelum aturan tanda baca, supaya "!" terakhir tetap dapat "Setuju? Setuju!".
+    pg = lex.get("panggung")
+    if pg:
+        outs = [f"  sub {gname[a]} by {' '.join(gname[c] for c in b)};" for a, b in pg["dari_ke"]]
+        fea.append("lookup PANG_OUT {\n" + "\n".join(outs) + "\n} PANG_OUT;")
+        lines = []
+        for a, _ in pg["dari_ke"]:
+            if a == ".":
+                lines.append(f"  ignore sub {gname[a]}' @L;")
+            lines.append(f"  sub {gname[a]}' lookup PANG_OUT;")
+        fea.append("lookup PANG {\n" + "\n".join(lines) + "\n} PANG;")
+
     # tanda baca (tema interaksi): hanya tanda terakhir dalam satu deret !?!
-    punct_tags = []
     for theme in lex["themes"]:
         if theme.get("tanda_baca"):
             outs = [f"  sub {gname[p['dari']]} by {' '.join(wowo[c] for c in p['jadi'])};" for p in theme["tanda_baca"]]
@@ -222,11 +235,14 @@ def build():
             outs.append(f"  sub wd{r['id']}.{case} by {' '.join(wowo[c] for c in styled(r['jadi'], case))};")
     fea.append("lookup OUT {\n" + "\n".join(outs) + "\n} OUT;")
 
-    all_lookups = [n for t in lex["themes"] for n in ctx_lookups[t["tag"]] if not n.endswith("_multi")]
-    multi_first = [n for t in lex["themes"] for n in ctx_lookups[t["tag"]] if n.endswith("_multi")]
+    default = [t for t in lex["themes"] if t.get("bawaan", True)]
+    all_lookups = [n for t in default for n in ctx_lookups[t["tag"]] if not n.endswith("_multi")]
+    multi_first = [n for t in default for n in ctx_lookups[t["tag"]] if n.endswith("_multi")]
     for theme in lex["themes"]:
         refs = "\n".join(f"  lookup {n};" for n in ctx_lookups[theme["tag"]])
         fea.append(f"feature {theme['tag']} {{\n  featureNames {{ name \"Wowo: {theme['nama']}\"; }};\n{refs}\n  lookup OUT;\n}} {theme['tag']};")
+    if pg:
+        fea.append(f"feature {pg['tag']} {{\n  featureNames {{ name \"Wowo: {pg['nama']}\"; }};\n  lookup PANG;\n}} {pg['tag']};")
     refs = "\n".join(f"  lookup {n};" for n in multi_first + all_lookups)
     fea.append(f"feature calt {{\n{refs}\n  lookup OUT;\n}} calt;")
     fea_text = "\n".join(fea)
@@ -276,56 +292,16 @@ def build():
 def write_js(lex, rules):
     table = []
     for r in rules:
-        for s, case in r["forms"].items():
-            table.append([s, styled(r["jadi"], case), r["theme"], " " in r["dari"]])
+        for s_, case in r["forms"].items():
+            table.append([s_, styled(r["jadi"], case), r["theme"], " " in r["dari"]])
     data = {
-        "themes": [{"id": t["id"], "tag": t["tag"], "nama": t["nama"]} for t in lex["themes"]],
+        "themes": [{"id": t["id"], "tag": t["tag"], "nama": t["nama"], "bawaan": t.get("bawaan", True),
+                    "acara": t.get("acara", False)} for t in lex["themes"]],
         "words": table,
         "punct": [[p["dari"], p["jadi"], t["id"]] for t in lex["themes"] for p in t.get("tanda_baca", [])],
+        "panggung": lex.get("panggung"),
     }
-    js = f"""/* Wowo Sans: pengubah teks. Dibuat otomatis oleh src/build.py dari lexicon.json, jangan diedit langsung.
-   Aturannya sama dengan yang ada di dalam font, jadi teks yang disalin sama dengan yang terlihat. */
-(function (root) {{
-  var DATA = {json.dumps(data, ensure_ascii=False)};
-  var LABEL = "\\n\\n(Teks parodi gaya pidato, dibuat dengan Wowo Sans. Bukan ucapan asli.)";
-  function esc(s) {{ return s.replace(/[.*+?^${{}}()|[\\]\\\\]/g, "\\\\$&"); }}
-  function pass(text, words) {{
-    if (!words.length) return text;
-    var map = {{}};
-    words.forEach(function (w) {{ map[w[0]] = w[1]; }});
-    var keys = Object.keys(map).sort(function (a, b) {{ return b.length - a.length; }});
-    var re = new RegExp("(?<![\\\\p{{L}}\\\\p{{N}}-])(?:" + keys.map(esc).join("|") + ")(?![\\\\p{{L}}\\\\p{{N}}-])", "gu");
-    return text.replace(re, function (m) {{ return map[m]; }});
-  }}
-  function convert(text, opts) {{
-    opts = opts || {{}};
-    var on = opts.themes || DATA.themes.map(function (t) {{ return t.id; }});
-    var words = DATA.words.filter(function (w) {{ return on.indexOf(w[2]) >= 0; }});
-    // seperti di font: frasa dua kata dulu, baru kata tunggal; yang sudah diganti diberi penanda supaya tidak diganti lagi
-    var out = [], parts = [text];
-    var SEP = "\\u0000";
-    function protect(s) {{ return SEP + s.split("").join("\\u0001") + SEP; }}
-    var multi = words.filter(function (w) {{ return w[3]; }}).map(function (w) {{ return [w[0], protect(w[1])]; }});
-    var single = words.filter(function (w) {{ return !w[3]; }}).map(function (w) {{ return [w[0], protect(w[1])]; }});
-    var t = pass(text, multi);
-    t = t.split(SEP).map(function (chunk, i) {{ return i % 2 ? SEP + chunk + SEP : pass(chunk, single); }}).join("");
-    var punct = DATA.punct.filter(function (p) {{ return on.indexOf(p[2]) >= 0; }});
-    if (punct.length) {{
-      var pm = {{}};
-      punct.forEach(function (p) {{ pm[p[0]] = p[1]; }});
-      var cls = "[" + punct.map(function (p) {{ return esc(p[0]); }}).join("") + "]";
-      t = t.split(SEP).map(function (chunk, i) {{
-        return i % 2 ? chunk : chunk.replace(new RegExp(cls + "(?!" + cls + ")", "g"), function (m) {{ return pm[m]; }});
-      }}).join(SEP);
-    }}
-    t = t.split(SEP).join("").split("\\u0001").join("");
-    if (opts.label && t.trim()) t += LABEL;
-    return t;
-  }}
-  var api = {{ convert: convert, themes: DATA.themes, words: DATA.words, label: LABEL.trim() }};
-  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.WowoSans = api;
-}})(this);
-"""
+    js = (ROOT / "src" / "wowo.template.js").read_text().replace("__DATA__", json.dumps(data, ensure_ascii=False))
     (ROOT / "public" / "wowo.js").write_text(js)
 
 

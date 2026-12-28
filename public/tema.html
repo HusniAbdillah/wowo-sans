@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tema dan acara Wowo Sans</title>
+<meta name="claude:search" content="Halaman pengaturan Wowo Sans, font parodi gaya pidato. Kamu menyalakan atau mematikan delapan tema gaya bicara dengan sakelar, dan memilih acara kampanye, rapat kabinet atau pidato kenegaraan. Pilihannya tersimpan dan dipakai di podium halaman utama.">
+<meta name="description" content="Nyalakan atau matikan delapan gaya pidato dan pilih acaranya.">
+<meta property="og:title" content="Tema dan acara Wowo Sans">
+<meta property="og:description" content="Nyalakan atau matikan delapan gaya pidato dan pilih acaranya.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#a3101b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="pagehead">
+  <div class="bunting" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none" id="bunting"></svg></div>
+  <nav class="top" aria-label="Utama" data-page="tema"></nav>
+  <script src="site.js"></script>
+  <div class="inner">
+    <h1 class="display">Tema dan acara</h1>
+    <p class="lead">Pilihan di sini tersimpan di browsermu dan langsung dipakai di podium halaman utama.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap split">
+    <div><h2 class="display">Delapan gaya bicara</h2></div>
+    <div>
+      <p class="lead">Semua nyala sejak awal. Matikan yang kurang cocok, contoh di bawah tiap tema ikut berubah.</p>
+      <div class="tlist" id="themes"></div>
+      <h3 class="subhead">Pilih acaranya</h3>
+      <p style="color:var(--soft);font-size:15px">Tiap acara punya kosakata sendiri yang menyala di samping tema bawaan.</p>
+      <div class="occ" id="occ" role="radiogroup" aria-label="Acara"></div>
+      <div class="backbar"><a class="btn red" href="index.html">Coba di podium</a><span id="saved" style="color:var(--soft);font-size:14px" role="status"></span></div>
+    </div>
+  </div>
+</main>
+
+<footer class="band" data-big="setuju? setuju!"></footer>
+
+<script src="wowo.js"></script>
+<script>
+{
+  const W = window.WowoSans, S = window.WowoSite, $ = id => document.getElementById(id);
+  const EX = { sapaan: "halo guys", penegasan: "jujur aja ini penting", interaksi: "bener kan? ayo!", pujian: "keren banget", bangsa: "Indonesia kaya", omon: "itu bohong", sorry: "maaf telat", penutup: "makasih, dah ya",
+    kampanye: "ayo joget, pasti menang", kabinet: "rapat besok, kerjakan laporan", kenegaraan: "hari ini kita bersama" };
+  const NOTE = { umum: "Hanya tema bawaan.", kampanye: "Sorakan relawan dan semangat pantang mundur.", kabinet: "Laporan, target, dan perintah yang harus dilaksanakan.", kenegaraan: "Sejarah, cita-cita bangsa, dan panggung dunia." };
+  const BASE = W.themes.filter(t => t.bawaan), OCC = W.themes.filter(t => t.acara);
+  const st = S.state();
+  const show = (text, themes) => W.segments(text, { themes }).map(s => s.c ? `<span class="w">${S.esc(s.t)}</span>` : S.esc(s.t)).join("");
+  let on = new Set(st.on), acara = st.acara;
+
+  $("themes").innerHTML = BASE.map(t => `<label class="trow${on.has(t.id) ? "" : " off"}"><span class="sw"><input type="checkbox" id="t-${t.id}" data-id="${t.id}" ${on.has(t.id) ? "checked" : ""}><i></i></span><h3>${S.esc(t.nama)} <small>${t.tag}</small></h3><p class="ex">${S.esc(EX[t.id])}<b class="wowo">${show(EX[t.id], on.has(t.id) ? [t.id] : [])}</b></p></label>`).join("");
+  $("occ").innerHTML = [{ id: "umum", nama: "Umum" }].concat(OCC).map(t => `<label><input type="radio" name="acara" id="o-${t.id}" value="${t.id}" ${t.id === acara ? "checked" : ""}><span><b>${S.esc(t.nama)}</b>${S.esc(NOTE[t.id])}${t.id === "umum" ? "" : `<em class="wowo">${show(EX[t.id], [t.id])}</em>`}</span></label>`).join("");
+
+  $("themes").addEventListener("change", e => {
+    const id = e.target.dataset.id; if (!id) return;
+    e.target.checked ? on.add(id) : on.delete(id);
+    S.store.set("wowo-tema", [...on]);
+    const row = e.target.closest(".trow");
+    row.classList.toggle("off", !e.target.checked);
+    row.querySelector(".ex b").innerHTML = show(EX[id], e.target.checked ? [id] : []);
+    $("saved").textContent = "Tersimpan.";
+  });
+  $("occ").addEventListener("change", e => { acara = e.target.value; S.store.set("wowo-acara", acara); $("saved").textContent = "Tersimpan."; });
+}
+</script>
+</body>
+</html>

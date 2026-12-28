@@ -1,0 +1,164 @@
+/* Wowo Sans: gaya bersama untuk semua halaman. */
+@font-face{font-family:"Wowo Sans";src:url("fonts/WowoSans.woff2") format("woff2"),url("fonts/WowoSans.ttf") format("truetype");font-display:block}
+:root{color-scheme:light dark;
+  --velvet:#a3101b;--velvet-deep:#560910;--gold:#f3c244;--gold-soft:#f8dc8f;
+  --bg:light-dark(#ffffff,#160b0c);--ink:light-dark(#1e1517,#f4eaea);--soft:light-dark(#6e5a5c,#bba6a7);
+  --rule:light-dark(#ead9d9,#3b2326);--wash:light-dark(#fbf1f1,#211112);--accent:light-dark(#a3101b,#ff7a82);
+  --gut:max(5vw,20px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+h1,h2,h3{margin:0;font-weight:800;line-height:1}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+code{font-size:.9em;overflow-wrap:anywhere}
+.cond{font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 62;font-stretch:62%;font-weight:800}
+.display{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 62;font-stretch:62%;font-weight:800;font-size:clamp(46px,8vw,104px);line-height:.92;letter-spacing:-.01em;overflow-wrap:break-word}
+h2.display{font-size:clamp(38px,5.6vw,76px)}
+button,.btn{font:600 15px/1 Archivo,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .18s,color .18s,border-color .18s,transform .18s;-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding-block:clamp(56px,9vw,128px);padding-inline:var(--gut)}
+.wrap{max-width:1240px;margin-inline:auto}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:24px clamp(32px,5vw,80px)}
+@media(min-width:960px){.split{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
+
+/* kata yang diganti, digambar seperti garis gelombang di fontnya */
+.w{text-decoration:underline wavy #d61f2c;text-decoration-thickness:.07em;text-underline-offset:.2em;text-decoration-skip-ink:none}
+
+/* ---------- menu ---------- */
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:52px var(--gut) 0;max-width:1340px;width:100%;margin-inline:auto;color:#fff}
+.brand{font-size:28px;text-decoration:none;line-height:1;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1.5px #ffffff40;flex:none}
+.links{display:flex;gap:2px 24px;align-items:center;font-size:15px}
+.links a{text-decoration:none;padding:10px 0;opacity:.82;transition:opacity .15s;white-space:nowrap}
+.links a:hover,.links a[aria-current=page]{opacity:1}
+.links a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:8px}
+.gh{display:inline-flex;align-items:center;gap:7px}
+.gh svg{width:17px;height:17px;fill:currentColor;flex:none}
+.menu-btn{display:none;min-height:44px;padding:0 16px;font-size:15px;color:#fff;border-color:#ffffff70}
+@media(max-width:820px){
+  .menu-btn{display:inline-flex}
+  .links{display:none;position:absolute;left:var(--gut);right:var(--gut);top:calc(100% + 10px);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px;border-radius:20px;background:#fff;color:var(--velvet-deep);box-shadow:0 24px 48px #2a050899}
+  .links.open{display:flex;animation:sheet .25s cubic-bezier(.2,1,.3,1)}
+  .links a{padding:14px 0;border-bottom:1px solid #f0e0e0;font-size:17px;opacity:1}
+  .links a:last-child{border-bottom:0}
+}
+@keyframes sheet{from{opacity:0;transform:translateY(-8px)}}
+
+/* ---------- bendera kecil di atas ---------- */
+.bunting{position:absolute;inset:0 0 auto;height:40px;z-index:1;pointer-events:none}
+.bunting svg{display:block;width:100%;height:100%}
+
+/* ---------- kepala halaman dalam ---------- */
+.pagehead{position:relative;color:#fff;overflow:hidden;isolation:isolate;background:radial-gradient(90% 120% at 30% 0%,#c2202b 0%,var(--velvet) 45%,var(--velvet-deep) 100%)}
+.pagehead::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 46px)}
+.pagehead .inner{max-width:1240px;margin-inline:auto;padding:clamp(48px,8vw,96px) var(--gut) clamp(40px,6vw,72px)}
+.pagehead .lead{color:#ffd9d9;margin-top:18px;max-width:56ch}
+
+/* ---------- penutup ---------- */
+footer{background:var(--velvet);color:#fff;overflow:hidden}
+footer .big{font:700 clamp(30px,6vw,84px)/1.15 "Wowo Sans",sans-serif;margin:0 0 36px;max-width:none;overflow-wrap:break-word}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 48px;font-size:15px;color:#ffdede;border-top:1px solid #ffffff3a;padding-top:24px}
+@media(min-width:800px){.fgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}}
+.fgrid p{margin:0 0 6px}
+
+/* ---------- kartu tema dan acara ---------- */
+.tlist{display:grid;grid-template-columns:minmax(0,1fr);border-top:2px solid var(--ink)}
+@media(min-width:760px){.tlist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+.trow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.sw{position:relative;width:46px;height:28px;margin-top:2px}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:99px;background:var(--rule);transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.sw input:checked+i{background:var(--velvet)}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:3px solid var(--gold);outline-offset:2px}
+.trow h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.trow h3 small{font-size:13px;font-weight:500;color:var(--soft)}
+.trow .ex{grid-column:2;font-size:15px;color:var(--soft);margin:0}
+.trow .ex b{display:block;font:700 18px/1.4 "Wowo Sans",sans-serif;color:var(--ink);margin-top:2px;overflow-wrap:break-word}
+.trow.off h3,.trow.off .ex{opacity:.5}
+.subhead{margin:56px 0 8px;font-size:24px}
+.occ{display:grid;grid-template-columns:minmax(0,1fr);border-top:2px solid var(--ink)}
+@media(min-width:760px){.occ{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}}
+.occ label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--rule);font-size:15px;color:var(--soft);cursor:pointer}
+.occ input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--velvet)}
+.occ b{display:block;color:var(--ink);font-size:17px}
+.occ em{display:block;margin-top:6px;font:700 16px/1.4 "Wowo Sans",sans-serif;font-style:normal;color:var(--ink)}
+.backbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:40px}
+.btn.red{background:var(--velvet);color:#fff;border-color:var(--velvet)}
+.btn.red:hover{background:var(--velvet-deep);border-color:var(--velvet-deep)}
+
+/* ---------- kamus ---------- */
+.kamus-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.kamus-tools input{font:inherit;font-size:16px;min-height:50px;padding:0 20px;border-radius:999px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);width:min(100%,380px)}
+.kamus-tools span{font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips a{font-size:14px;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--rule)}
+.chips a:hover{border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:44px 40px;margin-top:40px}
+.tema{scroll-margin-top:24px}
+.tema h3{padding-bottom:10px;border-bottom:2px solid var(--ink);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tema h3 small{font-size:13px;color:var(--soft);font-weight:500}
+.kh,.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.kh{font-size:13px;color:var(--soft);padding:8px 0 6px}
+.row .from{color:var(--soft);overflow-wrap:anywhere}
+.empty{color:var(--soft)}
+
+/* ---------- cara kerja ---------- */
+.machine{display:grid;gap:22px;align-content:start}
+.slot{height:clamp(120px,16vw,170px);display:grid;place-items:center;border-radius:28px;background:var(--velvet);color:#fff;position:relative;overflow:hidden}
+.slot::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 0%,#ffffff26,transparent 70%)}
+.slot span{grid-area:1/1;font:700 clamp(30px,4.4vw,52px) "Wowo Sans",sans-serif;font-feature-settings:"calt" 0;position:relative}
+.slot .p{animation:plain 6s infinite}
+.slot .d{width:16px;height:16px;border-radius:50%;background:var(--gold);animation:dot 6s infinite}
+.slot .w{font-feature-settings:"calt" 1;animation:wowo 6s infinite}
+@keyframes plain{0%,30%{opacity:1;letter-spacing:0}42%,100%{opacity:0;letter-spacing:-.6em}}
+@keyframes dot{0%,34%{opacity:0;transform:scale(0)}42%,52%{opacity:1;transform:scale(1)}60%,100%{opacity:0;transform:scale(3)}}
+@keyframes wowo{0%,54%{opacity:0;transform:translateY(14px)}64%,92%{opacity:1;transform:none}100%{opacity:0}}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps li{counter-increment:s;font-size:15px;color:var(--soft);border-top:2px solid var(--ink);padding-top:12px}
+.steps li::before{content:counter(s);display:block;font:800 30px/1 Archivo;font-variation-settings:"wdth" 62;font-stretch:62%;color:var(--accent);margin-bottom:8px}
+.steps b{display:block;color:var(--ink);font-weight:600}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}}
+.pairs{border-top:2px solid var(--ink)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule)}
+.pair .a{color:var(--soft)}
+.pair .b{font:700 clamp(20px,2.3vw,28px)/1.3 "Wowo Sans",sans-serif;overflow-wrap:break-word}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--wash)}
+.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 36px;border-top:2px solid var(--ink)}
+.trait{padding:16px 0;border-bottom:1px solid var(--rule)}
+.trait b{display:block;font-weight:600}
+.trait span{color:var(--soft);font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:36px}
+.rules div{background:var(--wash);border-radius:20px;padding:20px 22px;font-size:15px}
+.rules b{display:block;margin-bottom:4px}
+.src{font-size:14px;color:var(--soft);margin-top:28px;max-width:none}
+
+/* ---------- pasang ---------- */
+.cols3{display:grid;grid-template-columns:minmax(0,1fr);border-top:2px solid var(--ink)}
+@media(min-width:900px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols3>div+div{border-left:1px solid var(--rule);padding-left:32px}.cols3>div{padding-right:32px}}
+.cols3>div{padding-block:24px;border-bottom:1px solid var(--rule)}
+@media(min-width:900px){.cols3>div{border-bottom:0}}
+.cols3 p{font-size:15px;color:var(--soft)}
+pre{background:#1e1517;color:#f8eaea;border-radius:16px;padding:16px;font-size:13px;line-height:1.55;margin:12px 0;overflow-x:auto;max-width:100%}
+.copied{font-size:14px;color:var(--soft);margin-left:10px}
+.repo{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin-top:56px;padding:clamp(24px,4vw,36px);border-radius:28px;background:var(--velvet-deep);color:#fff}
+.repo p{margin:6px 0 0;color:#f2caca;font-size:15px}
+.repo h3{font-size:24px}
+.repo .btn{background:#fff;color:var(--velvet-deep);border-color:#fff}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .slot .p,.slot .d{opacity:0}.slot .w{opacity:1}
+}
+
+/* dipasang terakhir: shorthand "font" di atas mereset font-feature-settings */
+.wowo,.trow .ex b,.occ em,.pair .b{font-family:"Wowo Sans",sans-serif;font-weight:700;font-feature-settings:"calt" 0}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasang Wowo Sans</title>
+<meta name="claude:search" content="Panduan memasang Wowo Sans, font parodi gaya pidato, di Mac, Windows dan website, lengkap dengan potongan CSS yang bisa disalin untuk memilih tema, acara dan mode Naik Panggung lewat font-feature-settings. Ada tombol unduh font dan link ke kode lengkapnya di GitHub.">
+<meta name="description" content="Pakai Wowo Sans di komputer atau website.">
+<meta property="og:title" content="Pasang Wowo Sans">
+<meta property="og:description" content="Pakai Wowo Sans di komputer atau website.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#a3101b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="pagehead">
+  <div class="bunting" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none" id="bunting"></svg></div>
+  <nav class="top" aria-label="Utama" data-page="pasang"></nav>
+  <script src="site.js"></script>
+  <div class="inner">
+    <h1 class="display">Pasang</h1>
+    <p class="lead">Fontnya hanya mengubah tampilan. Kalau disalin biasa, yang terbawa tetap kata aslimu. Pakai Salin teks di podium kalau mau versi pidatonya.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="cols3">
+      <div>
+        <h3>Mac dan Windows</h3>
+        <p>Unduh WowoSans.ttf, klik dua kali, lalu Install. Pilih "Wowo Sans" di Pages, Keynote, Word, Figma atau aplikasi lain.</p>
+        <p>Garis gelombang merah butuh aplikasi yang mendukung font berwarna. Kalau tidak, katanya tetap berganti tanpa garis.</p>
+        <a class="btn red" id="unduh" href="fonts/WowoSans.ttf" download>Unduh font</a>
+        <p id="status" role="status" style="margin-top:10px;font-size:14px;color:var(--soft)"></p>
+      </div>
+      <div>
+        <h3>Di website</h3>
+<pre id="css">@font-face {
+  font-family: "Wowo Sans";
+  src: url("WowoSans.woff2") format("woff2");
+}
+.pidato { font-family: "Wowo Sans", sans-serif; }</pre>
+        <button type="button" data-copy="css">Salin CSS</button><span class="copied" role="status"></span>
+      </div>
+      <div>
+        <h3>Pilih tema dan acara</h3>
+<pre id="css2">/* Sapaan + Omon-omon + Kampanye
+   + Naik Panggung */
+.pidato {
+  font-feature-settings: "calt" 0,
+    "ss01" 1, "ss06" 1, "ss10" 1, "ss09" 1;
+}</pre>
+        <button type="button" data-copy="css2">Salin CSS</button><span class="copied" role="status"></span>
+        <p style="margin-top:14px">ss01 sampai ss08 adalah tema bawaan, ss09 Naik Panggung, ss10 Kampanye, ss11 Rapat Kabinet, ss12 Pidato Kenegaraan.</p>
+      </div>
+    </div>
+    <div class="repo">
+      <div>
+        <h3>Kode lengkapnya di GitHub</h3>
+        <p>Font, kamus kata, skrip pembuat font dan tesnya. Tambah kata sendiri di lexicon.json lalu bangun ulang.</p>
+      </div>
+      <a class="btn gh" href="https://github.com/HusniAbdillah/wowo-sans"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Buka di GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer class="band" data-big="terima kasih"></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+    const out = b.nextElementSibling;
+    try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); out.textContent = "Tersalin."; }
+    catch (e) { out.textContent = "Salin manual dari kotak di atas."; }
+  }));
+  let dl = null;
+  if (window.claude?.use) window.claude.use("downloads").then(d => { dl = d; }).catch(() => {});
+  $("unduh").addEventListener("click", async e => {
+    if (!window.claude?.use) return;
+    e.preventDefault();
+    const d = dl || await window.claude.use("downloads").catch(() => null);
+    if (!d) { $("status").textContent = "Unduhan tidak tersedia di tampilan ini. Buka halaman ini di browser untuk mengunduh."; return; }
+    try { await d.save({ filename: "WowoSans.ttf", data: await (await fetch("fonts/WowoSans.ttf")).blob() }); $("status").textContent = "Font tersimpan."; }
+    catch (err) { $("status").textContent = err && err.code === "declined" ? "Unduhan dibatalkan." : "Font belum bisa diunduh di sini."; }
+  });
+}
+</script>
+</body>
+</html>

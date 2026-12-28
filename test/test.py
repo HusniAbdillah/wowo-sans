@@ -37,6 +37,10 @@ SAMPLES = [
     "inovasi negara maju",
     "",
     "123 ok456 ok",
+    "rapat besok ya, kerjakan laporan dan target. deadline jumat!",
+    "pagi ini kita bersama, hari ini masa depan dunia.",
+    "ayo joget, kita pasti menang! warga dukung kan?",
+    "versi 1.5 sudah jadi... keren?!",
 ]
 
 
@@ -57,6 +61,16 @@ def shape_text(font_bytes, names, cmap_rev, text, features=None):
     return "".join(out)
 
 
+def js_convert(opts):
+    """Panggil WowoSans.convert(teks, opts) di node untuk semua contoh."""
+    code = ("const W=require(process.argv[1]);const o=JSON.parse(process.argv[2]);"
+            "const s=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+            "process.stdout.write(JSON.stringify(s.map(t=>W.convert(t,o))))")
+    r = subprocess.run(["node", "-e", code, str(ROOT / "public" / "wowo.js"), json.dumps(opts)],
+                       input=json.dumps(SAMPLES), capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
 def main():
     tt = TTFont(FONT)
     names = tt.getGlyphOrder()
@@ -64,33 +78,34 @@ def main():
     for u, g in sorted(tt.getBestCmap().items(), reverse=True):
         cmap_rev[g] = chr(u)
     data = FONT.read_bytes()
-    js = subprocess.run(
-        ["node", "-e", "const W=require(process.argv[1]);const s=JSON.parse(require('fs').readFileSync(0,'utf8'));"
-         "process.stdout.write(JSON.stringify(s.map(t=>W.convert(t))))", str(ROOT / "public" / "wowo.js")],
-        input=json.dumps(SAMPLES), capture_output=True, text=True, check=True)
-    expected = json.loads(js.stdout)
-    bad = 0
-    for text, exp in zip(SAMPLES, expected):
-        got = shape_text(data, names, cmap_rev, text)
-        mark = "OK " if got == exp else "BEDA"
-        bad += got != exp
-        print(f"{mark} {text!r}\n     font: {got!r}" + ("" if got == exp else f"\n     js:   {exp!r}"))
-    # tiap tema sendirian: calt mati, satu ssXX nyala, harus sama dengan wowo.js tema itu saja
     lex = json.loads((ROOT / "lexicon.json").read_text())
-    for theme in lex["themes"]:
-        js = subprocess.run(
-            ["node", "-e", "const W=require(process.argv[1]);const s=JSON.parse(require('fs').readFileSync(0,'utf8'));"
-             "process.stdout.write(JSON.stringify(s.map(t=>W.convert(t,{themes:[process.argv[2]]}))))",
-             str(ROOT / "public" / "wowo.js"), theme["id"]],
-            input=json.dumps(SAMPLES), capture_output=True, text=True, check=True)
-        exp_t = json.loads(js.stdout)
-        got_t = [shape_text(data, names, cmap_rev, t, {"calt": False, theme["tag"]: True}) for t in SAMPLES]
-        diff = [(t, g, e) for t, g, e in zip(SAMPLES, got_t, exp_t) if g != e]
+    default = [t["id"] for t in lex["themes"] if t.get("bawaan", True)]
+    pg = lex["panggung"]["tag"]
+
+    cases = [("bawaan (calt)", {}, {})]
+    for t in lex["themes"]:
+        cases.append((f"{t['tag']} {t['id']} sendiri", {"calt": False, t["tag"]: True}, {"themes": [t["id"]]}))
+        if not t.get("bawaan", True):
+            cases.append((f"calt + {t['tag']} {t['id']}", {t["tag"]: True}, {"themes": default + [t["id"]]}))
+    cases.append((f"calt + {pg} naik panggung", {pg: True}, {"panggung": True}))
+    cases.append((f"{pg} naik panggung saja", {"calt": False, pg: True}, {"themes": [], "panggung": True}))
+
+    bad = 0
+    for label, feats, opts in cases:
+        exp = js_convert(opts)
+        diff = []
+        for text, e in zip(SAMPLES, exp):
+            g = shape_text(data, names, cmap_rev, text, feats)
+            if g != e:
+                diff.append((text, g, e))
         bad += len(diff)
-        print(f"tema {theme['tag']} {theme['id']}: {len(SAMPLES) - len(diff)}/{len(SAMPLES)} sama")
+        print(f"{'OK  ' if not diff else 'BEDA'} {label}: {len(SAMPLES) - len(diff)}/{len(SAMPLES)}")
         for t, g, e in diff:
-            print(f"   {t!r}\n     font: {g!r}\n     js:   {e!r}")
-    print(f"\n{len(SAMPLES) - bad} dari {len(SAMPLES)} sama antara font dan wowo.js")
+            print(f"     {t!r}\n       font: {g!r}\n       js:   {e!r}")
+    print("\nContoh (bawaan):")
+    for t, e in list(zip(SAMPLES, js_convert({})))[:6]:
+        print(f"  {t!r}\n   -> {e!r}")
+    print(f"\n{'Semua cocok' if not bad else str(bad) + ' beda'} antara font dan wowo.js ({len(cases)} kombinasi x {len(SAMPLES)} kalimat)")
     sys.exit(1 if bad else 0)
 
 

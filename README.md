@@ -1,10 +1,12 @@
+<p align="center"><img src="public/icons/icon-192.png" width="96" height="96" alt="Wowo Sans logo"></p>
+
 # Wowo Sans
 
-Font parodi yang mengubah tampilan ketikanmu jadi gaya pidato berapi-api. Kamu ketik "halo guys, jujur aja gue capek banget", font menggambar "Saudara-saudara sekalian saudara-saudara sekalian, saya terus terang saja saya lelah, tapi pantang menyerah sekali, sekali", lengkap dengan garis gelombang merah di bawah kata yang diganti.
+A parody font that turns what you type into a fiery Indonesian podium speech. Type "halo guys, jujur aja gue capek banget" and the font draws "Saudara-saudara sekalian saudara-saudara sekalian, saya terus terang saja saya lelah, tapi pantang menyerah sekali, sekali", with a red squiggle under every word it swapped.
 
-> **Teks parodi gaya bicara, bukan ucapan asli siapa pun.** Yang ditiru hanya cara bicara (sapaan, ritme, pengulangan, seruan). Tidak ada hinaan, kata kasar, atau pernyataan kebijakan yang dikarang.
+> **Parody of a speaking style, not real quotes.** Wowo Sans imitates how President Prabowo Subianto speaks in public (greetings to the crowd, call-and-response, repetition, exclamations). It contains no insults, no profanity, and no invented policy statements or numbers.
 
-| Kamu ketik | Font menampilkan |
+| You type | The font shows |
 |---|---|
 | halo guys | Saudara-saudara sekalian saudara-saudara sekalian |
 | pokoknya ini penting banget! | saya katakan di sini ini sangat penting, ini sangat penting sekali, sekali! Setuju? Setuju! |
@@ -14,77 +16,114 @@ Font parodi yang mengubah tampilan ketikanmu jadi gaya pidato berapi-api. Kamu k
 | lu mau makan apa? | saudara-saudara mau makan apa? Betul enggak? |
 | dah ya, bye | saya kira itu dari saya ya, saya kira itu dari saya |
 
-## Cara kerjanya
+## How it works
 
-Seperti font yang mengubah `->` jadi panah, Wowo Sans memakai aturan GSUB (substitusi glyph) di dalam font. Teksmu tidak berubah, hanya gambarnya.
+Like fonts that turn `->` into an arrow, Wowo Sans keeps its substitution rules (OpenType GSUB) inside the font. Your text never changes, only how it is drawn. No app, no extension, no server.
 
-1. Tiap kata pemicu di `lexicon.json` jadi satu ligature tak terlihat, tapi hanya kalau kata itu berdiri sendiri. "kaya" diganti, "kayangan" tidak, "bener-bener" juga tidak.
-2. Ligature itu dipecah jadi huruf-huruf versi Wowo yang membawa garis gelombang merah (tabel warna COLR).
-3. `!` dan `?` terakhir di kalimat dapat tambahan "Setuju? Setuju!" dan "Betul enggak?".
+1. Each trigger word in `lexicon.json` becomes one invisible ligature, but only when it stands alone as a whole word. "kaya" is swapped, "kayangan" and "bener-bener" are not.
+2. The ligature is expanded into "Wowo" versions of the letters, which carry a red squiggle drawn with a COLR colour layer.
+3. The last `!` or `?` of a sentence gets "Setuju? Setuju!" or "Betul enggak?" added.
 
-Ada 8 tema, masing-masing fitur font sendiri. Semuanya nyala lewat `calt`.
+Every theme is its own font feature. The eight base themes are on by default through `calt`. The three occasions and Naik Panggung are opt-in.
 
-| Fitur | Tema | Contoh |
+| Feature | Theme | Example |
 |---|---|---|
-| ss01 | Sapaan hadirin | halo → Saudara-saudara sekalian, gue → saya |
-| ss02 | Penegasan dan pengulangan | jujur → saya terus terang saja, penting → sangat penting, ini sangat penting |
-| ss03 | Tanya-jawab dengan hadirin | bener → betul enggak? betul!, kan → iya kan?, tanda `!` dan `?` |
+| ss01 | Greetings to the crowd | halo → Saudara-saudara sekalian, gue → saya |
+| ss02 | Emphasis and repetition | jujur → saya terus terang saja, penting → sangat penting, ini sangat penting |
+| ss03 | Call-and-response | bener → betul enggak? betul!, kan → iya kan?, plus `!` and `?` |
 | ss04 | Luar biasa | keren → luar biasa, inovasi → groundbreaking |
-| ss05 | Bangsa yang kaya raya | kaya → kaya raya, korupsi → kebocoran, kebocoran |
+| ss05 | A rich nation | kaya → kaya raya, korupsi → kebocoran, kebocoran |
 | ss06 | Omon-omon | bohong → omon-omon, janji → janji, bukan omon-omon |
-| ss07 | Eh, sorry, sorry | maaf dan kata kasar → eh, sorry, sorry |
-| ss08 | Penutup pidato | makasih → terima kasih, saudara-saudara. sekali lagi, terima kasih |
+| ss07 | Eh, sorry, sorry | maaf and swear words → eh, sorry, sorry |
+| ss08 | Closing | makasih → terima kasih, saudara-saudara. sekali lagi, terima kasih |
+| ss09 | Naik Panggung (opt-in) | `.` → `!!`, `!` → `!!!`, `?` → `?!` |
+| ss10 | Occasion: Campaign (opt-in) | menang → menang! kita pasti menang!, joget → joget dulu, saudara-saudara! |
+| ss11 | Occasion: Cabinet meeting (opt-in) | rapat → sidang kabinet, deadline → tenggat waktu. ini perintah! |
+| ss12 | Occasion: State address (opt-in) | hari ini → hari ini, saudara-saudara, hari ini |
 
-Riset gaya bicaranya, lengkap dengan sumber, ada di [docs/riset-gaya-pidato.md](docs/riset-gaya-pidato.md).
+The research behind the lexicon, with sources, is in [docs/riset-gaya-pidato.md](docs/riset-gaya-pidato.md) (in Indonesian).
 
-## Pakai
+## Use it
 
-**Mac dan Windows:** unduh [public/fonts/WowoSans.ttf](public/fonts/WowoSans.ttf), klik dua kali, Install, lalu pilih "Wowo Sans".
+**Mac and Windows:** download [public/fonts/WowoSans.ttf](public/fonts/WowoSans.ttf), double-click it, choose Install, then pick "Wowo Sans" in any app. The red squiggle needs an app that supports colour fonts; elsewhere the words still change.
 
-**Website:**
+**On a website:**
 
 ```css
 @font-face { font-family: "Wowo Sans"; src: url("WowoSans.woff2") format("woff2"); }
-.pidato { font-family: "Wowo Sans", sans-serif; }
+.speech { font-family: "Wowo Sans", sans-serif; }
 
-/* hanya tema tertentu, misalnya Sapaan dan Omon-omon */
-.pidato-pilih { font-feature-settings: "calt" 0, "ss01" 1, "ss06" 1; }
+/* only Greetings and Omon-omon, plus the Campaign occasion and Naik Panggung */
+.speech-custom { font-feature-settings: "calt" 0, "ss01" 1, "ss06" 1, "ss10" 1, "ss09" 1; }
 ```
 
-Font hanya mengubah tampilan, jadi kalau disalin yang terbawa tetap kata asli. Untuk mengubah teksnya sungguhan, pakai `public/wowo.js`:
+The font only changes how text looks, so copying gives you the original words. To change the actual text, use `public/wowo.js`, which follows the same rules:
 
 ```js
-WowoSans.convert("jujur aja gue capek");                 // semua tema
-WowoSans.convert("halo guys", { themes: ["sapaan"] });   // tema tertentu
-WowoSans.convert("makasih", { label: true });            // tambah label parodi
+WowoSans.convert("jujur aja gue capek");                          // base themes
+WowoSans.convert("rapat besok", { themes: ["kabinet"] });          // chosen themes only
+WowoSans.convert("ayo!", { panggung: true, label: true });         // Naik Panggung, plus a parody label
+WowoSans.segments("itu bohong");                                   // [{ t: "itu ", c: false }, { t: "omon-omon", c: "kata", dari: "bohong" }]
 ```
 
-## Halaman demo
+## The demo page
 
-Situsnya statis, semua ada di `public/`: `index.html`, `wowo.js`, dan `fonts/`. Untuk Vercel, impor repo ini dan biarkan pengaturan default: `vercel.json` sudah mengarahkan output ke `public`, tanpa build. Bisa juga dicoba lokal:
+Everything lives in `public/` as a static site with five pages:
+
+- `index.html`: the podium. Type, pick an occasion, switch on Naik Panggung, ask the crowd "Betul? Betul!", watch the omon-omon meter, copy the text or make a 1080×1350 share card with the parody label printed on it.
+- `tema.html`: switch themes on and off and choose the occasion. Choices are saved in the browser and used on the podium.
+- `kamus.html`: every trigger word, searchable.
+- `cara-kerja.html`: how it works, before-and-after examples, and the research.
+- `pasang.html`: install on a computer or a website.
+
+Run it locally:
 
 ```sh
 python3 -m http.server -d public 8000
 ```
 
-## Ubah kamusnya
+**Deploy on Vercel:** import this repository and keep the defaults. `vercel.json` serves `public/` with no build step.
 
-Edit `lexicon.json`, lalu:
+## Known limits
+
+- Browsers break lines on the text you typed, not on what the font draws. A long replacement in a narrow column (for example "makasih" becoming a whole closing sentence on a phone) can be split in the middle of a word. The demo page therefore draws its big previews with `wowo.js`, which follows the same rules as the font, and uses the font itself where lines don't wrap.
+- Each line is shaped on its own, and copying gives the original words. Use `wowo.js` or the Copy button for the converted text.
+
+## Edit the lexicon
+
+Edit `lexicon.json`, then rebuild and test:
 
 ```sh
 pip install fonttools brotli uharfbuzz
-python3 src/build.py      # lexicon.json -> public/fonts/WowoSans.ttf, .woff2, public/wowo.js
-python3 test/test.py      # font dan wowo.js harus memberi hasil yang sama (butuh node)
+python3 src/build.py     # lexicon.json -> public/fonts/WowoSans.ttf, .woff2 and public/wowo.js
+python3 test/test.py     # the font and wowo.js must agree on every sample (needs node)
 ```
 
-Aturan menulis kamus:
+Rules for the lexicon:
 
-- Output huruf kecil, kecuali nama diri. Kalau pemicunya diketik Kapital atau HURUF BESAR, output ikut.
-- Pemicu tidak boleh dobel antar tema.
-- Bercanda soal gaya, bukan menyerang orangnya: tanpa hinaan, julukan, fitnah, atau angka dan kebijakan karangan.
+- Write outputs in lowercase except proper nouns. If a trigger is typed Capitalised or in CAPS, the output follows.
+- A trigger may appear in only one theme.
+- Joke about the speaking style, not the person: no insults, nicknames, defamation, or made-up numbers and policies.
 
-## Kredit dan lisensi
+## Inspired by
 
-- Huruf dari [Inter](https://github.com/rsms/inter) oleh The Inter Project Authors, SIL Open Font License 1.1. Wowo Sans adalah turunan Inter dan juga berlisensi [OFL 1.1](public/fonts/OFL.txt).
-- Ide font pengganti kata terinspirasi dari [Sopan Sans](https://github.com/clarsbyte/sopan-sans). Kode di repo ini ditulis sendiri dan jauh lebih sederhana: aturan kata biasa, tanpa model.
-- Tidak memakai foto, lambang negara, atau logo partai.
+- [Slop Sans](https://github.com/context-dot-dev/slopsans), an OpenType font that underlines AI clichés as you type. The squiggle idea comes from here.
+- [Sopan Sans](https://sopansans.clarissabuilds.com) ([source](https://github.com/clarsbyte/sopan-sans)), a font that swaps swear words for polite ones. Wowo Sans borrows the idea of replacing words inside a font. The code here is written from scratch and much simpler: plain word rules, no model.
+
+## Credits and licence
+
+- Letters from [Inter](https://github.com/rsms/inter) by The Inter Project Authors, SIL Open Font License 1.1. Wowo Sans is a derivative of Inter and is also licensed under the [OFL 1.1](LICENSE-OFL.txt).
+- No photos, state emblems, party logos or likenesses are used.
+
+---
+
+## Bahasa Indonesia
+
+Wowo Sans adalah font parodi yang mengubah tampilan ketikanmu jadi gaya pidato berapi-api. Yang ditiru hanya cara bicaranya: sapaan "Saudara-saudara sekalian", tanya-jawab "Betul enggak? Betul!", pengulangan, "omon-omon", dan penutup "saya kira itu dari saya". **Teks yang dihasilkan adalah parodi gaya bicara, bukan ucapan asli siapa pun.**
+
+- **Pasang di komputer:** unduh `public/fonts/WowoSans.ttf`, klik dua kali, lalu Install.
+- **Coba di browser:** buka halaman demonya, ketik apa saja di podium, pilih acara (Kampanye, Rapat Kabinet, Pidato Kenegaraan), nyalakan Naik Panggung, lalu salin teksnya atau bikin kartu share.
+- **Tambah kata sendiri:** edit `lexicon.json`, jalankan `python3 src/build.py` dan `python3 test/test.py`.
+- **Aturan main:** bercanda soal gaya, bukan menyerang orangnya. Tanpa hinaan, kata kasar, fitnah, atau angka dan kebijakan karangan.
+
+Riset gaya bicaranya ada di [docs/riset-gaya-pidato.md](docs/riset-gaya-pidato.md).

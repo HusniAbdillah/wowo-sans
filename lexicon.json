@@ -1,5 +1,5 @@
 {
-  "_catatan": "Daftar kata pemicu Wowo Sans. Edit di sini, lalu jalankan `python3 src/build.py`. Setiap tema jadi satu fitur font (ss01-ss08) dan bisa dimatikan sendiri. Output ditulis huruf kecil kecuali nama diri; kalau pemicunya diketik Kapital atau HURUF BESAR, output ikut.",
+  "_catatan": "Daftar kata pemicu Wowo Sans. Edit di sini, lalu jalankan `python3 src/build.py`. Tiap tema jadi satu fitur font (ssXX) dan bisa dimatikan sendiri. Tema dengan \"bawaan\": true nyala otomatis lewat calt; tema acara (\"bawaan\": false) hanya nyala kalau fiturnya dipilih. Output ditulis huruf kecil kecuali nama diri; kalau pemicunya diketik Kapital atau HURUF BESAR, output ikut.",
   "themes": [
     {
       "id": "sapaan",
@@ -60,7 +60,8 @@
           ],
           "jadi": "saya"
         }
-      ]
+      ],
+      "bawaan": true
     },
     {
       "id": "penegasan",
@@ -172,7 +173,8 @@
           ],
           "jadi": "saya mengerti, saya mengerti"
         }
-      ]
+      ],
+      "bawaan": true
     },
     {
       "id": "interaksi",
@@ -234,7 +236,8 @@
           "dari": "?",
           "jadi": "? Betul enggak?"
         }
-      ]
+      ],
+      "bawaan": true
     },
     {
       "id": "pujian",
@@ -297,7 +300,8 @@
           ],
           "jadi": "waduh!"
         }
-      ]
+      ],
+      "bawaan": true
     },
     {
       "id": "bangsa",
@@ -372,7 +376,8 @@
           ],
           "jadi": "tantangan"
         }
-      ]
+      ],
+      "bawaan": true
     },
     {
       "id": "omon",
@@ -413,7 +418,8 @@
           ],
           "jadi": "data, bukan omon-omon"
         }
-      ]
+      ],
+      "bawaan": true
     },
     {
       "id": "sorry",
@@ -444,7 +450,8 @@
           ],
           "jadi": "eh, sorry, sorry"
         }
-      ]
+      ],
+      "bawaan": true
     },
     {
       "id": "penutup",
@@ -502,7 +509,228 @@
           ],
           "jadi": "merdeka! merdeka!"
         }
+      ],
+      "bawaan": true
+    },
+    {
+      "id": "kampanye",
+      "tag": "ss10",
+      "nama": "Kampanye",
+      "acara": true,
+      "bawaan": false,
+      "rules": [
+        {
+          "dari": [
+            "menang"
+          ],
+          "jadi": "menang! kita pasti menang!"
+        },
+        {
+          "dari": [
+            "dukung",
+            "dukungan"
+          ],
+          "jadi": "dukung perjuangan ini!"
+        },
+        {
+          "dari": [
+            "teman"
+          ],
+          "jadi": "relawan"
+        },
+        {
+          "dari": [
+            "warga"
+          ],
+          "jadi": "rakyat yang saya cintai"
+        },
+        {
+          "dari": [
+            "pasti"
+          ],
+          "jadi": "pasti! saya jamin!"
+        },
+        {
+          "dari": [
+            "suara"
+          ],
+          "jadi": "suara rakyat"
+        },
+        {
+          "dari": [
+            "joget",
+            "goyang"
+          ],
+          "jadi": "joget dulu, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "lanjut",
+            "jalan"
+          ],
+          "jadi": "jalan terus, pantang mundur!"
+        },
+        {
+          "dari": [
+            "capek deh"
+          ],
+          "jadi": "empat kali kalah, yang kelima kita menang!"
+        }
+      ]
+    },
+    {
+      "id": "kabinet",
+      "tag": "ss11",
+      "nama": "Rapat Kabinet",
+      "acara": true,
+      "bawaan": false,
+      "rules": [
+        {
+          "dari": [
+            "rapat",
+            "meeting"
+          ],
+          "jadi": "sidang kabinet"
+        },
+        {
+          "dari": [
+            "laporan",
+            "report"
+          ],
+          "jadi": "laporan, saya minta laporan!"
+        },
+        {
+          "dari": [
+            "target"
+          ],
+          "jadi": "target, target harus tercapai"
+        },
+        {
+          "dari": [
+            "deadline"
+          ],
+          "jadi": "tenggat waktu. ini perintah!"
+        },
+        {
+          "dari": [
+            "tugas",
+            "kerjaan"
+          ],
+          "jadi": "tugas negara"
+        },
+        {
+          "dari": [
+            "anggaran",
+            "budget"
+          ],
+          "jadi": "anggaran, kita hemat, kita efisien"
+        },
+        {
+          "dari": [
+            "evaluasi",
+            "review"
+          ],
+          "jadi": "evaluasi, kita evaluasi"
+        },
+        {
+          "dari": [
+            "kerjain",
+            "kerjakan",
+            "kerjakan ya"
+          ],
+          "jadi": "laksanakan!"
+        },
+        {
+          "dari": [
+            "minggu depan",
+            "besok"
+          ],
+          "jadi": "secepatnya, secepatnya"
+        }
+      ]
+    },
+    {
+      "id": "kenegaraan",
+      "tag": "ss12",
+      "nama": "Pidato Kenegaraan",
+      "acara": true,
+      "bawaan": false,
+      "rules": [
+        {
+          "dari": [
+            "pagi"
+          ],
+          "jadi": "pagi yang berbahagia ini"
+        },
+        {
+          "dari": [
+            "sejarah"
+          ],
+          "jadi": "sejarah bangsa"
+        },
+        {
+          "dari": [
+            "masa depan"
+          ],
+          "jadi": "masa depan anak cucu kita"
+        },
+        {
+          "dari": [
+            "kerja keras"
+          ],
+          "jadi": "kerja keras, gotong royong"
+        },
+        {
+          "dari": [
+            "bersama",
+            "bareng"
+          ],
+          "jadi": "bersama-sama, bergotong royong"
+        },
+        {
+          "dari": [
+            "mimpi",
+            "cita-cita"
+          ],
+          "jadi": "cita-cita bangsa"
+        },
+        {
+          "dari": [
+            "dunia"
+          ],
+          "jadi": "panggung dunia"
+        },
+        {
+          "dari": [
+            "hari ini"
+          ],
+          "jadi": "hari ini, saudara-saudara, hari ini"
+        },
+        {
+          "dari": [
+            "tahun ini"
+          ],
+          "jadi": "tahun ini, tahun kebangkitan"
+        }
       ]
     }
-  ]
+  ],
+  "panggung": {
+    "tag": "ss09",
+    "nama": "Naik Panggung",
+    "dari_ke": [
+      [
+        ".",
+        "!!"
+      ],
+      [
+        "!",
+        "!!!"
+      ],
+      [
+        "?",
+        "?!"
+      ]
+    ]
+  }
 }

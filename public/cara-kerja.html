@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cara kerja Wowo Sans</title>
+<meta name="claude:search" content="Penjelasan cara kerja Wowo Sans, font parodi yang mengganti kata lewat aturan OpenType di dalam font. Ada animasi kata bohong yang dilebur lalu digambar jadi omon-omon, contoh kalimat sebelum dan sesudah, ciri gaya bicara yang ditiru beserta sumber riset, dan aturan parodinya.">
+<meta name="description" content="Bagaimana sebuah font bisa mengganti kata, contoh, dan riset gaya bicaranya.">
+<meta property="og:title" content="Cara kerja Wowo Sans">
+<meta property="og:description" content="Bagaimana sebuah font bisa mengganti kata, contoh, dan riset gaya bicaranya.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#a3101b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="pagehead">
+  <div class="bunting" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none" id="bunting"></svg></div>
+  <nav class="top" aria-label="Utama" data-page="cara-kerja"></nav>
+  <script src="site.js"></script>
+  <div class="inner">
+    <h1 class="display">Cara kerja</h1>
+    <p class="lead">Teksmu tidak pernah berubah. Yang berubah hanya cara font menggambarnya.</p>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap split">
+    <div><h2 class="display">Kata dilebur, lalu digambar ulang</h2></div>
+    <div class="machine">
+      <p class="lead">Seperti font yang mengubah tanda panah jadi satu simbol, Wowo Sans menyimpan aturan penggantinya di dalam font. Tanpa aplikasi, tanpa server.</p>
+      <div class="slot" role="img" aria-label="Animasi: kata bohong dilebur lalu digambar jadi omon-omon"><span class="p">bohong</span><span class="d"></span><span class="w">bohong</span></div>
+      <ol class="steps">
+        <li><b>Kamu ketik</b>Kata pemicu yang berdiri sendiri, misalnya "bohong".</li>
+        <li><b>Dilebur</b>Hurufnya dilebur jadi satu tanda tak terlihat di dalam font.</li>
+        <li><b>Digambar ulang</b>Tanda itu digambar jadi "omon-omon" dengan garis gelombang merah.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap split">
+    <div><h2 class="display">Sebelum dan sesudah</h2></div>
+    <div>
+      <p class="lead">Kiri yang kamu ketik, kanan yang digambar fontnya dengan tema pilihanmu.</p>
+      <div class="pairs" id="pairs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div><h2 class="display">Dari mana gayanya</h2></div>
+    <div>
+      <p class="lead">Kamusnya disusun dari transkrip pidato dan liputan media tentang gaya bicara Presiden Prabowo. Yang ditiru cuma cara bicaranya. Kalimatnya ditulis ulang, bukan kutipan.</p>
+      <div class="traits" id="traits"></div>
+      <div class="rules">
+        <div><b>Parodi gaya, bukan orangnya</b>Tidak ada hinaan, julukan untuk lawan, atau kata kasar. Kata kasar yang kamu ketik malah diganti "eh, sorry, sorry".</div>
+        <div><b>Tidak mengarang kebijakan</b>Font ini tidak menambahkan angka, program, atau janji kebijakan ke kalimatmu.</div>
+        <div><b>Tanpa foto dan lambang resmi</b>Podium dan mikrofonnya gambar biasa, tanpa lambang negara atau logo partai.</div>
+      </div>
+      <p class="src">Sumber: <a href="https://setkab.go.id/h98z">transkrip Setkab</a>, <a href="https://www.idntimes.com/news/indonesia/pidato-lengkap-prabowo-di-acara-satgas-pkh-00-rgfwk-pw938r">IDN Times</a>, <a href="https://www.jawapos.com/halte/015240336/gaya-verbal-sang-presiden">Jawa Pos</a>, <a href="https://kabar24.bisnis.com/read/20241020/15/1809114/makna-pidato-prabowo-yang-didominasi-kata-kita-hingga-rakyat">Bisnis.com</a>, <a href="https://www.cnnindonesia.com/nasional/20240108093659-617-1046597/sindiran-prabowo-ke-anies-viral-tidak-bisa-hanya-omon-omon-omon">CNN Indonesia</a>, <a href="https://jurnal.amikom.ac.id/index.php/pikma/article/download/2333/890/13533">Jurnal PIKMA</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" data-big="saya kira itu dari saya"></footer>
+
+<script src="wowo.js"></script>
+<script>
+{
+  const W = window.WowoSans, S = window.WowoSite, $ = id => document.getElementById(id);
+  const st = S.state();
+  const PAIRS = ["halo guys", "jujur aja gue capek", "pokoknya ini penting!", "itu bohong", "keren banget", "maaf telat", "lu mau makan apa?", "kayaknya kita harus hemat", "makasih ya, dah"];
+  const active = st.on.concat(st.acara === "umum" ? [] : [st.acara]);
+  $("pairs").innerHTML = PAIRS.map(p => `<div class="pair"><span class="a">${S.esc(p)}</span><span class="b wowo">${W.segments(p, { themes: active }).map(s => s.c ? `<span class="w">${S.esc(s.t)}</span>` : S.esc(s.t)).join("")}</span></div>`).join("");
+  const TRAITS = [
+    ["Sapaan ke hadirin", "\"Saudara-saudara sekalian\" di pembuka dan di tengah pidato."],
+    ["Tanya-jawab sendiri", "\"Betul enggak?\", \"iya kan?\", lalu dijawab sendiri."],
+    ["Pengulangan", "\"Saya mengerti, saya mengerti\", \"hitung, hitung, hitung\"."],
+    ["Terus terang", "\"Saya terus terang saja\", \"percaya sama saya\"."],
+    ["Penguat", "\"Luar biasa\" dan \"sangat-sangat berhasil\"."],
+    ["Omon-omon", "Istilah viral dari debat capres Januari 2024."],
+    ["Spontan", "Seruan \"waduh!\" dan minta maaf cepat, \"eh, sorry, sorry\"."],
+    ["Campur Inggris", "\"Groundbreaking\", \"first world\"."],
+    ["Penutup", "\"Saya kira itu dari saya\", \"sekali lagi, terima kasih\"."]
+  ];
+  $("traits").innerHTML = TRAITS.map(([b, s]) => `<div class="trait"><b>${b}</b><span>${s}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
