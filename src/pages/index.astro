@@ -94,7 +94,7 @@ import Nav from "../components/Nav.astro";
         <button type="button" class="primary" id="simpanKartu">Simpan gambar</button>
         <button type="button" id="bagikan" hidden>Bagikan</button>
       </div>
-      <small>Ukuran 1080 × 1350, pas untuk Instagram dan status. Label parodi sudah tercetak di kartunya.</small>
+      <small>Ukuran 1080 × 1350, pas untuk Instagram dan status.</small>
       <p class="status" id="dlgStatus" role="status" style="color:var(--soft)"></p>
     </div>
   </dialog>
@@ -426,10 +426,10 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
     g.fillStyle = wood; g.beginPath(); g.moveTo(cx - 306, py + 100); g.lineTo(cx + 306, py + 100); g.lineTo(cx + 286, H2); g.lineTo(cx - 286, H2); g.closePath(); g.fill();
     g.fillStyle = "#fff"; g.fillRect(cx - 150, py + 128, 300, 34); g.fillStyle = "#d61f2c"; g.fillRect(cx - 150, py + 162, 300, 34);
 
-    g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(0, H2 - 92, W2, 92);
-    g.fillStyle = "#fff"; g.font = "600 27px Archivo";
-    g.fillText("Teks parodi gaya pidato, bukan ucapan asli.", 72, H2 - 52);
-    g.fillStyle = "#f3c244"; g.font = "600 22px Archivo"; g.fillText("Dibuat dengan Wowo Sans", 72, H2 - 20);
+    // label kecil di pojok, menyatu dengan desain
+    g.fillStyle = "rgba(255,255,255,.72)"; g.font = "600 24px Archivo";
+    const tag = "parodi · wowo-sans.vercel.app";
+    g.fillText(tag, W2 - 72 - g.measureText(tag).width, H2 - 40);
     return new Promise(r => c.toBlob(b => r({ blob: b, url: c.toDataURL("image/png") }), "image/png"));
   }
   $("kartu").addEventListener("click", async () => {
