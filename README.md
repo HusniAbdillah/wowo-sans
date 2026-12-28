@@ -4,7 +4,7 @@
 
 A parody font that turns what you type into a fiery Indonesian podium speech. Type "halo guys, jujur aja gue capek banget" and the font draws "Saudara-saudara sekalian saudara-saudara sekalian, saya terus terang saja saya lelah, tapi pantang menyerah sekali, sekali", with a red squiggle under every word it swapped.
 
-> **Parody of a speaking style, not real quotes.** Wowo Sans imitates a signature Indonesian podium speech style, the fiery kind you hear at rallies and state events (greetings to the crowd, call-and-response, repetition, exclamations). It contains no insults, no profanity, and no invented policy statements or numbers.
+> **Parody of a speaking style.** Wowo Sans imitates a signature Indonesian podium speech style, the fiery kind you hear at rallies and state events (greetings to the crowd, call-and-response, repetition, exclamations). It contains no insults, no profanity, and no invented policy statements or numbers.
 
 | You type | The font shows |
 |---|---|
@@ -70,7 +70,7 @@ WowoSans.segments("itu bohong");                                   // [{ t: "itu
 
 The site is built with [Astro](https://astro.build) as a static site with clean URLs:
 
-- `/`: the podium. Type, pick an occasion, switch on Naik Panggung, ask the crowd "Betul? Betul!", watch the omon-omon meter, copy the text or make a 1080×1350 share card with the parody label printed on it.
+- `/`: the podium. Type, pick an occasion, switch on Naik Panggung, ask the crowd "Betul? Betul!", watch the omon-omon meter, copy the text or make a 1080×1350 share card.
 - `/tema`: switch themes on and off and choose the occasion. Choices are saved in the browser and used on the podium.
 - `/kamus`: every trigger word, searchable.
 - `/cara-kerja`: how it works, before-and-after examples, and the research.
@@ -135,7 +135,7 @@ Rules for the lexicon:
 
 ## Bahasa Indonesia
 
-Wowo Sans adalah font parodi yang mengubah tampilan ketikanmu jadi gaya pidato berapi-api. Yang ditiru hanya cara bicaranya: sapaan "Saudara-saudara sekalian", tanya-jawab "Betul enggak? Betul!", pengulangan, "omon-omon", dan penutup "saya kira itu dari saya". **Teks yang dihasilkan adalah parodi gaya bicara, bukan ucapan asli siapa pun.**
+Wowo Sans adalah font parodi yang mengubah tampilan ketikanmu jadi gaya pidato berapi-api. Yang ditiru hanya cara bicaranya: sapaan "Saudara-saudara sekalian", tanya-jawab "Betul enggak? Betul!", pengulangan, "omon-omon", dan penutup "saya kira itu dari saya".
 
 - **Pasang di komputer:** unduh `public/fonts/WowoSans.ttf`, klik dua kali, lalu Install.
 - **Coba di browser:** buka https://wowo-sans.vercel.app, ketik apa saja di podium, pilih acara (Kampanye, Rapat Kabinet, Pidato Kenegaraan), nyalakan Naik Panggung, lalu salin teksnya atau bikin kartu share.
