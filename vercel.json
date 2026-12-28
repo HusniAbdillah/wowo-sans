@@ -36,7 +36,7 @@
       ]
     },
     {
-      "source": "/(favicon.ico|site.webmanifest|og.png|wowo.js)",
+      "source": "/(favicon.ico|site.webmanifest|og.jpg|robots.txt|sitemap.xml|wowo.js)",
       "headers": [
         {
           "key": "Cache-Control",
