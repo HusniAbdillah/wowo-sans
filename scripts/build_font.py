@@ -22,6 +22,7 @@ Butuh: pip install fonttools brotli
 """
 import json
 import math
+import re
 import unicodedata
 from pathlib import Path
 
@@ -61,6 +62,7 @@ def styled(out, case):
 
 
 VOWELS = "aeiou"
+MERGE_CASES = [("lc", "lc"), ("tc", "lc"), ("tc", "tc"), ("uc", "uc")]
 
 
 def stretched(t):
@@ -79,6 +81,34 @@ def stretched(t):
         if i >= len(t) - len(word):
             out += [t[:i + 1] + t[i] * k + t[i + 1:] for k in (1, 2)]
     return out
+
+
+def out_words(text):
+    return re.findall(r"[a-z]+(?:-[a-z]+)*", text.lower())
+
+
+def merges(outs, themes):
+    """Pasangan hasil yang digabung kalau berdampingan: dari tema yang sama, dan sama atau
+    yang satu memuat yang lain kata demi kata (atau, lintas tema, hasil kedua diawali hasil
+    pertama) ("omon-omon" dan "omon-omon, omon-omon,
+    omon-omon"). Hasilnya yang lebih panjang, supaya pengulangan tidak menumpuk."""
+    words = [out_words(o) for o in outs]
+
+    def inside(big, small):
+        n = len(small)
+        return n > 0 and any(big[i:i + n] == small for i in range(len(big) - n + 1))
+
+    pairs = []
+    for a, wa in enumerate(words):
+        for b, wb in enumerate(words):
+            # beda tema: hanya kalau hasil kedua diawali hasil pertama ("saya" lalu
+            # "saya dulu tentara, ...", jadi tidak "saya saya")
+            prefix = len(wa) <= len(wb) and wb[:len(wa)] == wa
+            if not (themes[a] & themes[b]) and not prefix:
+                continue
+            if a == b or prefix or inside(wb, wa) or inside(wa, wb):
+                pairs.append((a, b, a if len(outs[a]) >= len(outs[b]) else b))
+    return pairs
 
 
 def load_rules():
@@ -206,10 +236,10 @@ def build():
                 empty(f"wd{outputs[r['jadi']]}.{case}")
         r["id"] = outputs[r["jadi"]]
         r["forms"] = surfaces(r["dari"])
-        # huruf dipanjangkan hampir selalu diketik kecil atau BESAR semua; Kapital tidak
-        # dibuat untuk variasi supaya font tetap ringan
+        # huruf dipanjangkan: kecil, Kapital di depan, atau BESAR semua (tanpa Kapital
+        # Tiap Kata, supaya font tetap ringan)
         for v in r["variasi"]:
-            r["forms"].update({v: "lc", v.upper(): "uc"})
+            r["forms"].update({v: "lc", v[:1].upper() + v[1:]: "tc", v.upper(): "uc"})
 
     font.setGlyphOrder(font.getGlyphOrder() + new)
     glyf.glyphOrder = font.getGlyphOrder()
@@ -272,6 +302,26 @@ def build():
             ctx_lookups[theme["tag"]].append(name)
     fea.append("lookup WB_UNDO {\n  sub @T_INI by @T;\n  sub @T_FIN by @T;\n  sub @T_ISO by @T;\n} WB_UNDO;")
 
+    # Hasil yang berdampingan (dipisah spasi atau koma-spasi) dan saling memuat digabung
+    # jadi satu, dua kali supaya deretan tiga ikut rapi. Lalu tanda baca yang diketik
+    # tepat setelah hasil yang sudah berakhir ! ? atau . ditelan, supaya tidak "?," atau "??".
+    out_list = list(outputs)
+    sp, cm = gname[" "], gname[","]
+    lines = []
+    out_themes = [{r["theme"] for r in rules if r["jadi"] == o} for o in out_list]
+    for a, b, w in merges(out_list, out_themes):
+        # bentuk huruf yang wajar berdampingan: kecil-kecil, Kapital di awal kalimat lalu
+        # kecil, Kapital-Kapital, BESAR-BESAR; hasilnya ikut bentuk yang pertama
+        for case, case_b in MERGE_CASES:
+            for sep in (f"{cm} {sp}", sp):
+                lines.append(f"  sub wd{a}.{case} {sep} wd{b}.{case_b} by wd{w}.{case};")
+    for n in ("MERGE1", "MERGE2"):
+        fea.append(f"lookup {n} {{\n" + "\n".join(lines) + f"\n}} {n};")
+    ends = [k for o, k in outputs.items() if o[-1] in "!?."]
+    lines = [f"  sub wd{k}.{case} {gname[p_]} by wd{k}.{case};" for k in ends for case in ("lc", "tc", "uc") for p_ in ",.!?"]
+    fea.append("lookup ABSORB {\n" + "\n".join(lines) + "\n} ABSORB;")
+    TIDY = ["WB_UNDO", "MERGE1", "MERGE2", "ABSORB"]
+
     # Naik Panggung (ss09, tidak masuk calt): titik jadi "!!", "!" jadi "!!!", "?" jadi "?!".
     # Dipasang sebelum aturan tanda baca, supaya "!" terakhir tetap dapat "Setuju? Setuju!".
     pg = lex.get("panggung")
@@ -307,11 +357,11 @@ def build():
     multi_first = [n for t in default for n in ctx_lookups[t["tag"]] if n.endswith("_multi")]
     WB = ["WB_START", "WB_END"]
     for theme in lex["themes"]:
-        refs = "\n".join(f"  lookup {n};" for n in WB + ctx_lookups[theme["tag"]] + ["WB_UNDO"])
+        refs = "\n".join(f"  lookup {n};" for n in WB + ctx_lookups[theme["tag"]] + TIDY)
         fea.append(f"feature {theme['tag']} {{\n  featureNames {{ name \"Wowo: {theme['nama']}\"; }};\n{refs}\n  lookup OUT;\n}} {theme['tag']};")
     if pg:
         fea.append(f"feature {pg['tag']} {{\n  featureNames {{ name \"Wowo: {pg['nama']}\"; }};\n  lookup PANG;\n}} {pg['tag']};")
-    refs = "\n".join(f"  lookup {n};" for n in WB + multi_first + all_lookups + ["WB_UNDO"])
+    refs = "\n".join(f"  lookup {n};" for n in WB + multi_first + all_lookups + TIDY)
     fea.append(f"feature calt {{\n{refs}\n  lookup OUT;\n}} calt;")
     fea_text = "\n".join(fea)
     (ROOT / "build").mkdir(exist_ok=True)
@@ -362,10 +412,14 @@ def write_js(lex, rules):
     # Ringkas: hanya isi lexicon. Bentuk huruf dan variasi dibuat ulang di wowo.js
     # dengan aturan yang sama seperti surfaces() dan stretched() di atas.
     ids = [t["id"] for t in lex["themes"]]
+    outs = list(dict.fromkeys(r["jadi"] for r in rules))   # urutan sama dengan glyph wd di font
     data = {
         "themes": [{"id": t["id"], "tag": t["tag"], "nama": t["nama"], "bawaan": t.get("bawaan", True),
                     "acara": t.get("acara", False)} for t in lex["themes"]],
-        "rules": [[ids.index(t["id"]), r["jadi"], [d.lower() for d in r["dari"]]] for t in lex["themes"] for r in t["rules"]],
+        "rules": [[ids.index(t["id"]), outs.index(r["jadi"]), [d.lower() for d in r["dari"]]] for t in lex["themes"] for r in t["rules"]],
+        "outs": outs,
+        "gabung": merges(outs, [{r["theme"] for r in rules if r["jadi"] == o} for o in outs]),
+        "gabung_bentuk": [a + b for a, b in MERGE_CASES],
         "punct": [[p["dari"], p["jadi"], t["id"]] for t in lex["themes"] for p in t.get("tanda_baca", [])],
         "panggung": lex.get("panggung"),
     }
