@@ -3,6 +3,8 @@ import Footer from "../components/Footer.astro";
 import "../styles/site.css";
 
 interface Props {
+  /** Muat font Wowo lebih awal: hanya di halaman yang memakainya di layar pertama. */
+  preloadWowo?: boolean;
   title: string;
   description: string;
   /** Ringkasan untuk pencarian, dua sampai empat kalimat. */
@@ -10,7 +12,7 @@ interface Props {
   /** Kalimat biasa untuk penutup halaman, diubah jadi versi pidato. */
   footer: string;
 }
-const { title, description, search, footer } = Astro.props;
+const { title, description, search, footer, preloadWowo = false } = Astro.props;
 // build.format "file" memberi /tema.html; URL resminya tanpa .html, sama dengan yang disajikan Vercel
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
 const url = new URL(path, Astro.site);
@@ -45,7 +47,7 @@ const image = new URL("/og.jpg", Astro.site);
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#a3101b" />
     <link rel="preload" href="/fonts/archivo/Archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/WowoSans.woff2" as="font" type="font/woff2" crossorigin />
+    {preloadWowo && <link rel="preload" href="/fonts/WowoSans.woff2" as="font" type="font/woff2" crossorigin />}
     <slot name="head" />
   </head>
   <body>
