@@ -8,6 +8,7 @@ import { PAIRS } from "../lib/cara-kerja.js";
 // Pilihan acara dan running text dirender saat build supaya podium tidak bergeser saat dimuat
 const ACARA = [{ id: "umum", nama: "Umum" }].concat(W.themes.filter((t: any) => t.acara));
 const TICK = PAIRS.concat(PAIRS);
+const JUMLAH = W.words.filter((w: any) => !w[4]).length;
 ---
 <Base
   title="Wowo Sans"
@@ -87,7 +88,7 @@ const TICK = PAIRS.concat(PAIRS);
     <h2 class="display" id="jelajah">Masih ada lagi di balik podium</h2>
     <div class="go">
       <a href="/tema"><b>Tema dan acara</b><span>Nyalakan atau matikan delapan gaya pidato, pilih kampanye, rapat kabinet atau pidato kenegaraan.</span></a>
-      <a href="/kamus"><b>Kamus</b><span>Semua 197 kata yang diganti, bisa dicari.</span></a>
+      <a href="/kamus"><b>Kamus</b><span>Semua {JUMLAH} kata yang diganti, bisa dicari.</span></a>
       <a href="/cara-kerja"><b>Cara kerja</b><span>Bagaimana font bisa mengganti kata, contoh, dan riset gaya bicaranya.</span></a>
       <a href="/pasang"><b>Pasang</b><span>Pakai di komputer atau website, dan kode lengkapnya di GitHub.</span></a>
     </div>
