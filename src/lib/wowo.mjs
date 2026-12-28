@@ -16,13 +16,38 @@ const module = { exports: {} };
     if (opts && opts.themes) return opts.themes;
     return DATA.themes.filter(function (t) { return t.bawaan; }).map(function (t) { return t.id; });
   }
+  // Peta kata dan regex untuk satu set tema dibuat sekali lalu disimpan, karena
+  // dipanggil di setiap ketukan tombol dan regex ratusan kata mahal untuk dibuat.
+  var cache = {};
+  function compile(on) {
+    var key = on.slice().sort().join(",");
+    if (cache[key]) return cache[key];
+    var words = DATA.words.filter(function (w) { return on.indexOf(w[2]) >= 0; });
+    function build(list) {
+      if (!list.length) return null;
+      var map = {};
+      list.forEach(function (w) { map[w[0]] = w[1]; });
+      var keys = Object.keys(map).sort(function (a, b) { return b.length - a.length; });
+      return { map: map, re: new RegExp(EDGE_L + "(?:" + keys.map(esc).join("|") + ")" + EDGE_R, "gu") };
+    }
+    var punct = DATA.punct.filter(function (p) { return on.indexOf(p[2]) >= 0; });
+    var pmap = null, pre = null;
+    if (punct.length) {
+      pmap = {};
+      punct.forEach(function (p) { pmap[p[0]] = p[1]; });
+      var cls = "[" + punct.map(function (p) { return esc(p[0]); }).join("") + "]";
+      pre = new RegExp(cls + "(?!" + cls + ")", "g");
+    }
+    return (cache[key] = {
+      multi: build(words.filter(function (w) { return w[3]; })),
+      single: build(words.filter(function (w) { return !w[3]; })),
+      pmap: pmap, pre: pre
+    });
+  }
   // ganti kata di bagian yang belum diganti saja
-  function applyWords(parts, words) {
-    if (!words.length) return parts;
-    var map = {};
-    words.forEach(function (w) { map[w[0]] = w[1]; });
-    var keys = Object.keys(map).sort(function (a, b) { return b.length - a.length; });
-    var re = new RegExp(EDGE_L + "(?:" + keys.map(esc).join("|") + ")" + EDGE_R, "gu");
+  function applyWords(parts, c) {
+    if (!c) return parts;
+    var map = c.map, re = c.re;
     var out = [];
     parts.forEach(function (p) {
       if (p.c) { out.push(p); return; }
@@ -37,32 +62,26 @@ const module = { exports: {} };
     });
     return out;
   }
+  var PANG_RE = new RegExp("\\." + EDGE_R + "|[!?]", "gu"), PANG_MAP = null;
   function segments(text, opts) {
     opts = opts || {};
-    var on = active(opts);
-    var words = DATA.words.filter(function (w) { return on.indexOf(w[2]) >= 0; });
+    var c = compile(active(opts));
     var parts = [{ t: text, c: false }];
     // seperti di font: frasa dua kata dulu, baru kata tunggal
-    parts = applyWords(parts, words.filter(function (w) { return w[3]; }));
-    parts = applyWords(parts, words.filter(function (w) { return !w[3]; }));
+    parts = applyWords(parts, c.multi);
+    parts = applyWords(parts, c.single);
     if (opts.panggung && DATA.panggung) {
-      var pm = {};
-      DATA.panggung.dari_ke.forEach(function (x) { pm[x[0]] = x[1]; });
-      var pre = new RegExp("\\." + EDGE_R + "|[!?]", "gu");
+      if (!PANG_MAP) { PANG_MAP = {}; DATA.panggung.dari_ke.forEach(function (x) { PANG_MAP[x[0]] = x[1]; }); }
       parts = parts.map(function (p) {
-        return p.c ? p : { t: p.t.replace(pre, function (m) { return pm[m]; }), c: false };
+        return p.c ? p : { t: p.t.replace(PANG_RE, function (m) { return PANG_MAP[m]; }), c: false };
       });
     }
-    var punct = DATA.punct.filter(function (p) { return on.indexOf(p[2]) >= 0; });
-    if (punct.length) {
-      var map = {};
-      punct.forEach(function (p) { map[p[0]] = p[1]; });
-      var cls = "[" + punct.map(function (p) { return esc(p[0]); }).join("") + "]";
-      var re = new RegExp(cls + "(?!" + cls + ")", "g");
-      var out = [];
+    if (c.pre) {
+      var re = c.pre, map = c.pmap, out = [];
       parts.forEach(function (p) {
         if (p.c) { out.push(p); return; }
         var last = 0, m;
+        re.lastIndex = 0;
         while ((m = re.exec(p.t))) {
           if (m.index > last) out.push({ t: p.t.slice(last, m.index), c: false });
           out.push({ t: map[m[0]], c: "tanda", dari: m[0] });
