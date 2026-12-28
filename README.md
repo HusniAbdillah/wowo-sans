@@ -124,6 +124,8 @@ Rules for the lexicon:
 - A trigger may appear in only one theme.
 - Joke about the speaking style, not the person: no insults, nicknames, defamation, or made-up numbers and policies.
 
+Want to add phrases or suggest one without code? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Inspired by
 
 - [Slop Sans](https://github.com/context-dot-dev/slopsans), an OpenType font that underlines AI clichés as you type. The squiggle idea comes from here.
@@ -144,7 +146,7 @@ Wowo Sans adalah font parodi yang mengubah tampilan ketikanmu jadi gaya pidato b
 
 - **Pasang di komputer:** unduh `public/fonts/WowoSans.ttf`, klik dua kali, lalu Install.
 - **Coba di browser:** buka https://wowo-sans.vercel.app, ketik apa saja di podium, pilih acara (Kampanye, Rapat Kabinet, Pidato Kenegaraan), nyalakan Naik Panggung, lalu salin teksnya atau bikin kartu share.
-- **Tambah kata sendiri:** edit `lexicon.json`, jalankan `npm run font` dan `npm test`. Untuk situsnya: `npm install` lalu `npm run dev`.
+- **Tambah kata sendiri:** edit `lexicon.json`, jalankan `npm run font` dan `npm test`, lalu kirim PR. Panduan lengkapnya, termasuk cara mengusulkan frasa tanpa ngoding, ada di [CONTRIBUTING.md](CONTRIBUTING.md). Untuk situsnya: `npm install` lalu `npm run dev`.
 - **Aturan main:** bercanda soal gaya, bukan menyerang orangnya. Tanpa hinaan, kata kasar, fitnah, atau angka dan kebijakan karangan.
 
 Riset gaya bicaranya ada di [docs/riset-gaya-pidato.md](docs/riset-gaya-pidato.md).
