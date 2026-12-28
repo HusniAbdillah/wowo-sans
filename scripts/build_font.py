@@ -60,16 +60,45 @@ def styled(out, case):
     return out
 
 
+VOWELS = "aeiou"
+
+
+def stretched(t):
+    """Huruf yang dipanjangkan saat mengetik santai: bangett, bangettt, bangeeet, makasiiih.
+
+    Hanya huruf terakhir (2 sampai 4 kali) dan, kalau kata terakhir berakhir huruf mati,
+    huruf hidup terakhirnya (2 sampai 3 kali)."""
+    out = []
+    last = t[-1]
+    if not last.isalpha():
+        return out
+    out += [t + last * k for k in (1, 2, 3)]
+    word = t.split(" ")[-1]
+    if last not in VOWELS and len(word) >= 3:
+        i = max(t.rfind(v) for v in VOWELS)
+        if i >= len(t) - len(word):
+            out += [t[:i + 1] + t[i] * k + t[i + 1:] for k in (1, 2)]
+    return out
+
+
 def load_rules():
     lex = json.loads((ROOT / "lexicon.json").read_text())
     rules, seen = [], set()
     for theme in lex["themes"]:
         for r in theme["rules"]:
+            assert not set(r["jadi"]) - set(OUTPUT_CHARS), f"huruf di luar daftar: {r['jadi']}"
             for trig in r["dari"]:
                 t = trig.lower()
                 assert t not in seen, f"kata pemicu dobel: {t}"
                 seen.add(t)
                 rules.append({"theme": theme["id"], "tag": theme["tag"], "dari": t, "jadi": r["jadi"]})
+    # variasi otomatis menyusul, dan tidak boleh menimpa pemicu yang ditulis di lexicon
+    for r in rules:
+        r["variasi"] = []
+        for v in stretched(r["dari"]):
+            if v not in seen:
+                seen.add(v)
+                r["variasi"].append(v)
     return lex, rules
 
 
@@ -152,7 +181,9 @@ def build():
     # glyph perantara untuk tiap kata pemicu x bentuk huruf
     for i, r in enumerate(rules):
         r["id"] = i
-        r["forms"] = surfaces(r["dari"])
+        r["forms"] = {}
+        for v in [r["dari"]] + r["variasi"]:
+            r["forms"].update(surfaces(v))
         for case in ("lc", "tc", "uc"):
             empty(f"wd{i}.{case}")
 
@@ -189,16 +220,17 @@ def build():
     ctx_lookups = {t["tag"]: [] for t in lex["themes"]}
     for multi in (True, False):
         for theme in lex["themes"]:
-            group = [r for r in rules if r["theme"] == theme["id"] and ((" " in r["dari"]) == multi)]
+            group = [(v, r) for r in rules if r["theme"] == theme["id"] and ((" " in r["dari"]) == multi)
+                     for v in [r["dari"]] + r["variasi"]]
             if not group:
                 continue
-            group.sort(key=lambda r: -len(r["dari"]))
+            group.sort(key=lambda vr: -len(vr[0]))
             name = f"CTX_{theme['id']}_{'multi' if multi else 'single'}"
             # per kata: dua aturan "jangan" (ada huruf di kiri/kanan), lalu aturan ganti.
             # Kata terpanjang dulu, supaya "cape" tidak menghalangi "capek".
             lines = []
-            for r in group:
-                m = ctx(r["dari"])
+            for v, r in group:
+                m = ctx(v)
                 lines.append(f"  ignore sub @L {' '.join(m)};")
                 lines.append(f"  ignore sub {' '.join(m)} @L;")
                 m[0] = m[0] + f" lookup LIG{r['id']}"
@@ -286,19 +318,19 @@ def build():
     font.save(OUT_DIR / "WowoSans.woff2")
     (OUT_DIR / "OFL.txt").write_text((ROOT / "source" / "OFL.txt").read_text())
     write_js(lex, rules)
-    print(f"{len(rules)} kata pemicu, {len(font.getGlyphOrder())} glyph -> {OUT_DIR}")
+    nv = sum(len(r["variasi"]) for r in rules)
+    print(f"{len(rules)} kata pemicu (+{nv} variasi huruf dipanjangkan), {len(font.getGlyphOrder())} glyph -> {OUT_DIR}")
 
 
 # ------------------------------------------------------------------ wowo.js
 def write_js(lex, rules):
-    table = []
-    for r in rules:
-        for s_, case in r["forms"].items():
-            table.append([s_, styled(r["jadi"], case), r["theme"], " " in r["dari"]])
+    # Ringkas: hanya isi lexicon. Bentuk huruf dan variasi dibuat ulang di wowo.js
+    # dengan aturan yang sama seperti surfaces() dan stretched() di atas.
+    ids = [t["id"] for t in lex["themes"]]
     data = {
         "themes": [{"id": t["id"], "tag": t["tag"], "nama": t["nama"], "bawaan": t.get("bawaan", True),
                     "acara": t.get("acara", False)} for t in lex["themes"]],
-        "words": table,
+        "rules": [[ids.index(t["id"]), r["jadi"], [d.lower() for d in r["dari"]]] for t in lex["themes"] for r in t["rules"]],
         "punct": [[p["dari"], p["jadi"], t["id"]] for t in lex["themes"] for p in t.get("tanda_baca", [])],
         "panggung": lex.get("panggung"),
     }
