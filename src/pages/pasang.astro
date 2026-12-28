@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import GitHubIcon from "../components/GitHubIcon.astro";
+import { REPO } from "../lib/site.js";
+
+const cssBasic = `@font-face {
+  font-family: "Wowo Sans";
+  src: url("WowoSans.woff2") format("woff2");
+}
+.pidato { font-family: "Wowo Sans", sans-serif; }`;
+
+const cssThemes = `/* Sapaan + Omon-omon + Kampanye
+   + Naik Panggung */
+.pidato {
+  font-feature-settings: "calt" 0,
+    "ss01" 1, "ss06" 1, "ss10" 1, "ss09" 1;
+}`;
+---
+<Base
+  title="Pasang Wowo Sans"
+  description="Pakai Wowo Sans di komputer atau website."
+  search="Panduan memasang Wowo Sans, font parodi gaya pidato, di Mac, Windows dan website, lengkap dengan potongan CSS yang bisa disalin untuk memilih tema, acara dan mode Naik Panggung lewat font-feature-settings. Ada tombol unduh font dan link ke kode lengkapnya di GitHub."
+  footer="terima kasih"
+>
+  <PageHead page="pasang" title="Pasang" lead="Fontnya hanya mengubah tampilan. Kalau disalin biasa, yang terbawa tetap kata aslimu. Pakai Salin teks di podium kalau mau versi pidatonya." />
+
+  <main class="band">
+    <div class="wrap">
+      <div class="cols3">
+        <div>
+          <h3>Mac dan Windows</h3>
+          <p>Unduh WowoSans.ttf, klik dua kali, lalu Install. Pilih "Wowo Sans" di Pages, Keynote, Word, Figma atau aplikasi lain.</p>
+          <p>Garis gelombang merah butuh aplikasi yang mendukung font berwarna. Kalau tidak, katanya tetap berganti tanpa garis.</p>
+          <a class="btn red" href="/fonts/WowoSans.ttf" download>Unduh font</a>
+        </div>
+        <div>
+          <h3>Di website</h3>
+          <pre id="css" set:text={cssBasic} />
+          <button type="button" data-copy="css">Salin CSS</button><span class="copied" role="status"></span>
+        </div>
+        <div>
+          <h3>Pilih tema dan acara</h3>
+          <pre id="css2" set:text={cssThemes} />
+          <button type="button" data-copy="css2">Salin CSS</button><span class="copied" role="status"></span>
+          <p style="margin-top:14px">ss01 sampai ss08 adalah tema bawaan, ss09 Naik Panggung, ss10 Kampanye, ss11 Rapat Kabinet, ss12 Pidato Kenegaraan.</p>
+        </div>
+      </div>
+      <div class="repo">
+        <div>
+          <h3>Kode lengkapnya di GitHub</h3>
+          <p>Font, kamus kata, skrip pembuat font dan tesnya. Tambah kata sendiri di lexicon.json lalu bangun ulang.</p>
+        </div>
+        <a class="btn gh" href={REPO}><GitHubIcon />Buka di GitHub</a>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const out = b.nextElementSibling as HTMLElement;
+      const text = document.getElementById(b.dataset.copy!)!.textContent ?? "";
+      try { await navigator.clipboard.writeText(text); out.textContent = "Tersalin."; }
+      catch (e) { out.textContent = "Salin manual dari kotak di atas."; }
+    }),
+  );
+</script>
