@@ -178,14 +178,38 @@ def build():
         layers[name] = [(wave(adv), 0), (base, 0xFFFF)]
         wowo[ch] = name
 
-    # glyph perantara untuk tiap kata pemicu x bentuk huruf
-    for i, r in enumerate(rules):
-        r["id"] = i
-        r["forms"] = {}
-        for v in [r["dari"]] + r["variasi"]:
-            r["forms"].update(surfaces(v))
-        for case in ("lc", "tc", "uc"):
-            empty(f"wd{i}.{case}")
+    # Penanda batas kata: salinan huruf (komponen, bentuk dan lebar sama) untuk huruf
+    # pertama (.ini), terakhir (.fin) dan huruf tunggal (.iso) sebuah kata. Dengan ini
+    # pemicu cukup jadi ligature biasa, tanpa aturan konteks per kata, jadi fontnya
+    # jauh lebih kecil. Penanda dikembalikan ke huruf biasa sebelum GPOS (kerning).
+    MARK_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    marks = {}
+    for ch in MARK_CHARS:
+        base = gname[ch]
+        for suf in ("ini", "fin", "iso"):
+            name = f"{base}.{suf}"
+            pen = TTGlyphPen(glyf)
+            pen.addComponent(base, (1, 0, 0, 1, 0, 0))
+            glyf.glyphs[name] = pen.glyph()
+            glyf.glyphs[name].recalcBounds(glyf)
+            hmtx[name] = hmtx[base]
+            new.append(name)
+            marks[(ch, suf)] = name
+
+    # glyph perantara: satu per hasil (bukan per pemicu) x bentuk huruf, karena banyak
+    # pemicu berbagi hasil yang sama ("bgt" dan "banget" sama-sama jadi "sekali, sekali")
+    outputs = {}
+    for r in rules:
+        if r["jadi"] not in outputs:
+            outputs[r["jadi"]] = len(outputs)
+            for case in ("lc", "tc", "uc"):
+                empty(f"wd{outputs[r['jadi']]}.{case}")
+        r["id"] = outputs[r["jadi"]]
+        r["forms"] = surfaces(r["dari"])
+        # huruf dipanjangkan hampir selalu diketik kecil atau BESAR semua; Kapital tidak
+        # dibuat untuk variasi supaya font tetap ringan
+        for v in r["variasi"]:
+            r["forms"].update({v: "lc", v.upper(): "uc"})
 
     font.setGlyphOrder(font.getGlyphOrder() + new)
     glyf.glyphOrder = font.getGlyphOrder()
@@ -195,48 +219,58 @@ def build():
         gdef.GlyphClassDef.classDefs[g] = 1
 
     # ------------------------------------------------------------ fitur (fea)
-    def seq(text):
-        return " ".join(gname[c] for c in text)
-
-    def ctx(text):
-        out = []
-        for c in text:
-            low, up = c.lower(), c.upper()
-            if low != up and low in gname and up in gname:
-                out.append(f"[{gname[low]} {gname[up]}]'")
-            else:
-                out.append(f"{gname[c]}'")
-        return out
+    def marked(text):
+        """Urutan glyph sebuah bentuk ketikan, dengan penanda di awal dan akhir tiap kata."""
+        out, i = [], 0
+        word = set(MARK_CHARS) | {"-"}
+        while i < len(text):
+            if text[i] not in word:
+                out.append(gname[text[i]]); i += 1; continue
+            j = i
+            while j < len(text) and text[j] in word:
+                j += 1
+            run = text[i:j]
+            for k, c in enumerate(run):
+                if len(run) == 1:
+                    out.append(marks[(c, "iso")])
+                elif k == 0:
+                    out.append(marks[(c, "ini")])
+                elif k == len(run) - 1:
+                    out.append(marks[(c, "fin")])
+                else:
+                    out.append(gname[c])
+            i = j
+        return " ".join(out)
 
     # huruf, angka dan tanda hubung dianggap bagian dari kata ("bener-bener" tidak diganti)
     letters = sorted({g for u, g in cmap.items() if unicodedata.category(chr(u))[0] in "LN" or chr(u) == "-"})
+    letters += sorted(marks.values())
+    T = [gname[c] for c in MARK_CHARS]
     fea = ["languagesystem DFLT dflt;", "languagesystem latn dflt;",
-           f"@L = [{' '.join(letters)}];"]
-
-    for r in rules:
-        body = [f"  sub {seq(s)} by wd{r['id']}.{case};" for s, case in r["forms"].items()]
-        fea.append(f"lookup LIG{r['id']} {{\n" + "\n".join(body) + f"\n}} LIG{r['id']};")
+           f"@L = [{' '.join(letters)}];",
+           f"@T = [{' '.join(T)}];",
+           f"@T_INI = [{' '.join(marks[(c, 'ini')] for c in MARK_CHARS)}];",
+           f"@T_FIN = [{' '.join(marks[(c, 'fin')] for c in MARK_CHARS)}];",
+           f"@T_ISO = [{' '.join(marks[(c, 'iso')] for c in MARK_CHARS)}];",
+           "lookup TO_INI { sub @T by @T_INI; } TO_INI;",
+           "lookup TO_FIN { sub @T by @T_FIN; sub @T_INI by @T_ISO; } TO_FIN;",
+           # awal kata: huruf yang tidak didahului huruf; akhir kata: tidak diikuti huruf
+           "lookup WB_START { ignore sub @L @T'; sub @T' lookup TO_INI; } WB_START;",
+           "lookup WB_END { ignore sub [@T @T_INI]' @L; sub [@T @T_INI]' lookup TO_FIN; } WB_END;"]
 
     ctx_lookups = {t["tag"]: [] for t in lex["themes"]}
     for multi in (True, False):
         for theme in lex["themes"]:
-            group = [(v, r) for r in rules if r["theme"] == theme["id"] and ((" " in r["dari"]) == multi)
-                     for v in [r["dari"]] + r["variasi"]]
+            group = [r for r in rules if r["theme"] == theme["id"] and ((" " in r["dari"]) == multi)]
             if not group:
                 continue
-            group.sort(key=lambda vr: -len(vr[0]))
-            name = f"CTX_{theme['id']}_{'multi' if multi else 'single'}"
-            # per kata: dua aturan "jangan" (ada huruf di kiri/kanan), lalu aturan ganti.
-            # Kata terpanjang dulu, supaya "cape" tidak menghalangi "capek".
-            lines = []
-            for v, r in group:
-                m = ctx(v)
-                lines.append(f"  ignore sub @L {' '.join(m)};")
-                lines.append(f"  ignore sub {' '.join(m)} @L;")
-                m[0] = m[0] + f" lookup LIG{r['id']}"
-                lines.append(f"  sub {' '.join(m)};")
-            fea.append(f"lookup {name} {{\n" + "\n".join(lines) + f"\n}} {name};")
+            # Tiap bentuk ketikan langsung jadi satu ligature. Karena awal dan akhirnya
+            # berpenanda, ligature hanya cocok untuk kata utuh ("kaya", bukan "kayangan").
+            name = f"LIG_{theme['id']}_{'multi' if multi else 'single'}"
+            body = [f"  sub {marked(s_)} by wd{r['id']}.{case};" for r in group for s_, case in r["forms"].items()]
+            fea.append(f"lookup {name} {{\n" + "\n".join(body) + f"\n}} {name};")
             ctx_lookups[theme["tag"]].append(name)
+    fea.append("lookup WB_UNDO {\n  sub @T_INI by @T;\n  sub @T_FIN by @T;\n  sub @T_ISO by @T;\n} WB_UNDO;")
 
     # Naik Panggung (ss09, tidak masuk calt): titik jadi "!!", "!" jadi "!!!", "?" jadi "?!".
     # Dipasang sebelum aturan tanda baca, supaya "!" terakhir tetap dapat "Setuju? Setuju!".
@@ -263,20 +297,21 @@ def build():
             ctx_lookups[theme["tag"]].append("PUNCT")
 
     outs = []
-    for r in rules:
+    for jadi, k in outputs.items():
         for case in ("lc", "tc", "uc"):
-            outs.append(f"  sub wd{r['id']}.{case} by {' '.join(wowo[c] for c in styled(r['jadi'], case))};")
+            outs.append(f"  sub wd{k}.{case} by {' '.join(wowo[c] for c in styled(jadi, case))};")
     fea.append("lookup OUT {\n" + "\n".join(outs) + "\n} OUT;")
 
     default = [t for t in lex["themes"] if t.get("bawaan", True)]
     all_lookups = [n for t in default for n in ctx_lookups[t["tag"]] if not n.endswith("_multi")]
     multi_first = [n for t in default for n in ctx_lookups[t["tag"]] if n.endswith("_multi")]
+    WB = ["WB_START", "WB_END"]
     for theme in lex["themes"]:
-        refs = "\n".join(f"  lookup {n};" for n in ctx_lookups[theme["tag"]])
+        refs = "\n".join(f"  lookup {n};" for n in WB + ctx_lookups[theme["tag"]] + ["WB_UNDO"])
         fea.append(f"feature {theme['tag']} {{\n  featureNames {{ name \"Wowo: {theme['nama']}\"; }};\n{refs}\n  lookup OUT;\n}} {theme['tag']};")
     if pg:
         fea.append(f"feature {pg['tag']} {{\n  featureNames {{ name \"Wowo: {pg['nama']}\"; }};\n  lookup PANG;\n}} {pg['tag']};")
-    refs = "\n".join(f"  lookup {n};" for n in multi_first + all_lookups)
+    refs = "\n".join(f"  lookup {n};" for n in WB + multi_first + all_lookups + ["WB_UNDO"])
     fea.append(f"feature calt {{\n{refs}\n  lookup OUT;\n}} calt;")
     fea_text = "\n".join(fea)
     (ROOT / "build").mkdir(exist_ok=True)
