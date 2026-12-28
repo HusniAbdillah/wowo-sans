@@ -137,7 +137,7 @@ import Nav from "../components/Nav.astro";
 @keyframes thump{40%{transform:scale(1.014)}}
 .ketik{width:min(640px,100%);display:grid;gap:6px;text-align:left}
 .ketik label{font-size:13px;color:#ffd3d3;padding-left:18px}
-#teks{display:block;width:100%;border:1.5px solid #ffffff38;border-radius:22px;background:#2a0306a6;color:#fff;resize:none;overflow:hidden;caret-color:var(--gold);
+#teks{display:block;width:100%;field-sizing:content;border:1.5px solid #ffffff38;border-radius:22px;background:#2a0306a6;color:#fff;resize:none;overflow:hidden;caret-color:var(--gold);
   font:500 17px/1.5 Archivo,sans-serif;padding:13px 18px;min-height:52px;transition:border-color .2s,background .2s}
 #teks:focus{border-color:var(--gold);background:#2a0306d0;outline:0}
 #teks::placeholder{color:#ffffff80}
@@ -238,7 +238,15 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
     if (panggung || extra) tags.push(`"${W.panggung.tag}" 1`);
     return ['"calt" 0'].concat(tags).join(", ");
   }
-  function fit() { teks.style.height = "auto"; teks.style.height = teks.scrollHeight + "px"; }
+  // Browser baru menumbuhkan kotak ketik sendiri lewat CSS field-sizing. Browser lama
+  // diukur ulang, tapi hanya sekali per frame supaya tidak memaksa layout tiap ketukan.
+  const autoSize = CSS.supports?.("field-sizing", "content");
+  let fitQueued = false;
+  function fit() {
+    if (autoSize || fitQueued) return;
+    fitQueued = true;
+    requestAnimationFrame(() => { fitQueued = false; teks.style.height = "auto"; teks.style.height = teks.scrollHeight + "px"; });
+  }
 
   /* ---------- podium ---------- */
   // Nilai terakhir yang ditulis ke DOM, supaya tiap ketukan hanya mengubah yang berubah
@@ -461,7 +469,7 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
   $("ticker").innerHTML = tick + tick;
   function renderTicker() { const f = features(); document.querySelectorAll(".ticker b").forEach(b => b.style.fontFeatureSettings = f); }
 
-  const fitObs = new ResizeObserver(fit); fitObs.observe(teks);
+  if (!autoSize) { const fitObs = new ResizeObserver(fit); fitObs.observe(teks); }
   function start() {
     renderTicker(); render();
     if (teks.value) stopAuto(); else timer = setTimeout(play, still ? 0 : 900);
