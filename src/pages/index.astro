@@ -133,8 +133,6 @@ import Nav from "../components/Nav.astro";
 #pidato.lvl1{--s:1.05;text-shadow:0 0 18px #f3c24455}
 #pidato.lvl2{--s:1.1;text-shadow:0 0 26px #f3c24488}
 #pidato.lvl3{--s:1.16;text-shadow:0 0 34px #f3c244bb,0 0 2px #f3c244}
-#pidato.thump{animation:thump .38s cubic-bezier(.3,1.6,.5,1)}
-@keyframes thump{40%{transform:scale(1.014)}}
 .ketik{width:min(640px,100%);display:grid;gap:6px;text-align:left}
 .ketik label{font-size:13px;color:#ffd3d3;padding-left:18px}
 #teks{display:block;width:100%;field-sizing:content;border:1.5px solid #ffffff38;border-radius:22px;background:#2a0306a6;color:#fff;resize:none;overflow:hidden;caret-color:var(--gold);
@@ -284,15 +282,18 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.2,.4,1)}
     const now = Date.now();
     if (!force && now - lastCheer < 380) return;
     lastCheer = now;
-    if (!still) { pidato.classList.remove("thump"); void pidato.offsetWidth; pidato.classList.add("thump"); }
+    // denyut kecil lewat Web Animations: tanpa paksa layout dan tetap di GPU
+    if (!still) pidato.animate([{ transform: "scale(1)" }, { transform: "scale(1.014)", offset: .4 }, { transform: "scale(1)" }], { duration: 380, easing: "cubic-bezier(.3,1.6,.5,1)" });
+    const box = $("cheers");
     for (let i = 0; i < n; i++) setTimeout(() => {
+      if (box.childElementCount >= 12) box.firstElementChild.remove();
       const b = document.createElement("span");
       b.className = "cheer" + (Math.random() < .3 ? " g" : "");
       b.textContent = CHEERS[Math.floor(Math.random() * CHEERS.length)];
       b.style.left = (6 + Math.random() * 78) + "%";
       b.style.setProperty("--r", (Math.random() * 10 - 5).toFixed(1) + "deg");
       if (still) b.style.animation = "none";
-      $("cheers").appendChild(b);
+      box.appendChild(b);
       setTimeout(() => b.remove(), still ? 1600 : 2400);
     }, i * 110);
   }
