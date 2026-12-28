@@ -129,9 +129,10 @@ def load_rules():
                 seen.add(t)
                 rules.append({"theme": theme["id"], "tag": theme["tag"], "dari": t, "jadi": r["jadi"]})
     # variasi otomatis menyusul, dan tidak boleh menimpa pemicu yang ditulis di lexicon
+    # (hanya untuk pemicu satu kata, supaya font tetap ringan)
     for r in rules:
         r["variasi"] = []
-        for v in stretched(r["dari"]):
+        for v in (stretched(r["dari"]) if " " not in r["dari"] else []):
             if v not in seen:
                 seen.add(v)
                 r["variasi"].append(v)
@@ -314,7 +315,8 @@ def build():
     # Kata penyerta seperti "dong", "sih", "ya" setelah hasil yang berakhiran ! ? . ikut
     # ditelan ("bagaimana? dong?" jadi "bagaimana?"). Dijalankan selagi penanda kata masih
     # ada, jadi hanya kata utuh ("dongeng" tidak kena).
-    ends = [k for o, k in outputs.items() if o[-1] in "!?."]
+    # juga setelah hasil yang sudah berakhir kata penyerta ("gitu loh", bukan "gitu loh sih")
+    ends = [k for o, k in outputs.items() if o[-1] in "!?." or o.split(" ")[-1] in PARTIKEL]
     sp = gname[" "]
     forms = partikel_forms()
     forms = sorted(set(forms + [w[:1].upper() + w[1:] for w in forms] + [w.upper() for w in forms]))
@@ -345,6 +347,7 @@ def build():
                 lines.append(f"  sub wd{a}.{case} {sep} wd{b}.{case_b} by wd{w}.{case};")
     for n in ("MERGE1", "MERGE2"):
         fea.append(f"lookup {n} {{\n  lookupflag IgnoreMarks;\n" + "\n".join(lines) + f"\n}} {n};")
+    ends = [k for o, k in outputs.items() if o[-1] in "!?."]
     lines = [f"  sub wd{k}.{case} {gname[p_]} by wd{k}.{case};" for k in ends for case in ("lc", "tc", "uc") for p_ in ",.!?"]
     fea.append("lookup ABSORB {\n  lookupflag IgnoreMarks;\n" + "\n".join(lines) + "\n} ABSORB;")
     TIDY = ["PARTIKEL", "WB_UNDO", "MERGE1", "MERGE2", "ABSORB"]
