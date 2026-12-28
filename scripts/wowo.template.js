@@ -45,7 +45,8 @@
     r[2].forEach(function (d) { RULES.push({ theme: DATA.themes[r[0]].id, o: r[1], jadi: DATA.outs[r[1]], dari: d, all: [d] }); seen[d] = 1; });
   });
   RULES.forEach(function (r) {
-    stretched(r.dari).forEach(function (v) { if (!seen[v]) { seen[v] = 1; r.all.push(v); } });
+    // huruf dipanjangkan hanya untuk pemicu satu kata, sama seperti di font
+    if (r.dari.indexOf(" ") < 0) stretched(r.dari).forEach(function (v) { if (!seen[v]) { seen[v] = 1; r.all.push(v); } });
     r.all.forEach(function (v, i) { WORDS.push([v, r.jadi, r.theme, r.dari.indexOf(" ") >= 0, i > 0]); });
   });
   // Peta per tema dan per jenis (frasa dua kata atau lebih, lalu kata tunggal), dibuat sekali.
@@ -127,7 +128,7 @@
     return out;
   }
   // Seperti di font: kata penyerta ("dong", "sih", "ya", juga "yaa") tepat setelah hasil
-  // berakhiran ! ? . ditelan, sebelum penggabungan, dalam bentuk kecil, Kapital atau BESAR.
+  // berakhiran ! ? . atau kata penyerta ("gitu loh") ditelan, sebelum penggabungan, dalam bentuk kecil, Kapital atau BESAR.
   var PART = {};
   (function () {
     var forms = [];
@@ -138,7 +139,8 @@
   function particles(parts) {
     return parts.map(function (p, i) {
       var prev = parts[i - 1];
-      if (p.c || !prev || prev.c !== "kata" || !/[!?.]$/.test(prev.t)) return p;
+      if (p.c || !prev || prev.c !== "kata") return p;
+      if (!/[!?.]$/.test(prev.t) && DATA.partikel.indexOf(prev.t.toLowerCase().split(" ").pop()) < 0) return p;
       var m = PART.re.exec(p.t);
       return m ? { t: p.t.slice(m[0].length), c: false } : p;
     }).filter(function (p) { return p.t.length; });
