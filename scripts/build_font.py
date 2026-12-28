@@ -63,6 +63,12 @@ def styled(out, case):
 
 VOWELS = "aeiou"
 MERGE_CASES = [("lc", "lc"), ("tc", "lc"), ("tc", "tc"), ("uc", "uc")]
+PARTIKEL = ["dong", "sih", "deh", "nih", "ya", "yah", "kok", "lho", "loh", "lah", "tuh", "aja"]
+
+
+def partikel_forms():
+    """Kata penyerta beserta bentuk dipanjangkan huruf terakhirnya (yaa, dongg)."""
+    return [w + w[-1] * k for w in PARTIKEL for k in (0, 1, 2)]
 
 
 def stretched(t):
@@ -241,12 +247,16 @@ def build():
         for v in r["variasi"]:
             r["forms"].update({v: "lc", v[:1].upper() + v[1:]: "tc", v.upper(): "uc"})
 
+    # kata penyerta yang ditelan menjadi glyph kosong ini (kelas mark, jadi dilewati
+    # oleh penggabungan dan penelan tanda baca)
+    PZ = empty("wowo.partikel")
+
     font.setGlyphOrder(font.getGlyphOrder() + new)
     glyf.glyphOrder = font.getGlyphOrder()
     font["maxp"].numGlyphs = len(font.getGlyphOrder())
     gdef = font["GDEF"].table
     for g in new:
-        gdef.GlyphClassDef.classDefs[g] = 1
+        gdef.GlyphClassDef.classDefs[g] = 3 if g == PZ else 1
 
     # ------------------------------------------------------------ fitur (fea)
     def marked(text):
@@ -300,6 +310,24 @@ def build():
             body = [f"  sub {marked(s_)} by wd{r['id']}.{case};" for r in group for s_, case in r["forms"].items()]
             fea.append(f"lookup {name} {{\n" + "\n".join(body) + f"\n}} {name};")
             ctx_lookups[theme["tag"]].append(name)
+
+    # Kata penyerta seperti "dong", "sih", "ya" setelah hasil yang berakhiran ! ? . ikut
+    # ditelan ("bagaimana? dong?" jadi "bagaimana?"). Dijalankan selagi penanda kata masih
+    # ada, jadi hanya kata utuh ("dongeng" tidak kena).
+    ends = [k for o, k in outputs.items() if o[-1] in "!?."]
+    sp = gname[" "]
+    forms = partikel_forms()
+    forms = sorted(set(forms + [w[:1].upper() + w[1:] for w in forms] + [w.upper() for w in forms]))
+    lig = [f"  sub {sp} {marked(w)} by {PZ};" for w in forms]
+    fea.append("lookup PART_LIG {\n" + "\n".join(lig) + "\n} PART_LIG;")
+    wd_end = " ".join(f"wd{k}.{case}" for k in ends for case in ("lc", "tc", "uc"))
+    fea.append(f"@WD_END = [{wd_end}];")
+    lines = []
+    for w in forms:
+        seq = marked(w).split(" ")
+        lines.append(f"  sub @WD_END {sp}' lookup PART_LIG " + " ".join(g + "'" for g in seq) + ";")
+    fea.append("lookup PARTIKEL {\n" + "\n".join(lines) + "\n} PARTIKEL;")
+    # lookup dijalankan menurut urutan definisinya, jadi penanda kata dilepas setelah ini
     fea.append("lookup WB_UNDO {\n  sub @T_INI by @T;\n  sub @T_FIN by @T;\n  sub @T_ISO by @T;\n} WB_UNDO;")
 
     # Hasil yang berdampingan (dipisah spasi atau koma-spasi) dan saling memuat digabung
@@ -316,11 +344,10 @@ def build():
             for sep in (f"{cm} {sp}", sp):
                 lines.append(f"  sub wd{a}.{case} {sep} wd{b}.{case_b} by wd{w}.{case};")
     for n in ("MERGE1", "MERGE2"):
-        fea.append(f"lookup {n} {{\n" + "\n".join(lines) + f"\n}} {n};")
-    ends = [k for o, k in outputs.items() if o[-1] in "!?."]
+        fea.append(f"lookup {n} {{\n  lookupflag IgnoreMarks;\n" + "\n".join(lines) + f"\n}} {n};")
     lines = [f"  sub wd{k}.{case} {gname[p_]} by wd{k}.{case};" for k in ends for case in ("lc", "tc", "uc") for p_ in ",.!?"]
-    fea.append("lookup ABSORB {\n" + "\n".join(lines) + "\n} ABSORB;")
-    TIDY = ["WB_UNDO", "MERGE1", "MERGE2", "ABSORB"]
+    fea.append("lookup ABSORB {\n  lookupflag IgnoreMarks;\n" + "\n".join(lines) + "\n} ABSORB;")
+    TIDY = ["PARTIKEL", "WB_UNDO", "MERGE1", "MERGE2", "ABSORB"]
 
     # Naik Panggung (ss09, tidak masuk calt): titik jadi "!!", "!" jadi "!!!", "?" jadi "?!".
     # Dipasang sebelum aturan tanda baca, supaya "!" terakhir tetap dapat "Setuju? Setuju!".
@@ -420,6 +447,7 @@ def write_js(lex, rules):
         "outs": outs,
         "gabung": merges(outs, [{r["theme"] for r in rules if r["jadi"] == o} for o in outs]),
         "gabung_bentuk": [a + b for a, b in MERGE_CASES],
+        "partikel": PARTIKEL,
         "punct": [[p["dari"], p["jadi"], t["id"]] for t in lex["themes"] for p in t.get("tanda_baca", [])],
         "panggung": lex.get("panggung"),
     }
