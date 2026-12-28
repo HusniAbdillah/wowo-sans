@@ -11,7 +11,9 @@ interface Props {
   footer: string;
 }
 const { title, description, search, footer } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site);
+// build.format "file" memberi /tema.html; URL resminya tanpa .html, sama dengan yang disajikan Vercel
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
+const url = new URL(path, Astro.site);
 ---
 <!doctype html>
 <html lang="id">
