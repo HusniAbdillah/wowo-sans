@@ -53,6 +53,7 @@ Yang perlu diingat:
 - **Satu pemicu, satu tempat.** Kata pemicu tidak boleh muncul dua kali, di tema mana pun. Pembangun font akan berhenti dengan pesan `kata pemicu dobel` kalau ada yang dobel.
 - **Kata utuh saja.** Pemicu hanya diganti kalau berdiri sendiri. "kaya" diganti, "kayangan" tidak. Pemicu dua kata seperti "omong kosong" boleh.
 - **Tulis pemicu dengan huruf kecil.** Versi Kapital dan HURUF BESAR ikut dikenali otomatis.
+- **Jangan tulis huruf yang dipanjangkan.** "bangettt" dan "bangeeet" dibuat otomatis dari "banget". Singkatan dan ejaan santai (bgt, mksh, boong) tetap perlu ditulis sendiri.
 - **Tulis hasil dengan huruf kecil,** kecuali nama diri seperti "Indonesia". Kalau pemicunya diketik Kapital atau HURUF BESAR, hasilnya ikut.
 - **Jaga hasil tetap pendek.** Satu sampai dua frasa sudah cukup. Hasil yang panjang mudah terpotong di layar HP.
 - **Tambahkan contoh ke tes.** Masukkan satu kalimat yang memakai kata barumu ke daftar `SAMPLES` di `test/test.py`.
@@ -101,4 +102,4 @@ Wowo Sans is driven by one file, `lexicon.json`. Each rule lists trigger words (
 - **Idea without code:** open a [new issue](https://github.com/HusniAbdillah/wowo-sans/issues/new/choose) and pick "Ide frasa" (phrase idea).
 - **Add it yourself:** add a rule to a theme in `lexicon.json`, add one sample sentence to `SAMPLES` in `test/test.py`, then run `npm run font` and `npm test` (needs `pip install fonttools brotli uharfbuzz` and Node 22+). Commit the lexicon, the rebuilt fonts, `public/wowo.js` and `src/lib/wowo.mjs`.
 
-Rules: a trigger may appear only once across all themes, triggers match whole words only, write triggers and outputs in lowercase (proper nouns excepted), keep outputs short. Joke about the speaking style, not the person: no insults, nicknames, slurs, defamation, real names, or made-up numbers, promises and policies.
+Rules: a trigger may appear only once across all themes, triggers match whole words only, stretched letters (bangettt) are generated for you, write triggers and outputs in lowercase (proper nouns excepted), keep outputs short. Joke about the speaking style, not the person: no insults, nicknames, slurs, defamation, real names, or made-up numbers, promises and policies.
