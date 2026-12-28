@@ -62,7 +62,8 @@ button:active,.btn:active{transform:scale(.97)}
 
 /* ---------- penutup ---------- */
 footer{background:var(--velvet);color:#fff;overflow:hidden}
-footer .big{font:700 clamp(30px,6vw,84px)/1.15 "Wowo Sans",sans-serif;margin:0 0 36px;max-width:none;overflow-wrap:break-word}
+footer .big{font:700 clamp(30px,6vw,84px)/1.15 "Wowo Sans",sans-serif;font-feature-settings:"calt" 0;margin:0 0 36px;max-width:none;overflow-wrap:break-word}
+footer .big .w{text-decoration-color:var(--gold)}
 .fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 48px;font-size:15px;color:#ffdede;border-top:1px solid #ffffff3a;padding-top:24px}
 @media(min-width:800px){.fgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}}
 .fgrid p{margin:0 0 6px}

@@ -52,7 +52,11 @@
   function footer() {
     var f = document.querySelector("footer[data-big]");
     if (!f) return;
-    f.innerHTML = '<div class="wrap"><p class="big">' + esc(f.getAttribute("data-big")) + "</p>" +
+    // Kalimat besar di penutup diubah lewat wowo.js, bukan lewat font: browser memotong baris
+    // berdasarkan teks yang diketik, jadi frasa pengganti yang panjang bisa patah di tengah kata.
+    var big = f.getAttribute("data-big"), W = window.WowoSans;
+    var bigHtml = W ? W.segments(big).map(function (s) { return s.c ? '<span class="w">' + esc(s.t) + "</span>" : esc(s.t); }).join("") : esc(big);
+    f.innerHTML = '<div class="wrap"><p class="big">' + bigHtml + "</p>" +
       '<div class="fgrid"><div><p>Wowo Sans adalah karya parodi. Semua teks yang dihasilkan adalah parodi gaya bicara, bukan ucapan asli siapa pun.</p></div>' +
       '<div><p>Huruf dari <a href="https://github.com/rsms/inter">Inter</a>, lisensi <a href="fonts/OFL.txt">SIL OFL 1.1</a></p>' +
       '<p>Terinspirasi <a href="https://github.com/context-dot-dev/slopsans">Slop Sans</a> dan <a href="https://sopansans.clarissabuilds.com">Sopan Sans</a></p></div>' +
