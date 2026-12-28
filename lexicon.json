@@ -1,5 +1,5 @@
 {
-  "_catatan": "Daftar kata pemicu Wowo Sans. Edit di sini, lalu jalankan `npm run font` dan `npm test`. Tiap tema jadi satu fitur font (ssXX) dan bisa dimatikan sendiri. Tema dengan \"bawaan\": true nyala otomatis lewat calt; tema acara (\"bawaan\": false) hanya nyala kalau fiturnya dipilih. Pemicu ditulis huruf kecil dan hanya diganti kalau berdiri sebagai kata utuh. Huruf yang dipanjangkan (bangettt, bangeeet) dibuat otomatis oleh skrip, jadi tidak perlu ditulis. Output ditulis huruf kecil kecuali nama diri; kalau pemicunya diketik Kapital atau HURUF BESAR, output ikut.",
+  "_catatan": "Daftar kata pemicu Wowo Sans. Edit di sini, lalu jalankan `npm run font` dan `npm test`. Tiap tema jadi satu fitur font (ssXX) dan bisa dimatikan sendiri. Tema dengan \"bawaan\": true nyala otomatis lewat calt; tema acara (\"bawaan\": false) hanya nyala kalau fiturnya dipilih. Pemicu ditulis huruf kecil dan hanya diganti kalau berdiri sebagai kata utuh. Huruf yang dipanjangkan (bangettt, bangeeet) dibuat otomatis oleh skrip untuk pemicu satu kata, jadi tidak perlu ditulis. Output ditulis huruf kecil kecuali nama diri; kalau pemicunya diketik Kapital atau HURUF BESAR, output ikut.",
   "themes": [
     {
       "id": "sapaan",
@@ -192,6 +192,21 @@
             "akuh"
           ],
           "jadi": "saya"
+        },
+        {
+          "dari": [
+            "bang ojol",
+            "abang ojol",
+            "mas ojol",
+            "pak ojol",
+            "driver ojol",
+            "bang gojek",
+            "bang grab",
+            "abang gojek",
+            "mas driver",
+            "pak driver"
+          ],
+          "jadi": "saudara-saudara pengemudi ojol yang saya hormati"
         }
       ],
       "bawaan": true
@@ -869,6 +884,20 @@
             "g bisa"
           ],
           "jadi": "tidak bisa? harus bisa!"
+        },
+        {
+          "dari": [
+            "nyasar",
+            "nyasar lagi",
+            "salah jalan"
+          ],
+          "jadi": "nyasar? di mana?! di mana?"
+        },
+        {
+          "dari": [
+            "kesasar"
+          ],
+          "jadi": "kesasar? di mana?! di mana?"
         }
       ],
       "tanda_baca": [
@@ -1127,6 +1156,37 @@
             "lmao"
           ],
           "jadi": "ha ha ha!"
+        },
+        {
+          "dari": [
+            "traktir",
+            "ditraktir",
+            "traktiran"
+          ],
+          "jadi": "traktir? luar biasa, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "love you",
+            "i love you",
+            "love you so much",
+            "luv u",
+            "love u",
+            "sayang kamu",
+            "sayang kalian",
+            "love you all"
+          ],
+          "jadi": "saya cinta saudara-saudara sekalian!"
+        },
+        {
+          "dari": [
+            "cie",
+            "cie cie",
+            "ciee",
+            "ciee cie",
+            "cieee"
+          ],
+          "jadi": "waduh! luar biasa!"
         }
       ],
       "bawaan": true
@@ -1209,7 +1269,13 @@
             "bokek",
             "tanggal tua",
             "lagi bokek",
-            "boke"
+            "boke",
+            "dompet tipis",
+            "dompet kering",
+            "kantong kering",
+            "dompet menipis",
+            "boros",
+            "boros banget"
           ],
           "jadi": "hemat, kita hemat"
         },
@@ -1681,6 +1747,229 @@
             "kalah lagi"
           ],
           "jadi": "kalah? kita bangkit lagi!"
+        },
+        {
+          "dari": [
+            "sakit",
+            "lagi sakit",
+            "sakit nih"
+          ],
+          "jadi": "sakit? cepat sembuh, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "pusing",
+            "pusing banget",
+            "pening",
+            "puyeng"
+          ],
+          "jadi": "pusing? tenang, tenang, cepat sembuh!"
+        },
+        {
+          "dari": [
+            "semoga cepet sembuh",
+            "semoga cepat sembuh",
+            "cepet sembuh",
+            "cepat sembuh",
+            "get well soon",
+            "gws",
+            "lekas sembuh",
+            "semoga lekas sembuh"
+          ],
+          "jadi": "semoga cepat sembuh! sehat, sehat, sehat!"
+        },
+        {
+          "dari": [
+            "ga jadi",
+            "gak jadi",
+            "nggak jadi",
+            "ngga jadi",
+            "gajadi",
+            "gk jadi",
+            "g jadi",
+            "batal",
+            "cancel",
+            "dibatalin",
+            "dibatalkan",
+            "batalin",
+            "cancel aja",
+            "ga jadi deh",
+            "gak jadi deh",
+            "batal aja"
+          ],
+          "jadi": "batal? tidak ada kata batal, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "diundur",
+            "diundur aja"
+          ],
+          "jadi": "diundur? sabar, sabar, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "ditunda",
+            "reschedule",
+            "resched"
+          ],
+          "jadi": "ditunda? sabar, sabar, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "ujian",
+            "ulangan",
+            "uts",
+            "uas",
+            "kuis",
+            "quiz",
+            "ujian besok",
+            "besok ujian"
+          ],
+          "jadi": "ujian? kita hadapi dengan berani!"
+        },
+        {
+          "dari": [
+            "belum belajar",
+            "blm belajar",
+            "gak belajar",
+            "ga belajar",
+            "nggak belajar"
+          ],
+          "jadi": "belum belajar? tidak apa-apa, pantang menyerah!"
+        },
+        {
+          "dari": [
+            "remedial",
+            "remed",
+            "remidi",
+            "remedial lagi",
+            "remed lagi"
+          ],
+          "jadi": "remedial? kita bangkit lagi!"
+        },
+        {
+          "dari": [
+            "skripsi",
+            "skripsian",
+            "thesis"
+          ],
+          "jadi": "skripsi? kita hadapi, pantang menyerah!"
+        },
+        {
+          "dari": [
+            "revisi",
+            "revisi lagi",
+            "revisi terus",
+            "revisian"
+          ],
+          "jadi": "revisi? kita perbaiki, pantang menyerah!"
+        },
+        {
+          "dari": [
+            "bolos",
+            "cabut kelas"
+          ],
+          "jadi": "bolos? tidak boleh, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "gajian",
+            "gajian kapan",
+            "gajian masih lama",
+            "kapan gajian"
+          ],
+          "jadi": "gajian? sabar, sabar, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "galau",
+            "lagi galau",
+            "galau banget"
+          ],
+          "jadi": "galau? tenang, tenang, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "putus",
+            "baru putus",
+            "diputusin",
+            "putusin",
+            "sakit hati"
+          ],
+          "jadi": "putus? kita bangkit lagi!"
+        },
+        {
+          "dari": [
+            "jomblo",
+            "jomlo",
+            "jones",
+            "masih jomblo",
+            "jomblo terus",
+            "jomblo mulu"
+          ],
+          "jadi": "jomblo? tenang, tenang, pasti ada jalannya!"
+        },
+        {
+          "dari": [
+            "kangen",
+            "kangen kamu",
+            "kangen banget",
+            "rindu",
+            "rindu kamu",
+            "miss you",
+            "miss u",
+            "kangenn"
+          ],
+          "jadi": "kangen? sabar, sabar, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "ngambek",
+            "lagi ngambek",
+            "marahan"
+          ],
+          "jadi": "ngambek? tenang, tenang, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "demam"
+          ],
+          "jadi": "demam? cepat sembuh, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "flu"
+          ],
+          "jadi": "flu? cepat sembuh, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "meriang"
+          ],
+          "jadi": "meriang? cepat sembuh, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "pilek"
+          ],
+          "jadi": "pilek? cepat sembuh, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "masuk angin"
+          ],
+          "jadi": "masuk angin? cepat sembuh, saudara-saudara!"
+        },
+        {
+          "dari": [
+            "gak enak badan",
+            "ga enak badan",
+            "nggak enak badan",
+            "ngga enak badan",
+            "kurang enak badan",
+            "batuk pilek"
+          ],
+          "jadi": "kurang enak badan? cepat sembuh, saudara-saudara!"
         }
       ],
       "bawaan": true
@@ -1876,7 +2165,6 @@
           "dari": [
             "evaluasi",
             "review",
-            "revisi",
             "feedback"
           ],
           "jadi": "evaluasi, kita evaluasi"
