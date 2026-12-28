@@ -46,7 +46,7 @@ import W from "../lib/wowo.mjs";
       n += rows.reduce((a, [, f]) => a + f.length, 0);
       if (!rows.length) return "";
       const label = t.acara ? (t.id === st.acara ? "acara, dipilih" : "acara") : (st.on.includes(t.id) ? t.tag : t.tag + ", mati");
-      return `<section class="tema" id="k-${t.id}"><h3>${esc(t.nama)} <small>${label}</small></h3><div class="kh"><span>Kamu ketik</span><span>Jadi</span></div>` +
+      return `<section class="tema" id="k-${t.id}"><h2 class="h3">${esc(t.nama)} <small>${label}</small></h2><div class="kh"><span>Kamu ketik</span><span>Jadi</span></div>` +
         rows.map(([to, froms]) => `<div class="row"><span class="from">${esc(froms.join(", "))}</span><span>${esc(to)}</span></div>`).join("") + `</section>`;
     }).join("");
     $("kamusList").innerHTML = html || `<p class="empty">Kata itu belum ada di kamus. Tambahkan sendiri di lexicon.json.</p>`;
