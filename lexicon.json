@@ -453,6 +453,40 @@
             "salah ngetik"
           ],
           "jadi": "eh salah, saya ulangi"
+        },
+        {
+          "dari": [
+            "ngaku",
+            "pengakuan",
+            "confess",
+            "ngaku aja"
+          ],
+          "jadi": "saya mau memberi pengakuan"
+        },
+        {
+          "dari": [
+            "galak",
+            "marah",
+            "emosi",
+            "ngamuk",
+            "kesel",
+            "kesal",
+            "bete"
+          ],
+          "jadi": "galak? tidak, sekarang sudah banyak becandanya"
+        },
+        {
+          "dari": [
+            "tenang",
+            "santai",
+            "santuy",
+            "selow",
+            "slow",
+            "chill",
+            "kalem",
+            "woles"
+          ],
+          "jadi": "tenang, tenang"
         }
       ],
       "bawaan": true
@@ -651,6 +685,16 @@
             "dimn"
           ],
           "jadi": "di mana?! di mana?"
+        },
+        {
+          "dari": [
+            "pidato",
+            "presentasi",
+            "ceramah",
+            "sambutan",
+            "presentasiin"
+          ],
+          "jadi": "pidato saya masih panjang. mau dengar pidato atau joget?"
         }
       ],
       "tanda_baca": [
@@ -819,6 +863,44 @@
             "kaget banget"
           ],
           "jadi": "saya syok, saya syok"
+        },
+        {
+          "dari": [
+            "joget",
+            "jogetan",
+            "gemoy",
+            "joget gemoy"
+          ],
+          "jadi": "saya sudah dipesan, saya tidak boleh joget. tapi rakyat kita suka joget kok!"
+        },
+        {
+          "dari": [
+            "nervous",
+            "grogi",
+            "gugup",
+            "deg-degan",
+            "degdegan",
+            "panik"
+          ],
+          "jadi": "nervous, saya takut"
+        },
+        {
+          "dari": [
+            "dokter",
+            "dokternya",
+            "ke dokter"
+          ],
+          "jadi": "saya dulu tentara, tapi saya takut sama dokter"
+        },
+        {
+          "dari": [
+            "suntik",
+            "disuntik",
+            "suntikan",
+            "vaksin",
+            "jarum suntik"
+          ],
+          "jadi": "kalau lihat suntikan, saya nervous, saya takut"
         }
       ],
       "bawaan": true
@@ -930,6 +1012,16 @@
             "strong"
           ],
           "jadi": "kita masih kuat, kita masih kaya"
+        },
+        {
+          "dari": [
+            "kopi",
+            "ngopi",
+            "coffee",
+            "kopinya",
+            "ngopi dulu"
+          ],
+          "jadi": "memang kopi di Indonesia yang terbaik"
         }
       ],
       "bawaan": true
@@ -1092,6 +1184,28 @@
             "dancok"
           ],
           "jadi": "eh, sorry, sorry"
+        },
+        {
+          "dari": [
+            "kompak",
+            "kekompakan",
+            "teamwork",
+            "kerja sama",
+            "kerjasama",
+            "solid",
+            "solidaritas"
+          ],
+          "jadi": "kokopan, eh, kekompakan teamwork"
+        },
+        {
+          "dari": [
+            "izin",
+            "ijin",
+            "mohon izin",
+            "permisi ya",
+            "izin ya"
+          ],
+          "jadi": "maaf, saya mohon izin"
         }
       ],
       "bawaan": true
@@ -1239,6 +1353,18 @@
             "merdekaa"
           ],
           "jadi": "merdeka! merdeka!"
+        },
+        {
+          "dari": [
+            "istirahat",
+            "libur",
+            "liburan",
+            "cuti",
+            "rebahan",
+            "tidur",
+            "bobo"
+          ],
+          "jadi": "terus terang, saya juga ingin istirahat"
         }
       ],
       "bawaan": true
@@ -1303,11 +1429,7 @@
         },
         {
           "dari": [
-            "joget",
             "goyang",
-            "gemoy",
-            "gemes",
-            "gemas",
             "dance",
             "nari"
           ],
@@ -1500,6 +1622,18 @@
             "tim"
           ],
           "jadi": "para menteri"
+        },
+        {
+          "dari": [
+            "retreat",
+            "healing",
+            "outing",
+            "staycation",
+            "camping",
+            "kemah",
+            "gathering"
+          ],
+          "jadi": "retreat lagi? rupanya saudara-saudara nostalgia ingin tinggal di tenda"
         }
       ]
     },
@@ -1609,8 +1743,7 @@
         {
           "dari": [
             "persatuan",
-            "bersatu",
-            "kompak"
+            "bersatu"
           ],
           "jadi": "persatuan dan kesatuan"
         },
